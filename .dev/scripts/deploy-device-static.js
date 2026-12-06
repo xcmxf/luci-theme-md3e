@@ -14,6 +14,29 @@ const routerBaseUrl = process.env.MD3E_ROUTER_URL || `http://${routerHost}`;
 const deployTemplates = process.env.MD3E_DEPLOY_TEMPLATES !== "0";
 const knownHosts = path.join(projectRoot, ".ssh-known-hosts-md3e");
 const cacheDirs = ["/tmp/luci-indexcache", "/tmp/luci-modulecache"];
+
+function discoverBuiltJsFiles() {
+  const jsDir = path.join(
+    projectRoot,
+    "htdocs",
+    "luci-static",
+    "resources",
+    "md3e",
+  );
+  if (!fs.existsSync(jsDir)) return [];
+  return fs
+    .readdirSync(jsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"))
+    .map((entry) => entry.name)
+    .sort()
+    .map((name) => ({
+      label: name,
+      localPath: `htdocs/luci-static/resources/md3e/${name}`,
+      remotePath: `/www/luci-static/resources/md3e/${name}`,
+      httpPath: `/luci-static/resources/md3e/${name}`,
+    }));
+}
+
 const staticFiles = [
   {
     label: "main.css",
@@ -21,36 +44,7 @@ const staticFiles = [
     remotePath: "/www/luci-static/md3e/main.css",
     httpPath: "/luci-static/md3e/main.css",
   },
-  {
-    label: "components.css",
-    localPath: "htdocs/luci-static/md3e/components.css",
-    remotePath: "/www/luci-static/md3e/components.css",
-    httpPath: "/luci-static/md3e/components.css",
-  },
-  {
-    label: "menu-md3e-v2.js",
-    localPath: "htdocs/luci-static/resources/md3e/menu-md3e-v2.js",
-    remotePath: "/www/luci-static/resources/md3e/menu-md3e-v2.js",
-    httpPath: "/luci-static/resources/md3e/menu-md3e-v2.js",
-  },
-  {
-    label: "md3e-processes.js",
-    localPath: "htdocs/luci-static/resources/md3e/md3e-processes.js",
-    remotePath: "/www/luci-static/resources/md3e/md3e-processes.js",
-    httpPath: "/luci-static/resources/md3e/md3e-processes.js",
-  },
-  {
-    label: "md3e-overview.js",
-    localPath: "htdocs/luci-static/resources/md3e/md3e-overview.js",
-    remotePath: "/www/luci-static/resources/md3e/md3e-overview.js",
-    httpPath: "/luci-static/resources/md3e/md3e-overview.js",
-  },
-  {
-    label: "md3e-management.js",
-    localPath: "htdocs/luci-static/resources/md3e/md3e-management.js",
-    remotePath: "/www/luci-static/resources/md3e/md3e-management.js",
-    httpPath: "/luci-static/resources/md3e/md3e-management.js",
-  },
+  ...discoverBuiltJsFiles(),
 ];
 const templateFiles = [
   "footer.ut",
@@ -131,7 +125,7 @@ function buildRemoteVerificationCommand(remotePaths) {
   return [
     `rm -rf ${cacheTargets}`,
     `sha256sum ${quotedPaths}`,
-    'grep -n "release_cache_version\\|asset_cache_version\\|main.css\\|components.css" /usr/share/ucode/luci/template/themes/md3e/header.ut 2>/dev/null || true',
+    'grep -n "release_cache_version\\|asset_cache_version\\|main.css" /usr/share/ucode/luci/template/themes/md3e/header.ut 2>/dev/null || true',
     "apk info -e luci-theme-md3e 2>/dev/null || true",
     "apk info -v luci-theme-md3e 2>/dev/null | head -n 1 || true",
   ].join(" && ");

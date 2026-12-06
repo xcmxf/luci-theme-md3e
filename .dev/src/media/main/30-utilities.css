@@ -1,71 +1,174 @@
 @layer utilities {
+  [hidden]:where(:not([hidden="until-found"])),
+  .hidden {
+    display: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes md3e-utility-spin {
+    from {
+      transform: translateY(-50%) rotate(0deg);
+    }
+    to {
+      transform: translateY(-50%) rotate(360deg);
+    }
+  }
+
+  @keyframes md3e-utility-spin-static {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .left {
-    @apply md:text-left!;
+    @media (min-width: 768px) {
+      text-align: left;
+    }
+
     &:not(td) {
-      @apply text-left!;
+      text-align: left;
     }
   }
 
   .right {
-    @apply md:text-right!;
+    @media (min-width: 768px) {
+      text-align: right;
+    }
+
     &:not(td) {
-      @apply text-right!;
+      text-align: right;
     }
   }
 
   .top {
-    @apply md:align-top!;
+    @media (min-width: 768px) {
+      vertical-align: top;
+    }
+
     &:not(td) {
-      @apply align-top!;
+      vertical-align: top;
     }
   }
 
   .bottom {
-    @apply md:align-bottom!;
+    @media (min-width: 768px) {
+      vertical-align: bottom;
+    }
+
     &:not(td) {
-      @apply align-bottom!;
+      vertical-align: bottom;
     }
   }
 
   .center {
-    @apply md:text-center!;
+    @media (min-width: 768px) {
+      text-align: center;
+    }
+
     &:not(td) {
-      @apply text-center!;
+      text-align: center;
     }
   }
 
   .middle {
-    @apply md:align-middle!;
+    @media (min-width: 768px) {
+      vertical-align: middle;
+    }
+
     &:not(td) {
-      @apply align-middle!;
+      vertical-align: middle;
     }
   }
 
   .nowrap:not(span) {
-    @apply md:whitespace-nowrap;
+    @media (min-width: 768px) {
+      white-space: nowrap;
+    }
+
     &:not(td) {
-      @apply whitespace-nowrap;
+      white-space: nowrap;
     }
   }
 
   .spinning {
-    @apply relative inline-block pl-8!;
+    position: relative;
+    display: inline-block;
+    padding-inline-start: 2rem;
+
     &::before {
-      @apply absolute top-1/2 left-[6px] size-5 -translate-y-1/2 animate-spin bg-current [mask:url('@assets/icons/spinning.svg')_center/cover_no-repeat];
-      content: var(--tw-content);
-    }
-    #view > & {
-      @apply first:mx-auto first:grid first:min-h-[15vh] first:w-fit first:place-items-center first:max-md:min-h-dvh;
-    }
-    &.alert-message::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0.375rem;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      transform: translateY(-50%);
+      animation: md3e-utility-spin 1s linear infinite;
+      background-color: currentColor;
+      -webkit-mask: url("@assets/icons/spinning.svg") center / cover no-repeat;
       mask: url("@assets/icons/spinning.svg") center / cover no-repeat;
     }
-    &.modal {
-      @apply flex items-center justify-center pl-6! max-md:pl-4!;
-      &::before {
-        @apply static size-6 shrink-0 translate-0;
-        content: var(--tw-content);
+
+    #view > &:first-child {
+      margin-inline: auto;
+      display: grid;
+      min-block-size: 15vh;
+      width: fit-content;
+      place-items: center;
+
+      @media (max-width: 767px) {
+        min-block-size: 100dvh;
       }
+    }
+
+    &.alert-message::before {
+      -webkit-mask: url("@assets/icons/spinning.svg") center / cover no-repeat;
+      mask: url("@assets/icons/spinning.svg") center / cover no-repeat;
+    }
+
+    &.modal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-inline-start: 1.5rem;
+
+      @media (max-width: 767px) {
+        padding-inline-start: 1rem;
+      }
+
+      &::before {
+        position: static;
+        inline-size: 1.5rem;
+        block-size: 1.5rem;
+        flex-shrink: 0;
+        transform: none;
+        animation: md3e-utility-spin-static 1s linear infinite;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinning::before,
+    .spinning.modal::before {
+      animation: none;
     }
   }
 }

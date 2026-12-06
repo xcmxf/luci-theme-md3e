@@ -1,675 +1,1895 @@
-@layer components {
-  @layer shell-pro {
-    .md3e-native-row-action { display: none !important; }
+@layer pages {
+  #cbi-firewall :is(.cbi-section-table-titles, [data-name="enabled"]) {
+    overflow-wrap: anywhere;
+  }
 
-    #cbi-firewall :is(.cbi-section-table-titles, [data-name="enabled"]) {
+  .md3e-log-panel {
+    container: md3e-log / inline-size;
+    min-inline-size: 0;
+  }
+
+  #maincontent .md3e-log-panel > .md3e-log-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: stretch;
+    padding: var(--md3e-content-edge);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container-low);
+
+    @container md3e-log (width >= 32rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @container md3e-log (width >= 54rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @container md3e-log (32rem <= width < 54rem) {
+    .md3e-log-field-range {
+      grid-column: 1 / -1;
+    }
+  }
+
+  #maincontent .md3e-log-panel :is(#syslog, #log_textarea) {
+    min-block-size: min(56dvh, 40rem);
+    max-block-size: min(76dvh, 52rem);
+    border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 78%, transparent);
+    border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container-high);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    box-shadow: none;
+  }
+
+  .md3e-log-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-inline-size: 0;
+
+    & .md3e-log-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-height: 1.5rem;
+    }
+
+    & > label,
+    & .md3e-log-label-row > label:not(.md3e-log-invert) {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    & :is(input:not([type="checkbox"]), select, .md3e-log-toggle-field, .md3e-log-range-inputs) {
+      width: 100%;
+      min-inline-size: 0;
+      block-size: 2.25rem;
+      min-block-size: 2.25rem;
+      line-height: normal;
+      margin: 0;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8125rem;
+      border-radius: var(--md-sys-shape-corner-full);
+      box-sizing: border-box;
+    }
+
+    & select {
+      padding-inline-end: 2.25rem;
+    }
+  }
+
+  .md3e-log-toggle-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    user-select: none;
+
+    & input[type="checkbox"] {
+      margin: 0;
+      cursor: pointer;
+      inline-size: 0.95rem;
+      block-size: 0.95rem;
+      accent-color: var(--md-sys-color-primary);
+    }
+
+    & span {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .md3e-log-invert {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    height: 100%;
+    padding-inline: 0.4rem;
+    border-radius: var(--md-sys-shape-corner-small);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    line-height: 1;
+    transition:
+      background-color var(--md-sys-motion-effects-fast),
+      color var(--md-sys-motion-effects-fast);
+
+    &:hover {
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    & input[type="checkbox"] {
+      margin: 0;
+      cursor: pointer;
+      inline-size: 0.95rem;
+      block-size: 0.95rem;
+      accent-color: var(--md-sys-color-primary);
+    }
+  }
+
+  :is(#content_syslog, #content_dmesg) .md3e-log-jump {
+    display: inline-flex;
+    margin-block-end: 0.5rem;
+
+    & button {
+      margin: 0;
+      block-size: 2rem;
+      min-inline-size: 4rem;
+      font-size: 0.8125rem;
+      padding-inline: 0.875rem;
+      border-radius: var(--md-sys-shape-corner-full);
+    }
+  }
+
+  #maincontent #cbi-system {
+    max-inline-size: 100%;
+
+    & > .cbi-section {
+      padding: 0;
+      background: transparent;
+      box-shadow: none;
+      border: 0;
+
+      & > h3 {
+        display: none;
+      }
+    }
+  }
+
+  body[data-page="admin-system-reboot"] #maincontent #view {
+    max-inline-size: 36rem;
+    padding: var(--md3e-content-edge);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid color-mix(in oklab, var(--md-sys-color-error) 25%, transparent);
+
+    & > p {
+      color: var(--md-sys-color-on-surface-variant);
+      margin-block: 0 1rem;
+    }
+
+    & > button {
+      max-inline-size: 100%;
+      margin: 0;
+      white-space: normal;
+    }
+
+    & > hr {
+      display: none;
+    }
+  }
+
+  :is(body[data-page="admin-system-reboot"] #view, body[data-page="admin-system-flash"] #cbi-json-actions-sysupgrade) button {
+    background: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+    border-color: var(--md-sys-color-error);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in oklab, var(--md-sys-color-on-error) 8%, var(--md-sys-color-error));
+    }
+
+    &:active:not(:disabled) {
+      background: color-mix(in oklab, var(--md-sys-color-on-error) 12%, var(--md-sys-color-error));
+    }
+  }
+
+  #cbi-json-keys .md3e-native-grid {
+    & td[data-name="filename"] {
       overflow-wrap: anywhere;
     }
 
-    .md3e-log-panel {
-      container: md3e-log / inline-size;
-      min-inline-size: 0;
+    & textarea {
+      display: block;
+      inline-size: 100%;
+      max-inline-size: 100%;
     }
+  }
 
-    #maincontent .md3e-log-panel > .md3e-log-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.75rem;
-      align-items: stretch;
-      padding: var(--md3e-content-edge);
-      border-radius: var(--md-sys-shape-corner-extra-large);
-      background: var(--md-sys-color-surface-container-low);
+  #maincontent .md3e-ssh-key-list > .cbi-dynlist {
+    gap: 0;
 
-      @container md3e-log (width >= 32rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    & > .item {
+      display: block;
+      flex: 0 0 100%;
+      padding: 0.65rem 2.25rem 0.65rem 0.25rem;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+
+      & > br {
+        display: none;
       }
 
-      @container md3e-log (width >= 54rem) {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @container md3e-log (32rem <= width < 54rem) {
-      .md3e-log-field-range { grid-column: 1 / -1; }
-    }
-
-    #maincontent .md3e-log-panel :is(#syslog, #log_textarea) {
-      min-block-size: min(56dvh, 40rem);
-      max-block-size: min(76dvh, 52rem);
-      border-radius: var(--md-sys-shape-corner-medium, 12px) !important;
-      border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 78%, transparent) !important;
-      color: var(--md-sys-color-on-surface) !important;
-      background: var(--md-sys-color-surface-container-lowest) !important;
-      box-shadow: none !important;
-    }
-
-    .md3e-log-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      min-inline-size: 0;
-
-      .md3e-log-label-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.5rem;
-        min-height: 1.5rem;
+      & > :is(strong, small) {
+        display: block;
       }
 
-      > label,
-      .md3e-log-label-row > label:not(.md3e-log-invert) {
-        margin: 0 !important;
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--md-sys-color-on-surface-variant);
+      & code {
         white-space: normal;
-        overflow-wrap: anywhere;
-        cursor: pointer;
-        flex: 1 1 auto;
-        min-width: 0;
       }
 
-      :is(input:not([type="checkbox"]), select, .md3e-log-toggle-field, .md3e-log-range-inputs) {
-        width: 100%;
-        min-inline-size: 0;
-        height: 2.25rem !important;
-        min-height: 2.25rem !important;
-        line-height: normal;
-        margin: 0 !important;
-        padding: 0.25rem 0.65rem;
-        font-size: 0.8125rem;
-        border-radius: var(--md-sys-shape-corner-full);
-        box-sizing: border-box;
-      }
-
-      select {
-        padding-inline-end: 2.25rem;
+      @media (max-width: 480px) {
+        padding: 0.55rem 2rem 0.55rem 0;
+        font-size: 0.78rem;
       }
     }
 
-    .md3e-log-toggle-field {
-      display: inline-flex !important;
-      align-items: center;
-      gap: 0.5rem;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
+    & > .add-item {
+      padding: 0.75rem 0 0.25rem;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    & > .item + :is(.item, .add-item) {
+      border-block-start: var(--_settings-divider, 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent));
+    }
+  }
+
+  #cbi-system [data-name="_systime"] .md3e-clock-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    min-inline-size: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+
+    & > span {
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+    }
+
+    & > button {
+      max-inline-size: 100%;
+      min-inline-size: 4rem;
+      min-block-size: 2.75rem;
+      margin: 0;
+      white-space: normal;
+    }
+  }
+
+  :is(
+    [data-page="admin-system-attendedsysupgrade"],
+    [data-page="admin-system-attendedsysupgrade-overview"]
+  ) #view > p:has(> button.cbi-button-positive) {
+    display: grid;
+    justify-items: start;
+    gap: 0.65rem;
+    max-inline-size: var(--md3e-content-readable-width);
+    margin-block-start: 0;
+    padding: var(--md3e-content-edge);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background: var(--md-sys-color-surface-container-low);
+    overflow-wrap: anywhere;
+
+    & > p {
+      margin: 0;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    & > h2 {
+      display: none;
+    }
+
+    & > p:last-of-type {
+      inline-size: 100%;
+      margin-block-start: 0.35rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--md-sys-color-outline-variant);
       color: var(--md-sys-color-on-surface);
-      cursor: pointer;
-      user-select: none;
-
-      input[type="checkbox"] {
-        margin: 0 !important;
-        cursor: pointer;
-        width: 0.95rem;
-        height: 0.95rem;
-        accent-color: var(--md-sys-color-primary);
-      }
-
-      span {
-        font-size: 0.8125rem;
-        font-weight: 500;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+      font-weight: 600;
     }
 
-    .md3e-log-invert {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-      white-space: nowrap;
-      height: 100%;
-      padding-inline: 0.4rem;
-      border-radius: var(--md-sys-shape-corner-small);
+    & > button {
+      margin: 0;
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+  }
+
+  [data-page="admin-system-attendedsysupgrade-configuration"] {
+    & .cbi-map {
+      max-width: var(--md3e-content-form-max-width);
+    }
+
+    & .cbi-value {
+      padding-block: 0.75rem;
+    }
+  }
+
+  .md3e-log-field-range .md3e-log-range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    & input {
+      flex: 1 1 0;
+      min-width: 0;
+      min-block-size: 2.25rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8125rem;
+      border-radius: var(--md-sys-shape-corner-full);
+    }
+
+    & .md3e-log-range-sep {
       color: var(--md-sys-color-on-surface-variant);
       font-size: 0.75rem;
       font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      line-height: 1;
+    }
+  }
 
-      &:hover {
-        background: var(--md-sys-color-surface-container-high);
+  /* nftables status page */
+  .nft-table {
+    margin-block-end: 2rem;
+
+    & > .cbi-section {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+
+      & > h3 {
+        margin-block: 0.5rem 1rem;
+        font-size: var(--md-sys-typescale-title-large-size, 1.375rem);
+        line-height: var(--md-sys-typescale-title-large-line-height, 1.75rem);
+        font-weight: 600;
         color: var(--md-sys-color-on-surface);
-      }
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
 
-
-
-      input[type="checkbox"] {
-        margin: 0 !important;
-        cursor: pointer;
-        width: 0.95rem;
-        height: 0.95rem;
-        accent-color: var(--md-sys-color-primary);
-      }
-    }
-
-    :is(#content_syslog, #content_dmesg) .md3e-log-jump {
-      display: inline-flex;
-      margin-block-end: 0.5rem !important;
-
-      button {
-        margin: 0 !important;
-        height: 2rem;
-        font-size: 0.8125rem;
-        padding-inline: 0.75rem;
-        border-radius: var(--md-sys-shape-corner-full);
-      }
-    }
-
-    #maincontent #cbi-system {
-      max-inline-size: 100%;
-
-      > .cbi-section {
-        padding: 0;
-        background: transparent;
-        box-shadow: none;
-        border: 0;
-        > h3 { display: none; }
-      }
-    }
-
-
-
-    body[data-page="admin-system-reboot"] #maincontent #view {
-      max-inline-size: 36rem;
-      /* The workspace resets #view padding in the shared layout. */
-      padding: var(--md3e-content-edge) !important;
-      border-radius: var(--md-sys-shape-corner-extra-large);
-      background: var(--md-sys-color-surface-container-low);
-      border: 1px solid color-mix(in oklab, var(--md-sys-color-error) 25%, transparent);
-
-      > p {
-        color: var(--md-sys-color-on-surface-variant);
-        margin-block: 0 1rem;
-      }
-      > button {
-        max-inline-size: 100%;
-        margin: 0;
-        white-space: normal;
-      }
-      > hr { display: none; }
-    }
-
-    :is(body[data-page="admin-system-reboot"] #view, body[data-page="admin-system-flash"] #cbi-json-actions-sysupgrade) button {
-      background: var(--md-sys-color-error) !important;
-      color: var(--md-sys-color-on-error) !important;
-      border-color: var(--md-sys-color-error) !important;
-
-      &:hover {
-        background: color-mix(in oklab, var(--md-sys-color-error) 90%, black) !important;
-      }
-    }
-
-    #cbi-json-keys .md3e-native-grid {
-      td[data-name="filename"] { overflow-wrap: anywhere; }
-      textarea { display: block; inline-size: 100%; max-inline-size: 100%; }
-    }
-
-    #maincontent .md3e-ssh-key-list > .cbi-dynlist {
-      gap: 0;
-
-      > .item {
-        display: block;
-        flex: 0 0 100%;
-        padding: 0.65rem 2.25rem 0.65rem 0.25rem !important;
-        background: transparent !important;
-        border: 0 !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        overflow-wrap: anywhere;
-
-        > br { display: none; }
-        > :is(strong, small) { display: block; }
-        code { white-space: normal; }
-
-        @media (max-width: 480px) {
-          padding: 0.55rem 2rem 0.55rem 0 !important;
-          font-size: 0.78rem;
+        @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+          font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+          line-height: 1.32;
         }
       }
+    }
+  }
 
-      > .add-item {
-        padding: 0.75rem 0 0.25rem !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-      }
+  #maincontent .cbi-section.nft-chain > h4 {
+    margin-block: 0.25rem 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--md-sys-color-on-surface);
+  }
 
-      > .item + :is(.item, .add-item) {
-        border-block-start: var(--_settings-divider) !important;
-      }
+  .nft-rules {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+    contain: layout style paint;
+
+    & th {
+      font-family: var(--font-sans);
     }
 
-    #cbi-system [data-name="_systime"] .md3e-clock-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 0.55rem;
-      min-inline-size: 0;
+    & tr:hover td {
+      background: color-mix(in oklab, var(--md-sys-color-surface-container-high) 60%, transparent);
+    }
+
+    & .ifacebadge {
+      display: inline;
       padding: 0;
-      border-radius: 0;
+      margin: 0;
+      border: 0;
       background: transparent;
-      > span { font-variant-numeric: tabular-nums; font-weight: 650; }
-      > button { max-inline-size: 100%; min-block-size: 2.75rem; margin: 0; white-space: normal; }
+      color: inherit;
+      box-shadow: none;
+      font-family: inherit;
+      font-size: inherit;
+
+      &.nft-comment {
+        display: inline-block;
+        padding: 0.1rem 0.4rem;
+        border-radius: var(--md-sys-shape-corner-extra-small, 0.25rem);
+        background: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface-variant);
+        font-style: italic;
+      }
+
+      &.nft-counter {
+        display: inline-block;
+        padding: 0.1rem 0.45rem;
+        border-radius: var(--md-sys-shape-corner-extra-small, 0.25rem);
+        background: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface-variant);
+        font-variant-numeric: tabular-nums;
+      }
+
+      &:is(.md3e-nft-accept, .md3e-nft-drop, .md3e-nft-reject, .md3e-nft-jump) {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.15rem 0.55rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        font-weight: 600;
+        font-size: 0.75rem;
+        font-family: var(--font-sans);
+      }
+
+      &.md3e-nft-accept {
+        background: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+      }
+
+      &:is(.md3e-nft-drop, .md3e-nft-reject) {
+        background: var(--md-sys-color-error-container);
+        color: var(--md-sys-color-on-error-container);
+      }
+
+      &.md3e-nft-jump {
+        background: var(--md-sys-color-surface-container-highest);
+        color: var(--md-sys-color-on-surface);
+
+        & a {
+          color: inherit;
+          text-decoration: underline;
+          text-underline-offset: 2px;
+        }
+      }
     }
-  
-    /* Match LuCI's overview markup so it is styled as soon as it renders. */
+  }
+
+  /* Above-the-fold Package Manager table: use strict containment (not content-visibility: auto) */
+  body[data-page="admin-system-package-manager"] #packages {
+    contain: layout style paint;
+  }
+
+  #maincontent .md3e-native-grid > table.md3e-startup-table {
+    & th:first-child {
+      width: 10%;
+    }
+
+    & td:nth-child(2) {
+      overflow-wrap: anywhere;
+    }
+
+    & td.cbi-section-actions {
+      width: 1%;
+    }
+
+    & .md3e-row-action-cluster {
+      flex-wrap: nowrap;
+    }
+
+    @container md3e-settings (width < 28rem) {
+      & :is(th, td) {
+        padding: 0.4rem 0.25rem;
+        font-size: 0.8125rem;
+      }
+
+      & th:first-child {
+        width: 3rem;
+        max-inline-size: 3.5rem;
+      }
+
+      & .md3e-row-action-cluster {
+        gap: 0.25rem;
+      }
+
+      & .md3e-row-action-cluster > :is(button, .btn, .cbi-button):not(.md3e-row-menu-trigger) {
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        block-size: auto;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.78rem;
+      }
+
+      & .md3e-row-menu-trigger {
+        inline-size: var(--md3e-control-height, 2.375rem);
+        block-size: var(--md3e-control-height, 2.375rem);
+        min-inline-size: var(--md3e-control-height, 2.375rem);
+        min-block-size: var(--md3e-control-height, 2.375rem);
+      }
+    }
+  }
+
+  @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+    #maincontent .md3e-log-panel > .md3e-log-toolbar,
+    body[data-page="admin-system-reboot"] #maincontent #view,
     :is(
       [data-page="admin-system-attendedsysupgrade"],
       [data-page="admin-system-attendedsysupgrade-overview"]
     ) #view > p:has(> button.cbi-button-positive) {
-      display: grid;
-      justify-items: start;
-      gap: 0.65rem;
-      max-inline-size: var(--md3e-content-readable-width);
-      margin-block-start: 0;
-      padding: var(--md3e-content-edge);
-      border-radius: var(--md-sys-shape-corner-extra-large);
-      background: var(--md-sys-color-surface-container-low);
-      overflow-wrap: anywhere;
-
-      > p {
-        margin: 0;
-        color: var(--md-sys-color-on-surface-variant);
-      }
-
-      > h2 { display: none; }
-
-      > p:last-of-type {
-        inline-size: 100%;
-        margin-block-start: 0.35rem;
-        padding-block-start: 0.75rem;
-        border-block-start: 1px solid var(--md-sys-color-outline-variant);
-        color: var(--md-sys-color-on-surface);
-        font-weight: 600;
-      }
-
-      > button { margin: 0; max-inline-size: 100%; white-space: normal; }
+      padding: var(--md3e-card-pad, 1rem);
+      border-radius: var(--md3e-card-radius, 1.25rem);
     }
 
-    [data-page="admin-system-attendedsysupgrade-configuration"] {
-      .cbi-map { max-width: var(--md3e-content-form-max-width); }
-      .cbi-value { padding-block: 0.75rem; }
-    }
+    #cbi-system [data-name="_systime"] .md3e-clock-actions {
+      gap: 2px;
 
-    .md3e-log-field-range {
-      .md3e-log-range-inputs {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0 !important;
-        border: none !important;
-        background: transparent !important;
-
-        input {
-          flex: 1 1 0;
-          min-width: 0;
-          min-height: 2.25rem;
-          padding: 0.25rem 0.5rem;
-          font-size: 0.8125rem;
-          border-radius: var(--md-sys-shape-corner-full);
-        }
-
-        .md3e-log-range-sep {
-          color: var(--md-sys-color-on-surface-variant);
-          font-size: 0.75rem;
-          font-weight: 500;
-        }
+      & > button {
+        flex: 1 1 7.25rem;
+        width: auto;
+        min-inline-size: 4rem;
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        block-size: auto;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.8rem;
+        line-height: 1.2;
+        white-space: normal;
       }
     }
 
-    /* nftables status page */
-    .nft-table {
-      margin-block-end: 2rem;
+  }
 
-      > .cbi-section {
-        margin: 0;
-        padding: 0;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-
-        > h3 {
-          margin-block: 0.5rem 1rem;
-          font-size: var(--md-sys-typescale-title-large-size, 1.375rem);
-          line-height: var(--md-sys-typescale-title-large-line-height, 1.75rem);
-          font-weight: 600;
-          color: var(--md-sys-color-on-surface);
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-
-          @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-            font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-            line-height: 1.32;
-          }
-        }
-      }
-    }
-
-    #maincontent .cbi-section.nft-chain {
-
-      > h4 {
-        margin-block: 0.25rem 0.5rem;
-        font-weight: 600;
-        font-size: 1rem;
-        color: var(--md-sys-color-on-surface);
-      }
-    }
-
-    .nft-rules {
-      width: 100%;
-      border-collapse: collapse;
-      border-spacing: 0;
-      font-family: var(--font-mono);
+  @media (max-width: 640px) {
+    #maincontent .cbi-section:has(.md3e-startup-table) > p {
       font-size: 0.8125rem;
+      line-height: 1.4;
+      margin: 0 0 0.5rem;
+    }
 
-      th { font-family: var(--font-sans); }
+    body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table,
+    body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table > :is(thead, tbody) {
+      display: block;
+      width: 100%;
+    }
 
-      tr:hover td {
-        background: color-mix(in oklab, var(--md-sys-color-surface-container-high) 50%, transparent) !important;
-      }
+    body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
 
-      .ifacebadge {
-        display: inline;
-        padding: 0;
-        margin: 0;
-        border: none;
+    body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table td {
+      display: block;
+      width: 100%;
+      padding: 0.35rem 0;
+    }
+  }
+
+  @media (max-width: 360px) {
+    #maincontent .cbi-section:has(.md3e-startup-table) > p {
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+  }
+
+  /* Network -> Diagnostics: borderless M3E card + resizeable monospace output box */
+  body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table {
+    background: var(--md-sys-color-surface-container-low);
+    border-radius: var(--md3e-card-radius, var(--md-sys-shape-corner-extra-large));
+    border-collapse: separate;
+    padding: var(--md3e-card-pad, 0.75rem);
+
+    & :is(tr, .tr, tr:hover, .tr:hover, td, .td) {
+      background: transparent;
+      border-radius: 0;
+    }
+  }
+
+  /* Dark mode disabled danger buttons: preserve clear legibility while visibly disabled. */
+  [data-darkmode="true"] #maincontent :is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset):is([disabled], .disabled) {
+    background: color-mix(in oklab, var(--md-sys-color-error-container) 45%, var(--md-sys-color-surface-container-high));
+    color: color-mix(in oklab, var(--md-sys-color-on-error-container) 82%, transparent);
+    border-color: color-mix(in oklab, var(--md-sys-color-error) 28%, transparent);
+    opacity: 0.8;
+  }
+
+  #command-output > textarea {
+    block-size: 12rem;
+    min-block-size: 8rem;
+    max-block-size: 60vh;
+    overflow: auto;
+    resize: vertical;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+
+  .md3e-diag-label {
+    display: block;
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* ========================================================================
+     Package Manager / Software (migrated from runtime software.js into @layer pages)
+     Zero !important, M3E tonal surfaces, canonical motion springs, Forced Colors safe.
+     ======================================================================== */
+  @keyframes md3e-software-empty-move {
+    from { transform: scale(0.98); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes md3e-software-empty-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes md3e-software-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  [data-page="admin-system-package-manager"] #view {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @media (max-width: 600px) {
+      gap: 0.5rem;
+    }
+
+    & > :is(h2, .cbi-map-descr) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+  }
+
+  [data-page="admin-system-package-manager"] #maincontent ul.cbi-tabmenu.mode {
+    margin: 0.25rem auto 0.5rem;
+    display: flex;
+    justify-content: center;
+    border: 0;
+    gap: 0.25rem;
+    background: var(--md-sys-color-surface-container-high);
+    padding: 0.25rem;
+    border-radius: var(--md-sys-shape-corner-full);
+    box-shadow: none;
+    width: fit-content;
+    max-width: 100%;
+
+    &::before {
+      content: none;
+    }
+
+    & > li {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+
+      & > a {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: 2.125rem;
+        block-size: auto;
+        padding: 0.375rem 1rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface-variant);
         background: transparent;
-        color: inherit;
-        box-shadow: none;
-        font-family: inherit;
-        font-size: inherit;
+        border: 0;
+        text-decoration: none;
+        transition:
+          background-color var(--md-sys-motion-effects-fast),
+          color var(--md-sys-motion-effects-fast),
+          border-radius var(--md-sys-motion-spatial-fast);
 
-        &.nft-comment {
-          display: inline-block;
-          padding: 0.1rem 0.4rem;
-          border-radius: 4px;
-          background: var(--md-sys-color-surface-container-highest);
-          color: var(--md-sys-color-on-surface-variant);
-          font-style: italic;
-        }
-
-        &.nft-counter {
-          display: inline-block;
-          padding: 0.1rem 0.45rem;
-          border-radius: 4px;
-          background: var(--md-sys-color-surface-container-high);
-          color: var(--md-sys-color-on-surface-variant);
-          font-variant-numeric: tabular-nums;
-        }
-
-        &:is(.md3e-nft-accept, .md3e-nft-drop, .md3e-nft-reject, .md3e-nft-jump) {
-          display: inline-flex;
-          align-items: center;
-          padding: 0.15rem 0.55rem;
-          border-radius: 999px;
-          font-weight: 600;
-          font-size: 0.75rem;
-          font-family: var(--font-sans);
-        }
-
-        &.md3e-nft-accept {
-          background: var(--md-sys-color-primary-container);
-          color: var(--md-sys-color-on-primary-container);
-        }
-
-        &:is(.md3e-nft-drop, .md3e-nft-reject) {
-          background: var(--md-sys-color-error-container);
-          color: var(--md-sys-color-on-error-container);
-        }
-
-        &.md3e-nft-jump {
-          background: var(--md-sys-color-surface-container-highest);
+        &:hover {
           color: var(--md-sys-color-on-surface);
-          a {
-            color: inherit;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-          }
+          background: color-mix(in oklab, var(--md-sys-color-on-surface) 8%, transparent);
         }
-      }
-    }
-    #maincontent .md3e-native-grid > table.md3e-startup-table {
-      th:first-child { width: 10%; }
-      td:nth-child(2) {
-        overflow-wrap: anywhere;
-      }
-      td.cbi-section-actions {
-        width: 1% !important;
-      }
-      .md3e-row-action-cluster {
-        flex-wrap: nowrap;
+
+        &:active {
+          border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
+        }
       }
 
-      @container md3e-settings (width < 28rem) {
-        :is(th, td) {
-          padding: 0.4rem 0.25rem !important;
-          font-size: 0.8125rem;
-        }
-        th:first-child {
-          width: 3rem;
-          max-inline-size: 3.5rem;
-        }
-        .md3e-row-action-cluster {
-          gap: 0.25rem;
-        }
-        .md3e-row-action-cluster > :is(button, .btn, .cbi-button):not(.md3e-row-menu-trigger) {
-          min-height: var(--md3e-control-height, 2.375rem);
-          height: auto;
-          padding: 0.35rem 0.65rem;
-          font-size: 0.78rem;
-        }
-        .md3e-row-menu-trigger {
-          inline-size: var(--md3e-control-height, 2.375rem) !important;
-          block-size: var(--md3e-control-height, 2.375rem) !important;
-          min-inline-size: var(--md3e-control-height, 2.375rem) !important;
-          min-block-size: var(--md3e-control-height, 2.375rem) !important;
-        }
-      }
-    }
-
-    @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-      #maincontent .md3e-log-panel > .md3e-log-toolbar,
-      body[data-page="admin-system-reboot"] #maincontent #view,
-      :is(
-        [data-page="admin-system-attendedsysupgrade"],
-        [data-page="admin-system-attendedsysupgrade-overview"]
-      ) #view > p:has(> button.cbi-button-positive) {
-        padding: var(--md3e-card-pad, 1rem) !important;
-        border-radius: var(--md3e-card-radius, 1.25rem);
-      }
-
-      #cbi-system [data-name="_systime"] .md3e-clock-actions {
-        gap: 0.35rem 0.45rem;
-
-        > button {
-          flex: 1 1 7.25rem;
-          width: auto !important;
-          min-inline-size: 0;
-          min-block-size: var(--md3e-control-height, 2.375rem);
-          height: auto;
-          padding: 0.35rem 0.6rem;
-          font-size: 0.8rem;
-          line-height: 1.2;
-          white-space: normal;
-        }
-      }
-    }
-
-    /* Package Manager: fix upstream 250px centered label/control misalignment across mobile & tablet. */
-    @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-      body[data-page="admin-system-package-manager"] #maincontent .controls.md3e-software-toolbar > .md3e-tool-item > label {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        align-self: flex-start !important;
-        margin: 0 0 0.2rem 0 !important;
-        padding: 0 !important;
-        text-align: start !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .controls.md3e-software-toolbar > .md3e-tool-item > :is(.control-group, .md3e-i18n-segmented) {
-        align-self: flex-start !important;
-        margin-inline: 0 !important;
+      &.cbi-tab > a {
+        background: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
+        font-weight: 650;
+        box-shadow: none;
       }
     }
 
     @media (max-width: 640px) {
-      #maincontent .cbi-section:has(.md3e-startup-table) > p {
+      margin: 0 auto;
+      padding: 0.2rem;
+      gap: 0.2rem;
+
+      & > li > a {
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        padding: 0.3125rem 0.7rem;
+        font-size: 0.78rem;
+      }
+    }
+  }
+
+  /* Disk Space: M3E Horizontal Tonal Status Bar */
+  .md3e-software-disk-card {
+    background: var(--md-sys-color-surface-container-low);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    padding: 0 1.25rem;
+    min-block-size: 2.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    box-shadow: none;
+    margin: 0 0 1rem;
+    transition: background-color var(--md-sys-motion-effects-fast);
+
+    &.is-warning {
+      background: color-mix(in oklab, var(--md-sys-color-tertiary-container) 35%, var(--md-sys-color-surface-container-low));
+    }
+
+    &.is-critical {
+      background: color-mix(in oklab, var(--md-sys-color-error-container) 35%, var(--md-sys-color-surface-container-low));
+    }
+
+    @media (max-width: 640px) {
+      border-radius: var(--md3e-subcard-radius, 0.875rem);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem;
+      padding: 0.5rem 0.75rem;
+      margin: 0;
+      min-block-size: auto;
+    }
+  }
+
+  .md3e-disk-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    flex-wrap: wrap;
+
+    @media (max-width: 640px) {
+      font-size: 0.75rem;
+      gap: 0.25rem;
+    }
+  }
+
+  .md3e-disk-label {
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .md3e-disk-free {
+    font-weight: 600;
+    color: var(--md-sys-color-primary);
+
+    .md3e-software-disk-card.is-warning & {
+      color: var(--md-sys-color-tertiary);
+    }
+
+    .md3e-software-disk-card.is-critical & {
+      color: var(--md-sys-color-error);
+    }
+  }
+
+  .md3e-disk-secondary {
+    color: var(--md-sys-color-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .md3e-disk-progress-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+
+    @media (max-width: 640px) {
+      width: 100%;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    & .cbi-progressbar {
+      inline-size: 10rem;
+      max-inline-size: 10rem;
+      min-inline-size: 6.25rem;
+      block-size: 0.5rem;
+      min-block-size: 0.5rem;
+      max-block-size: 0.5rem;
+      background: var(--md-sys-color-secondary-container);
+      border-radius: var(--md-sys-shape-corner-full);
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      box-shadow: none;
+      position: relative;
+
+      @media (max-width: 640px) {
+        flex: 1 1 auto;
+        max-inline-size: none;
+      }
+
+      &[hidden] {
+        display: none;
+      }
+
+      & > div {
+        display: block;
+        block-size: 100%;
+        border-radius: var(--md-sys-shape-corner-full);
+        background: var(--md-sys-color-primary);
+        transition:
+          width var(--md-sys-motion-spatial-default),
+          background-color var(--md-sys-motion-effects-fast);
+        border: 0;
+        box-shadow: none;
+      }
+
+      & > .md3e-progress-stop {
+        position: absolute;
+        inset-inline-end: 2px;
+        top: 50%;
+        inline-size: 4px;
+        block-size: 4px;
+        border-radius: var(--md-sys-shape-corner-full);
+        transform: translateY(-50%);
+        background: var(--md-sys-color-primary);
+        pointer-events: none;
+
+        &.is-complete {
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .md3e-disk-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    .md3e-software-disk-card.is-warning & {
+      color: var(--md-sys-color-tertiary);
+    }
+
+    .md3e-software-disk-card.is-critical & {
+      color: var(--md-sys-color-error);
+    }
+  }
+
+  .md3e-software-disk-card.is-warning .cbi-progressbar > :is(div, .md3e-progress-stop) {
+    background: var(--md-sys-color-tertiary);
+  }
+
+  .md3e-software-disk-card.is-critical .cbi-progressbar > :is(div, .md3e-progress-stop) {
+    background: var(--md-sys-color-error);
+  }
+
+  /* Toolbar Section: Unboxed Container-Query Layout */
+  #maincontent .cbi-section.md3e-software-toolbar-section {
+    container: md3e-software-toolbar / inline-size;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+    box-shadow: none;
+
+    @media (max-width: 640px) {
+      margin: 0;
+    }
+  }
+
+  /* Package Manager toolbar in @layer pages cleanly overrides layered upstream #view > style (@layer base) */
+  #maincontent .controls.md3e-software-toolbar {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.875rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    @container md3e-software-toolbar (width < 40rem) {
+      gap: 0.5rem;
+    }
+
+    @container md3e-software-toolbar (width >= 57.5rem) {
+      display: grid;
+      grid-template-columns: minmax(18.75rem, 1.25fr) minmax(18.75rem, 1fr);
+      gap: 1rem 1.75rem;
+
+      & > .md3e-tool-filter { grid-column: 1; grid-row: 1; }
+      & > .md3e-tool-install { grid-column: 1; grid-row: 2; }
+      & > .md3e-tool-actions { grid-column: 2; grid-row: 1; }
+      & > .md3e-tool-i18n { grid-column: 2; grid-row: 2; }
+    }
+
+    & > .md3e-tool-item {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      text-align: start;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      padding: 0;
+      white-space: normal;
+      box-sizing: border-box;
+
+      & > label {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        align-self: flex-start;
         font-size: 0.8125rem;
-        line-height: 1.4;
-        margin: 0 0 0.5rem;
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface-variant);
+        margin: 0 0 0.375rem;
+        padding: 0;
+        display: block;
+        text-align: start;
+
+        @container md3e-software-toolbar (width < 40rem) {
+          margin: 0 0 0.25rem;
+          font-size: 0.75rem;
+        }
       }
 
-      body[data-page="admin-system-package-manager"] #maincontent #view {
-        gap: 0.45rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .md3e-software-disk-card {
-        padding: 0.45rem 0.65rem !important;
-        gap: 0.2rem !important;
-        border-radius: var(--md3e-subcard-radius, 0.75rem) !important;
-        margin: 0 !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .controls.md3e-software-toolbar {
-        gap: 0.45rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .controls.md3e-software-toolbar > .md3e-tool-item > label {
-        font-size: 0.72rem !important;
-        line-height: 1.2 !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent :is(.md3e-tool-filter, .md3e-tool-install) .control-group > :is(input[type="text"], button, .btn) {
-        height: auto !important;
-        min-height: var(--md3e-control-height, 2.5rem) !important;
-        max-height: none !important;
-        font-size: 0.8125rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .md3e-tool-actions .control-group {
-        gap: 0.35rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .md3e-tool-actions .control-group > :is(button, .btn) {
-        height: auto !important;
-        min-height: var(--md3e-control-height, 2.5rem) !important;
-        max-height: none !important;
-        padding: 0.35rem 0.75rem !important;
-        font-size: 0.78rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .controls.md3e-software-toolbar > .md3e-tool-i18n {
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 0.25rem 0.5rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .controls.md3e-software-toolbar > .md3e-tool-i18n > label {
-        width: auto !important;
-        flex: 1 1 auto !important;
-        align-self: center !important;
-        margin: 0 !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .md3e-tool-i18n .md3e-i18n-segmented {
-        height: auto !important;
-        min-height: var(--md3e-control-height, 2.5rem) !important;
-        flex: 0 0 auto !important;
-        margin: 0 !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent .md3e-tool-i18n .md3e-i18n-pill {
-        height: auto !important;
-        min-height: calc(var(--md3e-control-height, 2.5rem) - 4px) !important;
-        padding: 0.25rem 0.65rem !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent ul.cbi-tabmenu.mode {
-        min-height: auto !important;
-        padding: 3px !important;
-        margin: 0 auto !important;
-      }
-
-      body[data-page="admin-system-package-manager"] #maincontent ul.cbi-tabmenu.mode > li > a {
-        height: auto !important;
-        min-height: var(--md3e-control-height, 2.5rem) !important;
-        padding: 0.35rem 0.75rem !important;
-        font-size: 0.8125rem !important;
-      }
-
-      body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table,
-      body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table > :is(thead, tbody) {
-        display: block !important;
-        width: 100% !important;
-      }
-
-      body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table tr {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.5rem;
-      }
-
-      body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table td {
-        display: block !important;
-        width: 100% !important;
-        padding: 0.35rem 0 !important;
+      & > :is(.control-group, .md3e-i18n-segmented) {
+        flex-grow: 0;
+        align-self: flex-start;
+        margin-inline: 0;
       }
     }
 
-    @media (max-width: 360px) {
-      #maincontent .cbi-section:has(.md3e-startup-table) > p {
-        font-size: 0.75rem;
-        line-height: 1.35;
+    @media (max-width: 640px) {
+      & > .md3e-tool-i18n {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 0.5rem;
+
+        & > label {
+          width: auto;
+          flex: 1 1 auto;
+          align-self: center;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  /* Filter & Download: Bounded Pill Input Group */
+  #maincontent :is(.md3e-tool-filter, .md3e-tool-install) .control-group {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    max-width: 32rem;
+    position: relative;
+
+    & > input[type="text"] {
+      flex: 1 1 auto;
+      block-size: 2.5rem;
+      min-block-size: 2.5rem;
+      max-block-size: 2.5rem;
+      min-width: 0;
+      padding: 0 1rem;
+      border-radius: var(--md-sys-shape-corner-full) 0 0 var(--md-sys-shape-corner-full);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-inline-end: 0;
+      background: var(--md-sys-color-surface-container-highest);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.875rem;
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+      transition:
+        border-color var(--md-sys-motion-effects-fast),
+        box-shadow var(--md-sys-motion-effects-fast);
+
+      &:focus {
+        border-color: var(--md-sys-color-primary);
+        box-shadow: inset 0 0 0 1px var(--md-sys-color-primary);
+        outline: none;
+        z-index: 2;
       }
     }
 
-    /* Network → Diagnostics: toned tools surface plus a compact, resizeable
-       output box. #command-output is a div wrapping the readonly textarea, so
-       the sizing lives on the textarea itself. */
-    body[data-page="admin-network-diagnostics"] #view > .cbi-map > table.table {
-      background: var(--md-sys-color-surface-container-low);
-      border-radius: var(--md3e-card-radius, var(--md-sys-shape-corner-large));
-      border-collapse: separate;
-      padding: var(--md3e-card-pad, 0.75rem);
+    & > :is(button, .btn) {
+      flex: 0 0 auto;
+      block-size: 2.5rem;
+      min-block-size: 2.5rem;
+      max-block-size: 2.5rem;
+      min-inline-size: 4rem;
+      padding: 0 1.25rem;
+      margin: 0 0 0 -1px;
+      border-radius: 0 var(--md-sys-shape-corner-full) var(--md-sys-shape-corner-full) 0;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+      transition:
+        background-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast),
+        border-radius var(--md-sys-motion-spatial-fast);
 
-      & :is(tr, .tr, tr:hover, .tr:hover, td, .td) {
-        background: transparent !important;
-        border-radius: 0 !important;
+      &:hover {
+        background: var(--md-sys-color-surface-container-highest);
+      }
+
+      &:active {
+        border-radius: 0 var(--md-sys-shape-pressed-sm, 0.5rem) var(--md-sys-shape-pressed-sm, 0.5rem) 0;
       }
     }
 
-    /* Dark mode disabled danger buttons (e.g. Devices Unconfigure): keep legible contrast while looking disabled. */
-    [data-darkmode="true"] #maincontent :is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset):is([disabled], .disabled) {
-      background: color-mix(in oklab, var(--md-sys-color-error-container) 45%, var(--md-sys-color-surface-container-high)) !important;
-      color: color-mix(in oklab, var(--md-sys-color-on-error-container) 82%, transparent) !important;
-      border-color: color-mix(in oklab, var(--md-sys-color-error) 28%, transparent) !important;
-      opacity: 0.8 !important;
+    @container md3e-software-toolbar (width < 40rem) {
+      & > input[type="text"] {
+        block-size: var(--md3e-control-height, 2.375rem);
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        max-block-size: none;
+        padding: 0 0.75rem;
+        font-size: 0.8125rem;
+      }
+
+      & > :is(button, .btn) {
+        block-size: var(--md3e-control-height, 2.375rem);
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        max-block-size: none;
+        padding: 0 0.875rem;
+        font-size: 0.78rem;
+      }
+    }
+  }
+
+  #maincontent .md3e-tool-install .control-group > :is(button, .btn) {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    border-color: var(--md-sys-color-primary);
+    font-weight: 600;
+
+    &:hover {
+      background: color-mix(in oklab, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary));
+      border-color: transparent;
+    }
+  }
+
+  /* Toolbar Actions: Tonal M3E Pill Buttons */
+  #maincontent .md3e-tool-actions .control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+
+    & > :is(button, .btn) {
+      block-size: 2.5rem;
+      min-block-size: 2.5rem;
+      max-block-size: none;
+      min-inline-size: 4rem;
+      padding: 0 1.125rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: var(--md-sys-shape-corner-full);
+      border: 0;
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      margin: 0;
+      white-space: nowrap;
+      box-sizing: border-box;
+      box-shadow: none;
+      transition:
+        background-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast),
+        border-radius var(--md-sys-motion-spatial-fast);
+
+      &:hover {
+        background: color-mix(in oklab, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-high));
+      }
+
+      &:active {
+        border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
+      }
+
+      &:is([data-command="update"], .cbi-button-action) {
+        background: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        font-weight: 600;
+
+        &:hover {
+          background: color-mix(in oklab, var(--md-sys-color-on-primary-container) 8%, var(--md-sys-color-primary-container));
+        }
+      }
     }
 
-    #command-output > textarea {
-      block-size: 12rem;
-      min-block-size: 8rem;
-      max-block-size: 60vh;
-      overflow: auto;
-      resize: vertical;
-    }
+    @container md3e-software-toolbar (width < 40rem) {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      width: 100%;
 
-    /* The added labels sit before the native target input, which the upstream
-       handlers read as the action span's previous sibling. */
-    .md3e-diag-label {
-      display: block;
-      font-size: var(--md-sys-typescale-label-large-size);
-      line-height: var(--md-sys-typescale-label-large-line-height);
+      & > :is(button, .btn) {
+        width: auto;
+        flex: 0 1 auto;
+        block-size: auto;
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        padding: 0.35rem 0.875rem;
+        font-size: 0.78rem;
+      }
+    }
+  }
+
+  /* i18n Segmented Pill Switch */
+  .md3e-i18n-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    min-block-size: 2.5rem;
+    box-sizing: border-box;
+    background: var(--md-sys-color-surface-container-high);
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    width: fit-content;
+    max-width: 100%;
+
+    & .md3e-i18n-pill {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2rem;
+      box-sizing: border-box;
+      padding: 0 0.875rem;
+      border-radius: var(--md-sys-shape-corner-full);
+      font-size: 0.75rem;
+      font-weight: 500;
       color: var(--md-sys-color-on-surface-variant);
+      cursor: pointer;
+      margin: 0;
+      transition:
+        background-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast),
+        border-radius var(--md-sys-motion-spatial-fast);
+
+      & input[type="radio"] {
+        display: none;
+      }
+
+      & abbr,
+      & abbr[title] {
+        text-decoration: none;
+        border-bottom: 0;
+      }
+
+      &:hover {
+        color: var(--md-sys-color-on-surface);
+      }
+
+      &.is-checked {
+        background: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
+        font-weight: 600;
+      }
     }
+
+    @container md3e-software-toolbar (width < 40rem) {
+      min-block-size: var(--md3e-control-height, 2.375rem);
+      padding: 2px;
+
+      & .md3e-i18n-pill {
+        min-block-size: calc(var(--md3e-control-height, 2.375rem) - 4px);
+        padding: 0.25rem 0.65rem;
+        font-size: 0.72rem;
+      }
+    }
+  }
+
+  /* Package Table Section — unified borderless tonal surface */
+  #maincontent .cbi-section.md3e-software-table-section {
+    border: 0;
+    margin: 0;
+    overflow: hidden;
+    box-shadow: none;
+
+    &:has(tr.placeholder) .controls,
+    &.has-placeholder .controls {
+      display: none;
+    }
+  }
+
+  #maincontent table#packages.md3e-software-table {
+    & :is(tr, td) {
+      background: transparent;
+    }
+
+    & :is(tr, th, td) {
+      border-radius: 0;
+    }
+
+    &:has(tr.placeholder) tr.cbi-section-table-titles,
+    &.has-placeholder tr.cbi-section-table-titles {
+      display: none;
+    }
+
+    & tr.placeholder td {
+      padding: 1.75rem 1rem;
+      text-align: center;
+      border: 0;
+      background: transparent;
+    }
+
+    & tr td:nth-child(5) > :is(button, .btn) {
+      min-inline-size: 4rem;
+      padding: 0 0.875rem;
+      font-size: 0.75rem;
+      font-weight: 550;
+      border-radius: var(--md-sys-shape-corner-full);
+      cursor: pointer;
+      border: 0;
+      transition:
+        background-color var(--md-sys-motion-effects-fast),
+        border-radius var(--md-sys-motion-spatial-fast);
+
+      &:active {
+        border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
+      }
+    }
+
+    & tr td:nth-child(5) > .cbi-button-action {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+
+      &:hover {
+        background: color-mix(in oklab, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary));
+      }
+    }
+
+    & tr td:nth-child(5) > .cbi-button-positive {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    & tr td:nth-child(5) > .cbi-button-negative {
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+    }
+
+    & tr td:nth-child(5) > .cbi-button-neutral[disabled] {
+      background: var(--md-sys-color-surface-container-high);
+      color: var(--md-sys-color-on-surface-variant);
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    & tr td:nth-child(1) ins {
+      background: color-mix(in oklab, var(--md-sys-color-primary-container) 80%, transparent);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: 2px;
+      padding: 0 2px;
+      text-decoration: none;
+    }
+  }
+
+  /* Desktop Package Table (>= 601px) */
+  @media (min-width: 601px) {
+    #maincontent .md3e-software-table-section .md3e-data-scroll {
+      overflow-x: auto;
+      width: 100%;
+      border-radius: var(--md-sys-shape-corner-medium);
+    }
+
+    #maincontent table#packages.md3e-software-table {
+      display: table;
+      width: 100%;
+      min-inline-size: 38.75rem;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0.25rem 0;
+      overflow: visible;
+
+      & :is(thead, tbody) {
+        display: table-row-group;
+        width: 100%;
+      }
+
+      & :is(tr, .tr, .cbi-section-table-row, .cbi-section-table-titles, .table-titles) {
+        display: table-row;
+        position: static;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        overflow: visible;
+        flex: none;
+        flex-wrap: nowrap;
+        grid-template-columns: none;
+      }
+
+      & :is(th, td, .th, .td, .cbi-section-table-cell) {
+        display: table-cell;
+        flex: none;
+        width: auto;
+        max-width: none;
+
+        &::before {
+          display: none;
+          content: none;
+        }
+      }
+
+      & tr th {
+        background: transparent;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.75rem 1rem;
+        border-bottom: var(--_settings-divider, 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent));
+
+        &:nth-child(3),
+        &:last-child {
+          text-align: end;
+        }
+      }
+
+      & :is(th:nth-child(1), td:nth-child(1)) { width: 22%; min-inline-size: 8.75rem; }
+      & :is(th:nth-child(2), td:nth-child(2)) { width: 18%; min-inline-size: 7.5rem; }
+      & :is(th:nth-child(3), td:nth-child(3)) { width: 12%; min-inline-size: 5rem; }
+      & :is(th:nth-child(4), td:nth-child(4)) { width: 36%; min-inline-size: 12.5rem; }
+      & :is(th:nth-child(5), td:nth-child(5)) { width: 12%; min-inline-size: 5.625rem; }
+
+      & tr td {
+        padding: 0.75rem 1rem;
+        border-bottom: var(--_settings-divider, 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent));
+        font-size: 0.8125rem;
+        color: var(--md-sys-color-on-surface);
+        vertical-align: middle;
+
+        &:nth-child(1) {
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-weight: 600;
+        }
+
+        &:nth-child(2) {
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-size: 0.75rem;
+          color: var(--md-sys-color-on-surface-variant);
+          white-space: nowrap;
+        }
+
+        &:nth-child(3) {
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-size: 0.75rem;
+          text-align: end;
+          white-space: nowrap;
+        }
+
+        &:nth-child(4) {
+          color: var(--md-sys-color-on-surface-variant);
+          line-height: 1.4;
+          overflow-wrap: break-word;
+        }
+
+        &:nth-child(5) {
+          text-align: end;
+          white-space: nowrap;
+
+          & > :is(button, .btn) {
+            block-size: 1.875rem;
+            min-block-size: 1.875rem;
+          }
+        }
+      }
+
+      & tr:hover:not(.placeholder) td {
+        background: var(--md-sys-color-surface-container);
+      }
+
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        min-inline-size: 0;
+
+        & :is(th, td) { padding: 0.5rem 0.625rem; }
+        & :is(th:nth-child(1), td:nth-child(1)) { min-inline-size: 6.875rem; }
+        & :is(th:nth-child(2), td:nth-child(2)) { min-inline-size: 5.3125rem; }
+        & :is(th:nth-child(3), td:nth-child(3)) { min-inline-size: 4.0625rem; }
+        & :is(th:nth-child(4), td:nth-child(4)) { min-inline-size: 10rem; }
+        & :is(th:nth-child(5), td:nth-child(5)) { min-inline-size: 5rem; }
+      }
+    }
+  }
+
+  /* Mobile Package Card Rows (<= 600px) */
+  @media (max-width: 600px) {
+    #maincontent .md3e-software-table-section .md3e-data-scroll {
+      overflow-x: visible;
+      width: 100%;
+    }
+
+    #maincontent table#packages.md3e-software-table {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      min-inline-size: 0;
+      width: 100%;
+      margin: 0;
+      border-collapse: separate;
+      border-spacing: 0;
+
+      & :is(thead, tbody) {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+      }
+
+      & :is(tr.table-titles, tr.cbi-section-table-titles) {
+        display: none;
+      }
+
+      & tr:not(.placeholder):not(.table-titles):not(.cbi-section-table-titles) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 0.5rem;
+        row-gap: 0.25rem;
+        align-items: start;
+        padding: 0.625rem 0;
+        margin: 0;
+        border-block-start: 0;
+        box-sizing: border-box;
+        width: 100%;
+        transition: background-color var(--md-sys-motion-effects-fast);
+
+        &:not(:last-child) {
+          border-bottom: var(--_settings-divider, 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent));
+        }
+
+        &:hover {
+          background: var(--md-sys-color-surface-container);
+        }
+      }
+
+      & tr td {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+
+        &:nth-child(1) {
+          grid-column: 1 / 2;
+          grid-row: 1 / 2;
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: var(--md-sys-color-on-surface);
+          word-break: break-word;
+          overflow-wrap: anywhere;
+          align-self: center;
+          padding: 0;
+          line-height: 1.3;
+        }
+
+        &:nth-child(5) {
+          grid-column: 2 / 3;
+          grid-row: 1 / 2;
+          justify-self: end;
+          align-self: center;
+          padding: 0;
+          white-space: nowrap;
+
+          & > :is(button, .btn) {
+            block-size: 1.75rem;
+            min-block-size: 1.75rem;
+            max-block-size: 1.75rem;
+            padding: 0 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            margin: 0;
+          }
+        }
+
+        &:nth-child(2) {
+          grid-column: 1 / 2;
+          grid-row: 2 / 3;
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-size: 0.75rem;
+          color: var(--md-sys-color-on-surface-variant);
+          padding: 0.125rem 0 0;
+          overflow-wrap: anywhere;
+          line-height: 1.3;
+        }
+
+        &:nth-child(3) {
+          grid-column: 2 / 3;
+          grid-row: 2 / 3;
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-size: 0.75rem;
+          color: var(--md-sys-color-outline);
+          text-align: end;
+          padding: 0.125rem 0 0;
+          white-space: nowrap;
+          align-self: center;
+          line-height: 1.3;
+        }
+
+        &:nth-child(4) {
+          grid-column: 1 / 3;
+          grid-row: 3 / 4;
+          padding: 0.25rem 0 0;
+          color: var(--md-sys-color-on-surface-variant);
+          font-size: 0.8125rem;
+          line-height: 1.4;
+          word-break: break-word;
+          overflow-wrap: anywhere;
+
+          & > .md3e-pkg-desc-toggle {
+            all: unset;
+            box-sizing: border-box;
+            width: 100%;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: start;
+            font: inherit;
+            color: inherit;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: color var(--md-sys-motion-effects-fast);
+
+            &:hover {
+              color: var(--md-sys-color-on-surface);
+            }
+
+            &:focus-visible {
+              outline: 2px solid var(--md-sys-color-primary);
+              outline-offset: 2px;
+            }
+          }
+
+          &.is-expanded > .md3e-pkg-desc-toggle,
+          & > .md3e-pkg-desc-toggle[aria-expanded="true"] {
+            -webkit-line-clamp: unset;
+            line-clamp: unset;
+            overflow: visible;
+          }
+        }
+      }
+
+      & tr.placeholder {
+        display: block;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+
+        & td {
+          display: block;
+          width: 100%;
+          padding: 0.75rem 0.25rem;
+        }
+      }
+    }
+  }
+
+  /* Centered Pill Pager */
+  .md3e-pager-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.75rem 0;
+    margin: 0;
+    width: 100%;
+
+    &:is(.is-empty, .is-loading, [hidden]) {
+      display: none;
+    }
+
+    & > .pager {
+      flex: 0 0 auto;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      background: var(--md-sys-color-surface-container);
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-full);
+      padding: 0.25rem 0.5rem;
+      box-shadow: none;
+
+      & > * {
+        flex: 0 0 auto;
+      }
+
+      & > :is(button, .btn) {
+        inline-size: 2rem;
+        block-size: 2rem;
+        min-inline-size: 0;
+        min-block-size: 0;
+        border-radius: var(--md-sys-shape-corner-full);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--md-sys-color-on-surface);
+        cursor: pointer;
+        font-size: 1rem;
+        line-height: 1;
+        transition:
+          background-color var(--md-sys-motion-effects-fast),
+          border-radius var(--md-sys-motion-spatial-fast);
+
+        &:hover:not([disabled]) {
+          background: var(--md-sys-color-surface-container-highest);
+        }
+
+        &:active:not([disabled]) {
+          border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
+        }
+
+        &[disabled] {
+          opacity: 0.38;
+          cursor: not-allowed;
+        }
+      }
+
+      & > .text {
+        font-size: 0.8125rem;
+        color: var(--md-sys-color-on-surface-variant);
+        font-weight: 500;
+        padding: 0 0.625rem;
+        font-variant-numeric: tabular-nums;
+        user-select: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      padding: 0.5rem 0;
+
+      & > .pager {
+        padding: 0.2rem 0.375rem;
+        gap: 0.25rem;
+
+        & > :is(button, .btn) {
+          inline-size: 1.75rem;
+          block-size: 1.75rem;
+          font-size: 0.875rem;
+        }
+
+        & > .text {
+          font-size: 0.75rem;
+          padding: 0 0.5rem;
+        }
+      }
+    }
+  }
+
+  /* Empty & Loading States inside Placeholder */
+  .md3e-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    margin: 0 auto;
+    max-inline-size: 27.5rem;
+    box-sizing: border-box;
+    text-align: center;
+    animation:
+      md3e-software-empty-move var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing) both,
+      md3e-software-empty-fade var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) both;
+
+    @media (max-width: 640px) {
+      padding: 0.75rem 0.5rem;
+      gap: 0.25rem;
+    }
+
+    @media (max-width: 380px) {
+      padding: 0.5rem 0;
+    }
+  }
+
+  .md3e-empty-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .md3e-empty-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.4;
+    margin: 0;
+
+    & strong {
+      color: var(--md-sys-color-primary);
+    }
+
+    @media (max-width: 640px) {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .md3e-empty-subtitle {
+    font-size: 0.8125rem;
+    color: var(--md-sys-color-on-surface-variant);
+    line-height: 1.4;
+    margin: 0;
+
+    @media (max-width: 640px) {
+      font-size: 0.75rem;
+    }
+  }
+
+  .md3e-empty-action {
+    margin-top: 0.75rem;
+    min-block-size: 2.25rem;
+    padding: 0 1.25rem;
+    border-radius: var(--md-sys-shape-corner-full);
+    border: 0;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition:
+      background-color var(--md-sys-motion-effects-fast),
+      border-radius var(--md-sys-motion-spatial-fast);
+
+    &:hover {
+      background: color-mix(in oklab, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+    }
+
+    &:active {
+      border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
+    }
+
+    @media (max-width: 640px) {
+      margin-top: 0.375rem;
+      min-block-size: 2rem;
+      padding: 0 1rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  .md3e-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem 1.5rem;
+    margin: 0 auto;
+
+    @media (max-width: 640px) {
+      padding: 1.25rem 0.5rem;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 380px) {
+      padding: 0.75rem 0;
+    }
+  }
+
+  .md3e-loading-spinner {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border: 3px solid color-mix(in oklab, var(--md-sys-color-primary) 20%, transparent);
+    border-top-color: var(--md-sys-color-primary);
+    border-radius: var(--md-sys-shape-corner-full);
+    animation: md3e-software-spin 800ms linear infinite;
+  }
+
+  .md3e-loading-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  @media (max-width: 380px) {
+    #maincontent table#packages.md3e-software-table tr.placeholder td {
+      padding: 0.75rem 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .md3e-loading-spinner {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .md3e-software-disk-card,
+    .md3e-i18n-segmented,
+    .md3e-pager-container > .pager {
+      border: 1px solid ButtonText;
+    }
+
+    [data-page="admin-system-package-manager"] #maincontent ul.cbi-tabmenu.mode > li.cbi-tab > a,
+    .md3e-i18n-segmented .md3e-i18n-pill.is-checked {
+      forced-color-adjust: none;
+      border: 2px solid Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+@layer overrides {
+  .md3e-native-row-action {
+    display: none;
   }
 }

@@ -6,7 +6,7 @@
 	const boardinfo = ubus.call('system', 'board');
 	const uci = cursor();
 	const tokens = uci.get_all('md3e', 'theme') || {};
-	const release_cache_version = '1.1.0-5';
+	const release_cache_version = '1.2.0-1';
 	const icon_cache_version = `${tokens.icon_cache_version || '0'}-${release_cache_version}`;
 	const asset_cache_version = `${tokens.asset_cache_version || '0'}-${release_cache_version}`;
 	let logo_png = tokens.logo_png || 'logo.svg';
@@ -24,11 +24,13 @@
 	<head>
 		<meta charset="utf-8">
 		<title>{{ striptags(`${dispatched?.title ?  `${_(dispatched.title)} - ` : ''}${boardinfo.hostname ?? '?'}`) }}</title>
+		<meta name="color-scheme" content="light dark">
 		<script>
 			const themeStorageKey = 'md3e.theme';
 			const themeSourceStorageKey = 'md3e.theme.source';
 			const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
 			const validThemes = ['light', 'dark', 'device'];
+			let themeTransitionTimer = null;
 
 			const readThemeStorage = (key) => {
 				try {
@@ -59,8 +61,13 @@
 			const getThemeSource = () => readThemeStorage(themeSourceStorageKey) === 'manual' ? 'manual' : 'device';
 
 			const syncThemeAttributes = (isDark, mode) => {
+				const scheme = isDark ? 'dark' : 'light';
 				document.documentElement.setAttribute('data-darkmode', String(isDark));
 				document.documentElement.setAttribute('data-theme-mode', mode);
+
+				const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+				if (colorSchemeMeta)
+					colorSchemeMeta.setAttribute('content', mode === 'device' ? 'light dark' : scheme);
 
 				if (document.body) {
 					document.body.setAttribute('data-darkmode', String(isDark));
@@ -68,18 +75,27 @@
 				}
 			};
 
-			const setTheme = (theme, source = 'device') => {
+			const setTheme = (theme, source = 'device', animate = false) => {
 				const current = getThemePreference(theme, source === 'manual');
 				const isDark = current === 'dark' || (current === 'device' && themeMedia.matches);
 
-				document.documentElement.classList.add('theme-transition');
+				if (animate) {
+					if (themeTransitionTimer)
+						clearTimeout(themeTransitionTimer);
+					document.documentElement.classList.add('theme-transition');
+				}
 				syncThemeAttributes(isDark, current);
 				writeThemeStorage(themeStorageKey, current);
 				writeThemeStorage(themeSourceStorageKey, source === 'manual' ? 'manual' : 'device');
 				window.dispatchEvent(new CustomEvent('md3e:themechange', {
 					detail: { theme: current, isDark: isDark }
 				}));
-				setTimeout(() => document.documentElement.classList.remove('theme-transition'), 500);
+				if (animate) {
+					themeTransitionTimer = setTimeout(() => {
+						document.documentElement.classList.remove('theme-transition');
+						themeTransitionTimer = null;
+					}, 360);
+				}
 			};
 
 			const syncToggle = () => {
@@ -105,11 +121,11 @@
 
 			};
 
-			setTheme(getThemePreference(), getThemeSource());
+			setTheme(getThemePreference(), getThemeSource(), false);
 
 			const syncDeviceTheme = () => {
 				if (getThemePreference() === 'device')
-					setTheme('device'), syncToggle();
+					setTheme('device', 'device', true), syncToggle();
 			};
 
 			if (themeMedia.addEventListener)
@@ -127,13 +143,13 @@
 				document.querySelectorAll('.theme-toggle').forEach(btn => {
 					btn.addEventListener('click', () => {
 						const isDark = document.documentElement.getAttribute('data-darkmode') === 'true';
-						setTheme(isDark ? 'light' : 'dark', 'manual');
+						setTheme(isDark ? 'light' : 'dark', 'manual', true);
 						syncToggle();
 					});
 				});
 
 				document.querySelectorAll('.theme-switcher .theme-option').forEach(opt => {
-					opt.addEventListener('click', () => (setTheme(opt.dataset.theme, 'manual'), syncToggle()));
+					opt.addEventListener('click', () => (setTheme(opt.dataset.theme, 'manual', true), syncToggle()));
 				});
 
 				const updateNavbarOpacity = () => {
@@ -150,45 +166,45 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 		<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
 		<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
-		<meta name="color-scheme" content="light dark">
-		<meta name="view-transition" content="same-origin">
 		<style>
-			@media (min-width: {{ desktop_layout_min_width }}px) {
-				#maincontent > .docs-sidebar,
-				#maincontent > .docs-sidebar .docs-sidebar-shell,
-				#maincontent > .docs-sidebar .docs-sidebar-nav,
-				#maincontent > .docs-sidebar #sidebar-nav-host {
-					width: var(--nav-rail-width) !important;
-					min-width: var(--nav-rail-width) !important;
-					max-width: var(--nav-rail-width) !important;
+			@layer reset, tokens, base, layout, components, pages, overrides, plugins, utilities;
+			@layer layout {
+				@media (min-width: {{ desktop_layout_min_width }}px) {
+					#maincontent > .docs-sidebar,
+					#maincontent > .docs-sidebar .docs-sidebar-shell,
+					#maincontent > .docs-sidebar .docs-sidebar-nav,
+					#maincontent > .docs-sidebar #sidebar-nav-host {
+						width: var(--nav-rail-width);
+						min-width: var(--nav-rail-width);
+						max-width: var(--nav-rail-width);
+					}
+
+					#maincontent > .docs-content {
+						margin-left: calc(var(--nav-rail-width) + 1rem);
+						position: relative;
+						z-index: 0;
+					}
 				}
 
-				#maincontent > .docs-content {
-					margin-left: calc(var(--nav-rail-width) + 1rem);
-					position: relative;
-					z-index: 0;
-				}
-			}
+				@media (max-width: {{ mobile_layout_max_width }}px) {
+					body[data-layout-mode="desktop"] #maincontent > .docs-sidebar,
+					body[data-layout-mode="desktop"] #maincontent > .docs-sidebar .docs-sidebar-shell,
+					body[data-layout-mode="desktop"] #maincontent > .docs-sidebar .docs-sidebar-nav,
+					body[data-layout-mode="desktop"] #maincontent > .docs-sidebar #sidebar-nav-host {
+						width: var(--nav-rail-width);
+						min-width: var(--nav-rail-width);
+						max-width: var(--nav-rail-width);
+					}
 
-			@media (max-width: {{ mobile_layout_max_width }}px) {
-				body[data-layout-mode="desktop"] #maincontent > .docs-sidebar,
-				body[data-layout-mode="desktop"] #maincontent > .docs-sidebar .docs-sidebar-shell,
-				body[data-layout-mode="desktop"] #maincontent > .docs-sidebar .docs-sidebar-nav,
-				body[data-layout-mode="desktop"] #maincontent > .docs-sidebar #sidebar-nav-host {
-					width: var(--nav-rail-width) !important;
-					min-width: var(--nav-rail-width) !important;
-					max-width: var(--nav-rail-width) !important;
-				}
-
-				body[data-layout-mode="desktop"] #maincontent > .docs-content {
-					margin-left: calc(var(--nav-rail-width) + 0.75rem) !important;
-					position: relative;
-					z-index: 0;
+					body[data-layout-mode="desktop"] #maincontent > .docs-content {
+						margin-left: calc(var(--nav-rail-width) + 0.75rem);
+						position: relative;
+						z-index: 0;
+					}
 				}
 			}
 		</style>
 		<link rel="stylesheet" href="{{ media }}/main.css?v={{ asset_cache_version }}">
-		<link rel="stylesheet" href="{{ media }}/components.css?v={{ asset_cache_version }}">
 		<link rel="icon" href="{{ media }}/images/{{ logo_png }}?v={{ icon_cache_version }}" sizes="32x32">
 		{% if (node?.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ node.css }}">
@@ -235,7 +251,7 @@
 				</div>
 				<div class="header-spacer"></div>
 				<div class="header-actions">
-					<button class="theme-toggle" id="theme-toggle" aria-label="{{ _('Toggle dark mode') }}">
+					<button type="button" class="theme-toggle" id="theme-toggle" aria-label="{{ _('Toggle dark mode') }}">
 						{% include('themes/md3e/icon_theme_sun') %}
 						{% include('themes/md3e/icon_theme_moon') %}
 					</button>
@@ -247,14 +263,16 @@
 			</div>
 			{% include('themes/md3e/mobile_topbar', {
 				in_dialog: false, brand_url: home_url, brand_label: striptags(boardinfo.hostname ?? '?'),
-				brand_src: `${media}/images/${logo_png}?v=${icon_cache_version}`
+				brand_src: `${media}/images/${logo_png}?v=${icon_cache_version}`,
+				page_title: striptags(_(pageTitle))
 			}) %}
 		</header>
 
-		<dialog class="mobile-menu-overlay" id="mobile-menu-overlay" aria-label="{{ _("Primary navigation") }}" data-mobile-view="menu">
+		<dialog class="mobile-menu-overlay" id="mobile-menu-overlay" closedby="any" aria-label="{{ _("Primary navigation") }}" data-mobile-view="menu">
 			{% include('themes/md3e/mobile_topbar', {
 				in_dialog: true, brand_url: home_url, brand_label: striptags(boardinfo.hostname ?? '?'),
-				brand_src: `${media}/images/${logo_png}?v=${icon_cache_version}`
+				brand_src: `${media}/images/${logo_png}?v=${icon_cache_version}`,
+				page_title: ""
 			}) %}
 			<div class="mobile-nav">
 				<div class="mobile-nav-list" id="mobile-nav-list"></div>
@@ -286,7 +304,7 @@
 						<div class="sidebar-indicators-slot" id="sidebar-indicators-slot">
 							<div id="indicators" class="sidebar-indicators"></div>
 						</div>
-						<button class="theme-toggle sidebar-tool sidebar-tool-toggle" aria-label="{{ _('Toggle dark mode') }}">
+						<button type="button" class="theme-toggle sidebar-tool sidebar-tool-toggle" aria-label="{{ _('Toggle dark mode') }}">
 							{% include('themes/md3e/icon_theme_sun') %}
 							{% include('themes/md3e/icon_theme_moon') %}
 						</button>

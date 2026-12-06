@@ -1,38 +1,71 @@
 @layer components {
-  @keyframes dropdown-enter {
+  @keyframes dropdown-scale {
     from {
-      opacity: 0;
-      transform: scale(0.96) translateY(-4px);
+      transform: scale(0.94) translateY(-4px);
     }
     to {
-      opacity: 1;
       transform: scale(1) translateY(0);
     }
   }
 
-  /* Shared dropdown panel styles (outline-select + cbi-dropdown) */
-  .outline-select.open .outline-select-panel,
-  .cbi-dropdown[open] > ul.dropdown {
-    @apply absolute left-0 z-[120] block w-max min-w-full max-w-[calc(100vw-2rem)] overflow-x-auto overflow-y-auto border p-1.5 shadow-md;
-    max-height: min(16rem, 45vh);
-    max-height: min(16rem, 45dvh);
-    overscroll-behavior: contain;
-    border-radius: var(--md-sys-shape-corner-large);
-    border-color: var(--md-sys-color-outline-variant);
-    background: var(--md-sys-color-surface-container-highest);
-    background-clip: padding-box;
-    opacity: 1;
-    box-shadow:
-      0 18px 34px -22px var(--expressive-shadow),
-      0 0 0 1px var(--md-sys-color-outline-variant);
-    animation: dropdown-enter 200ms cubic-bezier(0.3, 0, 0, 1);
+  @keyframes dropdown-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
+  /* Shared M3 Expressive dropdown panel (outline-select + cbi-dropdown) */
+  .outline-select.open .outline-select-panel,
+  .cbi-dropdown[open] > ul.dropdown {
+    position: absolute;
+    left: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: max-content;
+    min-width: 100%;
+    max-width: calc(100vw - 2rem);
+    max-height: min(16rem, 45vh);
+    max-height: min(16rem, 45dvh);
+    overflow-x: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.375rem;
+    border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 58%, transparent);
+    border-radius: var(--md-sys-shape-corner-large, 16px);
+    /* Crisp M3E elevated menu surface so secondary-container selection pops unmistakably */
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    background-clip: padding-box;
+    opacity: 1;
+    box-shadow: var(--md-sys-elevation-level2, 0 2px 6px 2px rgb(0 0 0 / 0.15));
+    transform-origin: top center;
+    animation:
+      dropdown-scale var(--md-sys-motion-spatial-fast) both,
+      dropdown-fade var(--md-sys-motion-effects-fast) both;
+  }
+
+  [data-darkmode="true"] .outline-select.open .outline-select-panel,
+  [data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown {
+    background: var(--md-sys-color-surface-container-high);
+    border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 48%, transparent);
+  }
+
+  /* Preserve v1.1.0-r5 compact-modal-safe fixed positioning */
   .outline-select.open .outline-select-panel.align-end:not(.md3e-dropdown-fixed),
   .cbi-dropdown[open] > ul.dropdown.align-end:not(.md3e-dropdown-fixed) {
-    left: auto !important;
-    right: 0 !important;
+    left: auto;
+    right: 0;
     transform-origin: top right;
+  }
+
+  .outline-select.open .outline-select-panel.above,
+  .cbi-dropdown[open] > ul.dropdown.above {
+    transform-origin: bottom center;
   }
 
   .outline-select.open .outline-select-panel.above.align-end,
@@ -40,22 +73,59 @@
     transform-origin: bottom right;
   }
 
-  /* Shared dropdown option styles */
+  /* M3 Expressive grouped menu item corners (4px inner, 12px outer top/bottom, 12px selected) */
   .outline-select-option,
   .cbi-dropdown[open] > ul.dropdown > li {
-    @apply flex cursor-pointer items-center gap-2 whitespace-nowrap px-3 py-2 text-sm transition-colors duration-100;
-    color: color-mix(in oklab, var(--md-sys-color-on-surface) 90%, transparent);
-    border-radius: var(--md-sys-shape-corner-medium);
-    background: var(--md-sys-color-surface-container-highest);
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.75rem;
+    font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+    line-height: 1.25;
+    color: var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    background: transparent;
+    transition:
+      border-radius var(--md-sys-motion-spatial-fast),
+      background-color var(--md-sys-motion-effects-fast),
+      color var(--md-sys-motion-effects-fast);
 
-    &:hover {
-      color: var(--md-sys-color-primary);
-      background: var(--md-sys-color-primary-container);
+    &:first-child {
+      border-radius:
+        var(--md-sys-shape-corner-medium, 12px)
+        var(--md-sys-shape-corner-medium, 12px)
+        var(--md-sys-shape-corner-extra-small, 4px)
+        var(--md-sys-shape-corner-extra-small, 4px);
+    }
+
+    &:last-child {
+      border-radius:
+        var(--md-sys-shape-corner-extra-small, 4px)
+        var(--md-sys-shape-corner-extra-small, 4px)
+        var(--md-sys-shape-corner-medium, 12px)
+        var(--md-sys-shape-corner-medium, 12px);
+    }
+
+    &:only-child {
+      border-radius: var(--md-sys-shape-corner-medium, 12px);
+    }
+
+    @media (hover: hover) {
+      &:hover:not([aria-disabled="true"], .selected, [selected]) {
+        background: color-mix(in oklab, var(--md-sys-color-on-surface) 8%, transparent);
+        border-radius: var(--md-sys-shape-corner-medium, 12px);
+      }
     }
 
     &::before {
       content: "";
-      @apply block h-3 w-3 shrink-0;
+      display: block;
+      width: 0.875rem;
+      height: 0.875rem;
+      flex-shrink: 0;
     }
   }
 
@@ -67,7 +137,6 @@
     content: none;
   }
 
-  /* Custom value input inside dropdown panels: crisp border & readable placeholder in light & dark modes. */
   .cbi-dropdown[open] > ul.dropdown > li > form > input,
   .cbi-dropdown[open] > ul.dropdown > li > input[type="text"] {
     color: var(--md-sys-color-on-surface);
@@ -79,16 +148,23 @@
     }
   }
 
-  /* Shared selected option styles */
+  /* High-contrast M3 Expressive selected option */
   .outline-select-option.selected,
   .cbi-dropdown[open] > ul.dropdown > li[selected] {
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
+    border-radius: var(--md-sys-shape-corner-medium, 12px);
+    font-weight: 600;
 
     &::before {
       background: currentColor;
       mask: url("@assets/icons/check.svg") center / cover no-repeat;
     }
+  }
+
+  .outline-select-option[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   /* Shared Row Action Menu & Popover */
@@ -97,63 +173,102 @@
     display: inline-grid;
     place-items: center;
     flex: 0 0 auto;
-    inline-size: 2.5rem !important;
-    block-size: 2.5rem !important;
-    min-inline-size: 2.5rem !important;
-    min-block-size: 2.5rem !important;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    height: 2.5rem;
     margin: 0;
-    padding: 0 !important;
+    padding: 0;
     border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 65%, transparent);
-    border-radius: var(--md-sys-shape-corner-full);
-    background: color-mix(in oklab, var(--md-sys-color-surface-container-highest) 72%, transparent);
+    border-radius: var(--md-sys-shape-corner-full, 9999px);
+    background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface);
     cursor: pointer;
     line-height: 1;
+    transition:
+      border-radius var(--md-sys-motion-spatial-fast),
+      background-color var(--md-sys-motion-effects-fast);
 
     &:hover,
     &:focus-visible {
       background: var(--md-sys-color-surface-container-highest);
       color: var(--md-sys-color-on-surface);
     }
+
+    &:active {
+      border-radius: var(--md-sys-shape-pressed-sm, 8px);
+    }
   }
 
   .md3e-row-menu {
     position: fixed;
     margin: 0;
-    padding: 0.35rem;
-    border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 45%, transparent);
-    border-radius: var(--md-sys-shape-corner-medium);
-    background: var(--md-sys-color-surface-container-high);
+    padding: 0.375rem;
+    border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 55%, transparent);
+    border-radius: var(--md-sys-shape-corner-large, 16px);
+    background: var(--md-sys-color-surface-container-low);
     color: var(--md-sys-color-on-surface);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    box-shadow: var(--md-sys-elevation-level2, 0 2px 6px 2px rgb(0 0 0 / 0.15));
     display: none;
     flex-direction: column;
-    gap: 0.25rem;
-    min-inline-size: 8rem;
+    gap: 2px;
+    min-inline-size: 8.5rem;
     z-index: 150;
+
+    [data-darkmode="true"] & {
+      background: var(--md-sys-color-surface-container-high);
+    }
 
     &:popover-open {
       display: flex;
+      animation:
+        dropdown-scale var(--md-sys-motion-spatial-fast) both,
+        dropdown-fade var(--md-sys-motion-effects-fast) both;
     }
 
     button {
       display: flex;
       align-items: center;
-      justify-content: flex-start !important;
+      justify-content: flex-start;
       inline-size: 100%;
+      min-inline-size: 0;
+      height: auto;
+      min-height: 2.35rem;
       padding: 0.45rem 0.75rem;
       border: 0;
-      border-radius: var(--md-sys-shape-corner-small);
+      border-radius: var(--md-sys-shape-corner-extra-small, 4px);
       background: transparent;
-      font-size: var(--md-sys-typescale-body-medium-size);
+      font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
       font-weight: 500;
       color: var(--md-sys-color-on-surface);
       cursor: pointer;
       text-align: start;
+      transition:
+        border-radius var(--md-sys-motion-spatial-fast),
+        background-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast);
+
+      &:first-child {
+        border-radius:
+          var(--md-sys-shape-corner-medium, 12px)
+          var(--md-sys-shape-corner-medium, 12px)
+          var(--md-sys-shape-corner-extra-small, 4px)
+          var(--md-sys-shape-corner-extra-small, 4px);
+      }
+
+      &:last-child {
+        border-radius:
+          var(--md-sys-shape-corner-extra-small, 4px)
+          var(--md-sys-shape-corner-extra-small, 4px)
+          var(--md-sys-shape-corner-medium, 12px)
+          var(--md-sys-shape-corner-medium, 12px);
+      }
 
       &:hover,
       &:focus-visible {
-        background: var(--md-sys-color-surface-container-highest);
+        background: color-mix(in oklab, var(--md-sys-color-on-surface) 8%, transparent);
+        border-radius: var(--md-sys-shape-corner-medium, 12px);
       }
 
       &:disabled {
@@ -162,11 +277,12 @@
       }
 
       &.md3e-row-menu-danger {
-        color: var(--md-sys-color-error) !important;
+        color: var(--md-sys-color-error);
 
         &:hover,
         &:focus-visible {
-          background: color-mix(in oklab, var(--md-sys-color-error-container) 40%, transparent) !important;
+          background: color-mix(in oklab, var(--md-sys-color-error-container) 55%, transparent);
+          color: var(--md-sys-color-on-error-container);
         }
       }
     }
@@ -174,10 +290,10 @@
 
   /* Danger Confirm Modal */
   #modal_overlay .md3e-danger-confirm {
-    border-color: color-mix(in oklab, var(--md-sys-color-error) 40%, transparent) !important;
+    border-color: color-mix(in oklab, var(--md-sys-color-error) 45%, transparent);
 
     h4 {
-      color: var(--md-sys-color-error) !important;
+      color: var(--md-sys-color-error);
     }
   }
 
@@ -185,8 +301,8 @@
     .outline-select.open .outline-select-panel,
     .cbi-dropdown[open] > ul.dropdown {
       max-width: calc(100vw - 1.25rem);
-      padding: 0.25rem;
-      border-radius: var(--md3e-subcard-radius, 0.75rem);
+      padding: 0.3rem;
+      border-radius: var(--md-sys-shape-corner-large, 16px);
     }
 
     .outline-select-option,
@@ -199,8 +315,8 @@
     }
 
     .md3e-row-menu {
-      min-inline-size: 7rem;
-      padding: 0.25rem;
+      min-inline-size: 7.5rem;
+      padding: 0.3rem;
 
       button {
         padding: 0.4rem 0.65rem;
@@ -212,10 +328,24 @@
   @media (max-width: 360px) {
     button.md3e-row-menu-trigger,
     .md3e-row-menu-trigger {
-      inline-size: var(--md3e-control-height, 2.375rem) !important;
-      block-size: var(--md3e-control-height, 2.375rem) !important;
-      min-inline-size: var(--md3e-control-height, 2.375rem) !important;
-      min-block-size: var(--md3e-control-height, 2.375rem) !important;
+      inline-size: var(--md3e-control-height, 2.375rem);
+      block-size: var(--md3e-control-height, 2.375rem);
+      min-inline-size: var(--md3e-control-height, 2.375rem);
+      min-block-size: var(--md3e-control-height, 2.375rem);
+      height: var(--md3e-control-height, 2.375rem);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .outline-select.open .outline-select-panel,
+    .cbi-dropdown[open] > ul.dropdown,
+    .md3e-row-menu {
+      border: 1px solid CanvasText;
+    }
+
+    .outline-select-option.selected,
+    .cbi-dropdown[open] > ul.dropdown > li[selected] {
+      border: 2px solid Highlight;
     }
   }
 }

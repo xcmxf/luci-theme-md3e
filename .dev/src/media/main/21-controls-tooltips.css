@@ -1,29 +1,54 @@
 @layer components {
   @layer tooltip {
     .cbi-tooltip {
-      @apply bg-tooltip-bg border-border/60 absolute z-110 max-w-[13rem] rounded-md border px-2 py-2 text-xs leading-4 break-normal whitespace-normal opacity-0 scale-95 shadow-md pointer-events-none;
+      position: absolute;
+      z-index: 110;
+      max-width: 14rem;
+      border-radius: var(--md-sys-shape-corner-small, 8px);
+      border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 45%, transparent);
+      background-color: var(--md-sys-color-inverse-surface);
       color: var(--md-sys-color-inverse-on-surface);
+      padding: 0.45rem 0.65rem;
+      font-size: var(--md-sys-typescale-body-small-size, 0.75rem);
+      line-height: var(--md-sys-typescale-body-small-line-height, 1rem);
+      overflow-wrap: break-word;
+      white-space: normal;
+      opacity: 0;
+      transform: scale(0.95);
+      box-shadow: var(--md-sys-elevation-level2, 0 2px 6px 2px rgb(0 0 0 / 0.15));
+      pointer-events: none;
+      transform-origin: var(--tooltip-origin, center bottom);
+      transition:
+        opacity var(--md-sys-motion-effects-fast),
+        transform var(--md-sys-motion-spatial-fast),
+        visibility 0ms linear var(--md-sys-motion-effects-fast-duration, 225ms);
 
       & :is(strong, em, code, a, span, p) {
         color: inherit;
       }
-      transform-origin: var(--tooltip-origin, center bottom);
-      transition:
-        opacity 150ms ease-out,
-        transform 150ms ease-out,
-        visibility 0ms linear 150ms;
 
       &.error {
-        @apply border-error/40 bg-error text-error-foreground;
+        border-color: color-mix(in oklab, var(--md-sys-color-error) 40%, transparent);
+        background-color: var(--md-sys-color-error-container);
+        color: var(--md-sys-color-on-error-container);
       }
+
       &.success {
-        @apply border-success/40 bg-success text-success-foreground;
+        border-color: color-mix(in oklab, var(--md-sys-color-secondary) 40%, transparent);
+        background-color: var(--md-sys-color-secondary-container);
+        color: var(--md-sys-color-on-secondary-container);
       }
+
       &.info {
-        @apply border-info/40 bg-info text-info-foreground;
+        border-color: color-mix(in oklab, var(--md-sys-color-primary) 40%, transparent);
+        background-color: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
       }
+
       &.notice {
-        @apply border-warning/40 bg-warning text-warning-foreground;
+        border-color: color-mix(in oklab, var(--md-sys-color-tertiary) 40%, transparent);
+        background-color: var(--md-sys-color-tertiary-container);
+        color: var(--md-sys-color-on-tertiary-container);
       }
     }
 
@@ -33,22 +58,47 @@
 
     .cbi-tooltip-container,
     [data-tooltip]:not(.cbi-dropdown, .outline-select, input, select, textarea, button, .btn, .cbi-button) {
-      @apply relative inline-block cursor-help whitespace-nowrap underline decoration-current decoration-dotted underline-offset-2 transition-all duration-200;
+      position: relative;
+      display: inline-block;
+      cursor: help;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      transition: color var(--md-sys-motion-effects-fast);
 
       & .cbi-tooltip {
-        @apply invisible scale-95 opacity-0 pointer-events-none;
+        visibility: hidden;
+        transform: scale(0.95);
+        opacity: 0;
+        pointer-events: none;
         transition:
-          opacity 150ms ease-out,
-          transform 150ms ease-out,
-          visibility 0ms linear 150ms;
+          opacity var(--md-sys-motion-effects-fast),
+          transform var(--md-sys-motion-spatial-fast),
+          visibility 0ms linear var(--md-sys-motion-effects-fast-duration, 225ms);
       }
 
       &:hover .cbi-tooltip {
-        @apply visible scale-100 opacity-100;
+        visibility: visible;
+        transform: scale(1);
+        opacity: 1;
         transition:
-          opacity 200ms ease-out 300ms,
-          transform 200ms ease-out 300ms,
-          visibility 0ms linear 300ms;
+          opacity var(--md-sys-motion-effects-fast) 250ms,
+          transform var(--md-sys-motion-spatial-fast) 250ms,
+          visibility 0ms linear 250ms;
+      }
+    }
+
+    /* Pill badges and segmented controls should never display noisy dotted underlines */
+    :is(.zonebadge, .ifacebadge, .label, .md3e-i18n-pill):is(.cbi-tooltip-container, [data-tooltip]),
+    :is(.zonebadge, .ifacebadge, .label, .md3e-i18n-pill) :is(.cbi-tooltip-container, [data-tooltip]) {
+      text-decoration: none;
+    }
+
+    @media (forced-colors: active) {
+      .cbi-tooltip {
+        border: 1px solid CanvasText;
       }
     }
   }

@@ -2,18 +2,25 @@
   @layer form {
     .cbi-input-invalid,
     .cbi-value-error {
-      @apply !border-error/70 focus:!ring-error/40;
+      border-color: var(--md-sys-color-error);
+
+      &:focus,
+      &:focus-visible {
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-sys-color-error) 24%, transparent);
+      }
     }
 
     .cbi-value {
-      @apply relative items-start py-0;
-      border: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
+      position: relative;
+      align-items: start;
+      padding-block: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
       display: flex;
       flex-direction: row;
-      gap: var(--space-lg);
-      margin-bottom: var(--space-lg);
+      gap: var(--space-lg, 1.5rem);
+      margin-bottom: var(--space-lg, 1.5rem);
 
       &:last-child {
         margin-bottom: 0;
@@ -22,6 +29,9 @@
       &.md3e-value-dropdown-open {
         z-index: 90;
         isolation: isolate;
+      }
+
+      #maincontent &.md3e-value-dropdown-open:not(:has(.above, .md3e-dropdown-fixed)) {
         margin-bottom: max(9rem, 22vh);
 
         @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
@@ -30,20 +40,26 @@
       }
 
       & .cbi-value-title {
-        @apply flex-none font-medium;
-        width: 13rem !important;
-        padding: 0 !important;
-        font-size: var(--md-sys-typescale-title-small-size);
-        line-height: var(--md-sys-typescale-title-small-line-height);
+        flex: none;
+        width: 13rem;
+        padding: 0;
+        text-align: left;
+        grid-column: 1;
+        grid-row: 1;
+        font-size: var(--md-sys-typescale-title-small-size, 0.9375rem);
+        line-height: var(--md-sys-typescale-title-small-line-height, 1.25rem);
+        font-weight: 550;
         letter-spacing: 0.01em;
         text-transform: none;
-        color: color-mix(in oklab, var(--foreground) 72%, transparent);
+        color: var(--md-sys-color-on-surface);
+
         @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-          width: auto !important;
+          width: auto;
           margin-bottom: 0;
           font-size: 0.875rem;
           line-height: 1.25rem;
         }
+
         @media (max-width: 480px) {
           font-size: 0.84rem;
           line-height: 1.2rem;
@@ -51,46 +67,121 @@
       }
 
       & .cbi-value-field {
-        @apply flex-1 p-0 font-medium;
+        flex: 1;
+        padding: 0;
         min-width: 0;
         max-width: min(100%, 46rem);
-        font-size: var(--md-sys-typescale-body-large-size);
-        line-height: var(--md-sys-typescale-body-large-line-height);
-        color: var(--foreground);
+        justify-self: stretch;
+        text-align: right;
+        grid-column: 2;
+        font-size: var(--md-sys-typescale-body-large-size, 1rem);
+        line-height: var(--md-sys-typescale-body-large-line-height, 1.5rem);
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface);
         letter-spacing: 0;
-        @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-          max-width: 100%;
-          font-size: var(--md-sys-typescale-body-medium-size);
-          line-height: var(--md-sys-typescale-body-medium-line-height);
+
+        &.md3e-value-field-dropdown-open {
+          position: relative;
+          z-index: 91;
+          overflow: visible;
         }
 
-        /* Modern Progress/Stats */
-        & .progress, & .cbi-progressbar {
-          @apply mt-4;
-          height: 14px;
-          border-radius: 999px;
+        @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+          width: 100%;
+          max-width: 100%;
+          justify-self: stretch;
+          text-align: left;
+          grid-row: auto;
+          grid-column: auto;
+          font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+          line-height: var(--md-sys-typescale-body-medium-line-height, 1.25rem);
+
+          /* Full-width text inputs & wrapped inputs on mobile (Services / honk, System, DHCP) */
+          & > :is(
+            input[type="text"],
+            input[type="password"],
+            input[type="number"],
+            input[type="url"],
+            input[type="email"],
+            input[type="search"],
+            textarea,
+            .cbi-input-text,
+            .outline-select,
+            .cbi-dropdown:not(.btn, .cbi-button)
+          ),
+          & > div:not(.control-group):not(.cbi-dynlist):has(> :is(input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], .cbi-input-text, textarea)),
+          & > div:not(.control-group):not(.cbi-dynlist) > :is(input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], .cbi-input-text, textarea) {
+            width: 100%;
+            max-width: 100%;
+          }
+        }
+
+        &.md3e-value-field-textarea {
+          justify-self: stretch;
+          text-align: left;
+        }
+
+        &.md3e-value-field-control {
+          font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+          line-height: var(--md-sys-typescale-body-medium-line-height, 1.25rem);
+          font-weight: 400;
+          color: color-mix(in oklab, var(--md-sys-color-on-surface) 90%, transparent);
+          letter-spacing: 0;
+          text-align: left;
+        }
+
+        &.md3e-value-field-disabled-dropdown {
+          cursor: not-allowed;
+        }
+
+        /* Linear Progress inside form fields (M3E 8px rounded track + 4px stop dot) */
+        & .progress,
+        & .cbi-progressbar.md3e-linear-progress {
+          position: relative;
+          margin-top: 0.75rem;
+          height: 8px;
+          min-height: 8px;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
           border: none;
-          background: color-mix(in oklab, var(--md-sys-color-surface-container-highest) 65%, transparent);
-          box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+          background: var(--md-sys-color-secondary-container);
           overflow: hidden;
-          & > .progress-bar, & > div {
-            @apply h-full transition-all duration-700 ease-out;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            border-radius: 999px;
-            box-shadow: 0 0 12px var(--primary-fixed-dim);
+
+          &:not(:has(> .md3e-progress-stop))::after {
+            content: "";
+            position: absolute;
+            inset-inline-end: 2px;
+            top: 50%;
+            width: 4px;
+            height: 4px;
+            transform: translateY(-50%);
+            border-radius: var(--md-sys-shape-corner-full, 9999px);
+            background: var(--md-sys-color-primary);
+            pointer-events: none;
+          }
+
+          & > .progress-bar,
+          & > div {
+            height: 100%;
+            background: var(--md-sys-color-primary);
+            border-radius: var(--md-sys-shape-corner-full, 9999px);
+            transition: width var(--md-sys-motion-spatial-default);
           }
         }
       }
 
       /* Stack vertically for data-heavy items or mobile */
       &.md3e-value-progress {
-        @apply flex-col items-stretch gap-2;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+
         & .cbi-value-title {
-          width: 100% !important;
+          width: 100%;
         }
+
         & .cbi-value-field {
-          font-size: var(--md-sys-typescale-title-large-size);
-          line-height: var(--md-sys-typescale-title-large-line-height);
+          font-size: var(--md-sys-typescale-title-large-size, 1.375rem);
+          line-height: var(--md-sys-typescale-title-large-line-height, 1.75rem);
         }
       }
 
@@ -101,14 +192,10 @@
         margin-bottom: var(--md3e-section-gap, 0.875rem);
 
         & .cbi-value-title {
-          width: 100% !important;
+          width: 100%;
         }
 
-        & .cbi-value-field {
-          font-size: var(--md-sys-typescale-body-medium-size);
-          line-height: var(--md-sys-typescale-body-medium-line-height);
-        }
-
+        /* Keep right-aligned switch rows on narrow mobile screens */
         &:has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])):not(:has(> .cbi-value-field > .cbi-value-description)) {
           flex-direction: row;
           align-items: center;
@@ -118,13 +205,13 @@
           & > .cbi-value-title {
             flex: 1 1 auto;
             min-width: min(10rem, 65%);
-            width: auto !important;
+            width: auto;
             margin-bottom: 0;
           }
 
           & > .cbi-value-field {
             flex: none;
-            width: auto !important;
+            width: auto;
           }
         }
       }
@@ -138,75 +225,32 @@
         gap: 0.2rem;
         margin-bottom: 0.5rem;
       }
+
       & + .cbi-value {
-        margin-top: 0 !important;
+        margin-top: 0;
       }
 
       &.hidden {
-        @apply hidden;
-      }
-
-      & > .cbi-value-title {
-        @apply text-left;
-        grid-column: 1;
-        grid-row: 1;
+        display: none;
       }
 
       & .cbi-value-description {
-        @apply mt-1 block max-w-[58ch] wrap-break-word;
-        font-size: var(--md-sys-typescale-body-small-size);
-        line-height: var(--md-sys-typescale-body-small-line-height);
-        color: color-mix(in oklab, var(--foreground) 60%, transparent);
-      }
-
-      & > .cbi-value-field {
-        @apply max-w-full min-w-0 justify-self-stretch text-right;
-        grid-column: 2;
-
-        &.md3e-value-field-dropdown-open {
-          position: relative;
-          z-index: 91;
-          overflow: visible;
-        }
-
-        @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-          justify-self: stretch;
-          text-align: left;
-          grid-row: auto;
-          grid-column: auto;
-        }
-
-        &.md3e-value-field-textarea {
-          @apply justify-self-stretch text-left;
-        }
-
-        &.md3e-value-field-control {
-          font-size: var(--md-sys-typescale-body-medium-size);
-          line-height: var(--md-sys-typescale-body-medium-line-height);
-          font-weight: 400;
-          color: color-mix(in oklab, var(--foreground) 88%, transparent);
-          letter-spacing: 0;
-          text-align: left;
-        }
-
-        &.md3e-value-field-disabled-dropdown {
-          @apply cursor-not-allowed;
-        }
-
-        /* Fallback for descriptions not yet moved by JS */
-        & .cbi-value-description {
-          @apply mt-1 text-xs leading-snug wrap-break-word;
-          color: color-mix(in oklab, var(--foreground) 60%, transparent);
-        }
+        margin-top: 0.25rem;
+        display: block;
+        max-width: 58ch;
+        overflow-wrap: break-word;
+        font-size: 0.8125rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--md-sys-color-on-surface-variant);
       }
 
       & > .cbi-section,
       & > .cbi-tblsection {
-        @apply w-full;
+        width: 100%;
         grid-column: 1 / -1;
       }
 
-      /* Custom mount-point widgets (no standard title/field) span full width */
       &.md3e-value-custom-mount > :first-child {
         grid-column: 1 / -1;
         flex: 1 1 100%;
@@ -236,12 +280,10 @@
         text-align: left;
       }
 
-      #maincontent .cbi-value.md3e-value-port-dropdown > .cbi-value-field > .cbi-dropdown:not(.btn):not(.cbi-button) {
-        width: auto !important;
+      #maincontent .cbi-value.md3e-value-port-dropdown > .cbi-value-field > .cbi-dropdown:not(.btn, .cbi-button) {
+        width: auto;
         max-width: min(18rem, 100%);
       }
-
-
     }
 
     .cbi-value.md3e-value-progress {
@@ -251,8 +293,8 @@
       row-gap: 0.7rem;
       padding: 1rem 1.1rem;
       border-bottom: 0;
-      border-radius: 1.25rem;
-      background: color-mix(in oklab, var(--md-sys-color-surface-container-high) 54%, transparent);
+      border-radius: var(--md-sys-shape-corner-large-increased, 20px);
+      background: var(--md-sys-color-surface-container);
       box-shadow: none;
 
       & > .cbi-value-title {
@@ -273,8 +315,8 @@
         max-width: none;
         justify-self: stretch;
         text-align: left;
-        font-size: var(--md-sys-typescale-title-medium-size);
-        line-height: var(--md-sys-typescale-title-medium-line-height);
+        font-size: var(--md-sys-typescale-title-medium-size, 1rem);
+        line-height: var(--md-sys-typescale-title-medium-line-height, 1.5rem);
       }
 
       @media (max-width: 640px) {
@@ -289,51 +331,143 @@
         & > .cbi-value-field {
           width: 100%;
         }
+
         & > .cbi-value-title {
           margin-bottom: 0.15rem;
         }
       }
     }
 
+    /* M3 Expressive Dynamic List items (Input Chips / Tonal List Items) */
     .cbi-dynlist {
-      @apply flex w-full flex-row flex-wrap items-start gap-2;
+      display: flex;
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: start;
+      gap: 0.5rem;
 
       & .item {
-        @apply border-border/80 bg-panel-bg pointer-events-auto relative inline-flex grow cursor-move items-center gap-2 overflow-hidden rounded-xl border py-2 pr-9 pl-3.5 text-left font-mono text-sm leading-snug shadow-sm transition-all duration-200 select-text max-md:py-1.5 max-md:pr-8 max-md:pl-3;
+        pointer-events: auto;
+        position: relative;
+        display: inline-flex;
+        flex-grow: 1;
         flex-basis: auto;
+        cursor: move;
+        align-items: center;
+        gap: 0.5rem;
+        overflow: hidden;
+        border-radius: var(--md-sys-shape-corner-medium, 12px);
+        border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 75%, transparent);
+        background: var(--md-sys-color-surface-container);
+        padding: 0.5rem 2.25rem 0.5rem 0.875rem;
+        text-align: left;
+        font-family: var(--font-mono);
+        font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+        line-height: 1.375;
+        user-select: text;
+        transition:
+          border-radius var(--md-sys-motion-spatial-fast),
+          transform var(--md-sys-motion-spatial-fast),
+          background-color var(--md-sys-motion-effects-fast),
+          border-color var(--md-sys-motion-effects-fast);
+
+        @media (max-width: 767px) {
+          padding: 0.375rem 2rem 0.375rem 0.75rem;
+        }
+
         &::after {
-          @apply bg-muted text-muted-foreground absolute top-1/2 -translate-y-1/2 right-2 inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-xl text-sm font-medium;
-          --tw-content: '\00D7';
-          content: var(--tw-content);
+          content: "\00D7";
+          position: absolute;
+          top: 50%;
+          inset-inline-end: 0.5rem;
+          transform: translateY(-50%);
+          display: inline-flex;
+          height: 1.5rem;
+          width: 1.5rem;
+          flex-shrink: 0;
+          cursor: pointer;
+          align-items: center;
+          justify-content: center;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          background: var(--md-sys-color-surface-container-highest);
+          color: var(--md-sys-color-on-surface-variant);
+          font-size: 0.875rem;
+          font-weight: 500;
         }
 
         &.dragging {
-          @apply scale-95 cursor-grabbing opacity-50 shadow-2xl;
+          transform: scale(0.96);
+          cursor: grabbing;
+          opacity: 0.5;
+          box-shadow: var(--md-sys-elevation-level3, 0 4px 8px 3px rgb(0 0 0 / 0.15));
         }
 
         &.drag-over {
-          @apply border-primary/60 bg-primary/5 ring-primary/30 scale-105 shadow-lg ring-2;
+          border-color: var(--md-sys-color-primary);
+          background: color-mix(in oklab, var(--md-sys-color-primary-container) 35%, var(--md-sys-color-surface-container));
+          box-shadow: 0 0 0 2px color-mix(in oklab, var(--md-sys-color-primary) 30%, transparent);
+          transform: scale(1.02);
         }
 
         & > span,
         & > code {
-          @apply pointer-events-none w-full rounded-lg font-mono leading-relaxed break-all;
+          pointer-events: none;
+          width: 100%;
+          border-radius: var(--md-sys-shape-corner-small, 8px);
+          font-family: var(--font-mono);
+          line-height: 1.5;
+          word-break: break-all;
         }
       }
 
       & .placeholder {
-        @apply break-all;
+        word-break: break-all;
       }
 
       & .add-item {
-        @apply inline-flex w-full items-center gap-1.5 rounded-none border-0 bg-transparent p-0 transition-all duration-200;
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        gap: 0.375rem;
+        border-radius: 0;
+        border: 0;
+        background: transparent;
+        padding: 0;
 
         & > input {
-          @apply min-w-61 max-lg:min-w-0 flex-1;
+          min-width: 15rem;
+          flex: 1;
+
+          @media (max-width: 1023px) {
+            min-width: 0;
+          }
         }
 
         & > .cbi-button {
-          @apply inline-flex h-6! w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-muted p-0 text-sm font-medium text-muted-foreground shadow-none transition-colors duration-150 hover:bg-primary/10 hover:text-primary active:scale-95;
+          display: inline-flex;
+          height: 2rem;
+          min-height: 2rem;
+          width: 2rem;
+          min-inline-size: 2rem;
+          flex-shrink: 0;
+          cursor: pointer;
+          align-items: center;
+          justify-content: center;
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+          border: 0;
+          background: var(--md-sys-color-secondary-container);
+          padding: 0;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: var(--md-sys-color-on-secondary-container);
+          box-shadow: none;
+
+          @media (hover: hover) {
+            &:hover {
+              background: color-mix(in oklab, var(--md-sys-color-on-secondary-container) 8%, var(--md-sys-color-secondary-container));
+            }
+          }
         }
 
         & > .cbi-dropdown:not(.btn, .cbi-button) {
@@ -344,23 +478,59 @@
       }
     }
 
-    /* Label vs description contrast hierarchy: crisp primary-ink label, muted helper description. */
-    :is(#maincontent, #modal_overlay) .cbi-value > .cbi-value-title {
-      color: var(--md-sys-color-on-surface) !important;
-      font-weight: 550;
-    }
-
-    :is(#maincontent, #modal_overlay) .cbi-value .cbi-value-description {
-      color: color-mix(in oklab, var(--md-sys-color-on-surface-variant) 85%, transparent) !important;
-      font-size: 0.8125rem;
-      font-weight: 400;
-      line-height: 1.4;
-    }
-
     /* Prevent wrapped .cbi-dropdown fields (e.g. Firewall -- add IP -- / -- add MAC --) from collapsing half-width. */
     :is(#maincontent, #modal_overlay) .cbi-value > .cbi-value-field > :is(.cbi-dropdown:not(.btn, .cbi-button), div:has(> .cbi-dropdown:not(.btn, .cbi-button):only-child) > .cbi-dropdown:not(.btn, .cbi-button)) {
       width: 100%;
       min-width: 0;
+    }
+
+    /* Third-party Services (e.g. honk) running/stopped status badge polish */
+    #maincontent .cbi-value-field #honk-status em.du-running,
+    #maincontent .cbi-value-field em.du-running {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      margin-inline-end: 0.35rem;
+      border-radius: var(--md-sys-shape-corner-full, 9999px);
+      background: color-mix(in oklab, var(--success, #16a34a) 16%, var(--md-sys-color-surface-container-high));
+      color: var(--success-foreground, #15803d);
+      font-style: normal;
+      font-size: var(--md-sys-typescale-label-medium-size, 0.75rem);
+      font-weight: 600;
+      vertical-align: middle;
+
+      &::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: var(--md-sys-shape-corner-full, 9999px);
+        background: currentColor;
+      }
+    }
+
+    #maincontent .cbi-value-field #honk-status em.du-stopped,
+    #maincontent .cbi-value-field em.du-stopped {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      margin-inline-end: 0.35rem;
+      border-radius: var(--md-sys-shape-corner-full, 9999px);
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+      font-style: normal;
+      font-size: var(--md-sys-typescale-label-medium-size, 0.75rem);
+      font-weight: 600;
+      vertical-align: middle;
+
+      &::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: var(--md-sys-shape-corner-full, 9999px);
+        background: var(--md-sys-color-error);
+      }
     }
   }
 }

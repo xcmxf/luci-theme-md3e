@@ -1,463 +1,534 @@
-/* Content rows: no borders, stronger row surface, no corner artifacts. */
-#maincontent :is(.table, .cbi-section-table):where(:not(.md3e-process-table, .md3e-stats-matrix, :is(.md3e-overview-data-scroll, .md3e-data-scroll) > table)) {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: separate !important;
-  border-spacing: 0 0.55rem !important;
+/* Content rows, tonal settings cards, and dynamic lists (explicit @layer components). */
+@layer components {
+  /* Borderless nested tonal table rows matching Overview DHCP Leases in Light & Dark modes. */
+  #maincontent :is(.table, .cbi-section-table):where(:not(.md3e-process-table, .md3e-stats-matrix, :is(.md3e-overview-data-scroll, .md3e-data-scroll) > table)) {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 0.45rem;
 
-  :is(th, td, .th, .td, .cbi-section-table-cell) {
-    word-break: normal;
-    overflow-wrap: anywhere;
-    min-width: 0;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    padding-block: var(--md3e-row-pad-y, 0.625rem) !important;
-    padding-inline: var(--md3e-row-pad-x, 1rem) !important;
-    color: color-mix(in oklab, var(--md-sys-color-on-surface, #1d1b20) 88%, transparent);
-    line-height: 1.35;
-
-    &:first-child {
-      color: color-mix(in oklab, var(--md-sys-color-on-surface-variant, #49454f) 82%, transparent) !important;
-      font-size: 0.9rem;
-      font-weight: 500;
+    & :is(th, td, .th, .td, .cbi-section-table-cell) {
+      word-break: normal;
+      overflow-wrap: anywhere;
+      min-width: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      padding-block: var(--md3e-row-pad-y, 0.625rem);
+      padding-inline: var(--md3e-row-pad-x, 1rem);
+      color: var(--md-sys-color-on-surface);
       line-height: 1.35;
-    }
-    &:not(:first-child) {
-      color: var(--md-sys-color-on-surface, #1d1b20) !important;
-      font-weight: 500;
-    }
-  }
 
-  :is(tr, .tr, .cbi-section-table-row) {
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: color-mix(in oklab, var(--md-sys-color-surface-container-low, #f7f7fc) 88%, transparent);
-    box-shadow: none !important;
-  }
+      &:first-child {
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.35;
+        border-start-start-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+        border-end-start-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+      }
 
-  :is(tbody tr:nth-child(even), .tr:nth-child(even), .cbi-section-table-row:nth-child(even)) {
-    background: color-mix(in oklab, var(--md-sys-color-surface-container, #f1f1f8) 92%, transparent);
-  }
+      &:last-child {
+        border-start-end-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+        border-end-end-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+      }
 
-  :is(tbody tr:hover, .tr:hover, .cbi-section-table-row:hover) {
-    background: color-mix(in oklab, var(--md-sys-color-surface-container-high, #ececf4) 94%, transparent);
-  }
-}
-
-#maincontent .cbi-value {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: color-mix(in oklab, var(--md-sys-color-surface-container-low, #f7f7fc) 88%, transparent);
-  box-shadow: none !important;
-  padding-block: var(--md3e-row-pad-y, 0.625rem) !important;
-  padding-inline: var(--md3e-row-pad-x, 1rem) !important;
-  column-gap: 0.8rem;
-  align-items: center;
-}
-
-@media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-  #maincontent .cbi-section-node .cbi-value:not(.md3e-tonal-data):not(.md3e-tonal-settings) {
-    padding-inline: 0 !important;
-  }
-}
-
-#maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]):not(.md3e-tonal-settings) > .cbi-value:not(.hidden):not(.md3e-tonal-data) {
-  margin-block: 0 !important;
-  padding-block: 0.75rem !important;
-  border-radius: 0 !important;
-}
-
-#maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]):not(.md3e-tonal-settings) > .cbi-value:not(.hidden):not(.md3e-tonal-data) ~ .cbi-value:not(.hidden):not(.md3e-tonal-data) {
-  border-block-start: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent) !important;
-}
-
-/* Keep toggle switches right-aligned with title + description on the left,
-   and right-align button/action-only fields on narrow screens across all CBI pages (including Services). */
-@media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-  #maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]) > .cbi-value:not(.hidden):has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])):not(:has(> .cbi-value-field :is(input:not([type="checkbox"]):not([type="hidden"]), select, textarea))) {
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 0.75rem !important;
-
-    > .cbi-value-title {
-      flex: 1 1 auto !important;
-      width: auto !important;
-      min-width: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
+      &:not(:first-child) {
+        color: var(--md-sys-color-on-surface);
+        font-weight: 500;
+      }
     }
 
-    > .cbi-value-field {
-      flex: none !important;
-      width: auto !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: flex-end !important;
+    & :is(tr, .tr, .cbi-section-table-row):not(.table-titles):not(.cbi-section-table-titles):not(.cbi-section-table-descr) {
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+      background: var(--md-sys-color-surface-container);
+      box-shadow: none;
+      transition: background-color var(--md-sys-motion-effects-fast);
+    }
+
+    & :is(tbody tr:not(.table-titles):not(.cbi-section-table-titles):not(.cbi-section-table-descr):hover, .tr:not(.table-titles):not(.cbi-section-table-titles):not(.cbi-section-table-descr):hover, .cbi-section-table-row:hover) {
+      background: var(--md-sys-color-surface-container-high);
     }
   }
 
-  #maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]) > .cbi-value:not(.hidden):has(> .cbi-value-field :is(button, .btn, .cbi-button)):not(:has(> .cbi-value-field :is(input:not([type="button"]):not([type="submit"]):not([type="hidden"]), select, textarea, .cbi-dynlist))) > .cbi-value-field {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 0.45rem !important;
-    width: 100% !important;
-    text-align: end !important;
+  #maincontent .cbi-value {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding-block: var(--md3e-row-pad-y, 0.625rem);
+    padding-inline: var(--md3e-row-pad-x, 1rem);
+    column-gap: 0.8rem;
+    align-items: center;
+    transition: background-color var(--md-sys-motion-effects-fast);
   }
-}
 
-#maincontent .cbi-value:hover {
-  background: color-mix(in oklab, var(--md-sys-color-surface-container-high, #ececf4) 94%, transparent);
-}
+  @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+    #maincontent .cbi-value {
+      align-items: stretch;
+    }
 
-#maincontent :is(.cbi-value-title, .cbi-value-field) {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
+    #maincontent .cbi-section-node .cbi-value:not(.md3e-tonal-data):not(.md3e-tonal-settings) {
+      padding-inline: 0;
+    }
 
-#maincontent .cbi-value.md3e-value-rich-content {
-  padding-block: 0.85rem !important;
-}
+    #maincontent .cbi-value:not(.hidden) > .cbi-value-field {
+      width: 100%;
+    }
+  }
 
-#maincontent .cbi-value-title {
-  color: color-mix(in oklab, var(--md-sys-color-on-surface-variant, #49454f) 82%, transparent) !important;
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
+  /* Crisp row dividers on Settings & Services (including third-party pages like honk). */
+  #maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]):not(.md3e-tonal-settings) > .cbi-value:not(.hidden):not(.md3e-tonal-data) {
+    margin-block: 0;
+    padding-block: 0.75rem;
+    border-radius: 0;
+  }
 
-#maincontent .cbi-value-field {
-  color: var(--md-sys-color-on-surface, #1d1b20) !important;
-  font-weight: 500;
-  flex: 1 1 0 !important;
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-}
+  #maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]):not(.md3e-tonal-settings) > .cbi-value:not(.hidden):not(.md3e-tonal-data) ~ .cbi-value:not(.hidden):not(.md3e-tonal-data) {
+    border-block-start: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent);
+  }
 
-/* LuCI dynamic lists must shrink inside form rows instead of sizing from their contents. */
-#maincontent .cbi-dynlist,
-#maincontent .cbi-value-field > .cbi-dynlist {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  gap: 0.45rem 0.5rem;
-}
+  /* Guardrail: keep toggle switches right-aligned with title on the left, and right-align
+     button/action-only rows on narrow screens across all CBI pages (including Services). */
+  @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+    #maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]) > .cbi-value:not(.hidden):has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])):not(:has(> .cbi-value-field :is(input:not([type="checkbox"]):not([type="hidden"]), select, textarea, .cbi-value-description))) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
 
-#maincontent .cbi-dynlist > .item {
-  flex: 1 1 min(15.5rem, 100%);
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
+      & > .cbi-value-title {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+      }
 
-#maincontent .cbi-dynlist > .item > span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+      & > .cbi-value-field {
+        flex: none;
+        width: auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+    }
 
-#maincontent .cbi-dynlist > .add-item {
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  gap: 0.5rem;
-}
+    #maincontent :is(.cbi-section-node, .cbi-section-node-tabbed > [data-tab]) > .cbi-value:not(.hidden):has(> .cbi-value-field :is(button, .btn, .cbi-button)):not(:has(> .cbi-value-field :is(input:not([type="button"]):not([type="submit"]):not([type="hidden"]), select, textarea, .cbi-dynlist))) > .cbi-value-field {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      width: 100%;
+      text-align: end;
+    }
+  }
 
-#maincontent .cbi-dynlist > .add-item > .cbi-input-text {
-  flex: 1 1 0;
-  min-width: 0;
-  width: auto;
-}
+  #maincontent .cbi-value:hover {
+    background: color-mix(in oklab, var(--md-sys-color-on-surface) 4%, transparent);
+  }
 
-#maincontent .cbi-dynlist > .add-item > .cbi-button,
-#maincontent .cbi-dynlist > .add-item > .cbi-button-add {
-  flex: 0 0 auto;
-  width: auto !important;
-  min-width: max-content;
-  min-height: 2.65rem;
-  height: 2.65rem !important;
-  padding-inline: 1rem !important;
-  border-radius: 999px;
-  white-space: nowrap;
-  font-size: 0.9rem;
-  line-height: 1;
-  text-indent: 0;
-}
+  #maincontent :is(.cbi-value-title, .cbi-value-field) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
 
-@media (max-width: 480px) {
+  #maincontent .cbi-value.md3e-value-rich-content {
+    padding-block: 0.85rem;
+  }
+
+  #maincontent .cbi-value-title {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  #maincontent .cbi-value-field {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+
+    & > div:not(.control-group):not(.cbi-dynlist):has(> :is(input.cbi-input-text, input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], textarea)) {
+      width: 100%;
+      max-width: 28rem;
+      margin-inline-start: auto;
+      text-align: start;
+
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        max-width: 100%;
+        margin-inline-start: 0;
+      }
+
+      & > :is(input.cbi-input-text, input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], textarea) {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    & > :is(input.cbi-input-text, input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"]) {
+      width: 100%;
+      max-width: 28rem;
+
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        max-width: 100%;
+      }
+    }
+  }
+
+  /* LuCI dynamic lists must shrink inside form rows instead of sizing from their contents. */
+  #maincontent .cbi-dynlist,
+  #maincontent .cbi-value-field > .cbi-dynlist {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 0.45rem 0.5rem;
+  }
+
+  #maincontent .cbi-dynlist > .item {
+    flex: 1 1 min(15.5rem, 100%);
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  #maincontent .cbi-dynlist > .item > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   #maincontent .cbi-dynlist > .add-item {
-    flex-wrap: wrap;
-    gap: 0.375rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    gap: 0.5rem;
   }
 
   #maincontent .cbi-dynlist > .add-item > .cbi-input-text {
-    flex: 1 1 8rem;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
   }
 
   #maincontent .cbi-dynlist > .add-item > .cbi-button,
   #maincontent .cbi-dynlist > .add-item > .cbi-button-add {
-    min-height: var(--md3e-control-height, 2.375rem);
-    height: var(--md3e-control-height, 2.375rem) !important;
-    padding-inline: var(--md3e-control-pad-inline, 0.75rem) !important;
-    font-size: 0.8125rem;
-  }
-}
-
-/* Ensure hidden CBI values are strictly not displayed across all specificity layers */
-#maincontent .cbi-value.hidden,
-#maincontent .cbi-section-node .cbi-value.hidden {
-  display: none !important;
-}
-
-/* Shared tonal form group for native settings rows. */
-:is(#maincontent, .md3e-native-editor) .md3e-tonal-shell,
-:is(#maincontent, .md3e-native-editor) .md3e-tonal-settings > .cbi-section-node {
-  padding: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-:is(#maincontent, .md3e-native-editor) :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
-  --_settings-divider: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent);
-  container: md3e-settings / inline-size;
-  padding: .625rem clamp(.875rem, 2.5vw, 1.5rem) .5rem !important;
-  border-radius: var(--md3e-card-radius, var(--md-sys-shape-corner-extra-large)) !important;
-  background: var(--md-sys-color-surface-container-low) !important;
-  box-shadow: none !important;
-
-  > .cbi-title {
-    margin: 0 0 0.45rem !important;
-    padding: 0 !important;
+    flex: 0 0 auto;
+    width: auto;
+    min-inline-size: 4.5rem;
+    min-block-size: 2.65rem;
+    block-size: 2.65rem;
+    padding-inline: 1.125rem;
+    border-radius: var(--md-sys-shape-corner-full);
+    white-space: nowrap;
+    font-size: 0.9rem;
+    line-height: 1;
+    text-indent: 0;
   }
 
-  > h3 {
-    margin: .3rem 0 .45rem;
-    color: var(--md-sys-color-on-surface);
-    font-size: var(--md-sys-typescale-title-large-size);
-    line-height: var(--md-sys-typescale-title-large-line-height);
-    font-weight: 600;
-  }
-
-  > h4 {
-    margin: .3rem 0 .45rem;
-    color: var(--md-sys-color-on-surface);
-    font-size: var(--md-sys-typescale-title-medium-size);
-    font-weight: 600;
-  }
-
-  > .cbi-section-descr {
-    margin: 0 0 .35rem;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-
-}
-
-:is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) {
-  > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount),
-  > .cbi-section-node > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount) {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: .35rem 1rem !important;
-    padding: .55rem 0 !important;
-    background: transparent !important;
-
-    &:not(.md3e-value-dropdown-open) { margin-block: 0 !important; }
-    & ~ .cbi-value:not(.hidden) { border-block-start: var(--_settings-divider) !important; }
-
-    > .cbi-value-title {
-      width: auto !important;
-      margin: 0 !important;
-      overflow-wrap: anywhere;
+  @media (max-width: 480px) {
+    #maincontent .cbi-dynlist > .add-item {
+      flex-wrap: wrap;
+      gap: 0.375rem;
     }
 
-    > .cbi-value-field {
-      text-align: start;
-      > :is(input.cbi-input-text, select, textarea, .cbi-dropdown:not(.btn, .cbi-button)),
-      > div:has(> select + .outline-select),
-      > div:has(> select + .outline-select) > .outline-select,
-      > div:has(> select + .outline-select) > .outline-select > .outline-select-trigger,
-      > .outline-select:only-child,
-      > .outline-select:only-child > .outline-select-trigger {
-        inline-size: 100% !important;
-        max-inline-size: none !important;
-      }
+    #maincontent .cbi-dynlist > .add-item > .cbi-input-text {
+      flex: 1 1 8rem;
     }
 
-    @container md3e-settings (width >= 38rem) {
-      flex-direction: row !important;
-      align-items: start !important;
-      justify-content: space-between;
-
-      > .cbi-value-title { flex: 0 1 min(36%, 15rem) !important; padding-block: .5rem !important; }
-      > .cbi-value-field {
-        flex: 1 1 auto !important;
-        max-inline-size: 28rem !important;
-        margin-inline-start: auto !important;
-      }
-    }
-
-    &:not(:has(> .cbi-value-title)),
-    &:has(> .cbi-value-title:empty) {
-      > .cbi-value-field {
-        flex: 1 1 100% !important;
-        max-inline-size: 100% !important;
-        margin-inline-start: 0 !important;
-      }
-    }
-
-    &:has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])) {
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between;
-
-      > .cbi-value-title { flex: 1 1 auto !important; padding: 0 !important; }
-      > .cbi-value-field { flex: none !important; width: auto !important; }
-    }
-
-    &:has(> .cbi-value-field > :is(button, .cbi-button):only-child),
-    &:has(> .cbi-value-field > output > :is(button, .cbi-button):only-child):not(:has(> .cbi-value-field > :not(output):not(input[type="hidden"]))) {
-      @container md3e-settings (width >= 38rem) {
-        align-items: center !important;
-
-        > .cbi-value-title { flex: 1 1 auto !important; max-inline-size: 42rem; }
-        > .cbi-value-field { flex: none !important; width: auto !important; max-inline-size: none !important; margin-inline-start: auto !important; }
-      }
+    #maincontent .cbi-dynlist > .add-item > .cbi-button,
+    #maincontent .cbi-dynlist > .add-item > .cbi-button-add {
+      min-block-size: var(--md3e-control-height, 2.375rem);
+      block-size: var(--md3e-control-height, 2.375rem);
+      padding-inline: var(--md3e-control-pad-inline, 0.9rem);
+      font-size: 0.8125rem;
     }
   }
-}
 
-#maincontent .cbi-value.md3e-tonal-data:not(.hidden) {
-  display: block !important;
-  max-width: 100%;
-  margin-block: 0 var(--md3e-section-gap, 1rem) !important;
-}
+  /* Ensure LuCI conditional hidden CBI values never unhide via flex/grid row rules. */
+  #maincontent .cbi-value.hidden,
+  #maincontent .cbi-section-node .cbi-value.hidden,
+  #modal_overlay .cbi-value.hidden {
+    display: none !important;
+  }
 
-@media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+  /* Shared borderless primary tonal cards for native settings & data sections. */
+  :is(#maincontent, .md3e-native-editor) .md3e-tonal-shell,
+  :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings > .cbi-section-node {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
   :is(#maincontent, .md3e-native-editor) :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
-    padding: 0.5rem var(--md3e-card-pad, 1rem) 0.45rem !important;
+    --_settings-divider: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent);
+    container: md3e-settings / inline-size;
+    padding: 0.75rem clamp(0.875rem, 2.5vw, 1.5rem) 0.625rem;
+    border: 0;
+    border-radius: var(--md3e-card-radius, var(--md-sys-shape-corner-extra-large, 1.75rem));
+    background: var(--md-sys-color-surface-container-low);
+    box-shadow: none;
+
+    & > .cbi-title {
+      margin: 0 0 0.45rem;
+      padding: 0;
+    }
+
+    & > h3 {
+      margin: 0.3rem 0 0.45rem;
+      color: var(--md-sys-color-on-surface);
+      font-size: var(--md-sys-typescale-title-large-size);
+      line-height: var(--md-sys-typescale-title-large-line-height);
+      font-weight: 600;
+    }
+
+    & > h4 {
+      margin: 0.3rem 0 0.45rem;
+      color: var(--md-sys-color-on-surface);
+      font-size: var(--md-sys-typescale-title-medium-size);
+      font-weight: 600;
+    }
+
+    & > .cbi-section-descr {
+      margin: 0 0 0.35rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+  }
+
+  :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) {
+    & > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount),
+    & > .cbi-section-node > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem 1rem;
+      padding: 0.55rem 0;
+      background: transparent;
+
+      &:not(.md3e-value-dropdown-open) {
+        margin-block: 0;
+      }
+
+      & ~ .cbi-value:not(.hidden) {
+        border-block-start: var(--_settings-divider);
+      }
+
+      & > .cbi-value-title {
+        width: auto;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      & > .cbi-value-field {
+        text-align: start;
+
+        & > :is(input.cbi-input-text, input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], select, textarea, .cbi-dropdown:not(.btn, .cbi-button)),
+        & > div:not(.control-group):not(.cbi-dynlist):has(> :is(input.cbi-input-text, input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], select, textarea)),
+        & > div:not(.control-group):not(.cbi-dynlist) > :is(input.cbi-input-text, input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="email"], input[type="search"], select, textarea),
+        & > div:has(> select + .outline-select),
+        & > div:has(> select + .outline-select) > .outline-select,
+        & > div:has(> select + .outline-select) > .outline-select > .outline-select-trigger,
+        & > .outline-select:only-child,
+        & > .outline-select:only-child > .outline-select-trigger {
+          inline-size: 100%;
+          max-inline-size: none;
+        }
+      }
+
+      @container md3e-settings (width >= 38rem) {
+        flex-direction: row;
+        align-items: start;
+        justify-content: space-between;
+
+        & > .cbi-value-title {
+          flex: 0 1 min(36%, 15rem);
+          padding-block: 0.5rem;
+        }
+
+        & > .cbi-value-field {
+          flex: 1 1 auto;
+          max-inline-size: 28rem;
+          margin-inline-start: auto;
+        }
+      }
+
+      &:not(:has(> .cbi-value-title)),
+      &:has(> .cbi-value-title:empty) {
+        & > .cbi-value-field {
+          flex: 1 1 100%;
+          max-inline-size: 100%;
+          margin-inline-start: 0;
+        }
+      }
+
+      &:has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])):not(:has(> .cbi-value-field > .cbi-value-description)) {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        & > .cbi-value-title {
+          flex: 1 1 auto;
+          padding: 0;
+        }
+
+        & > .cbi-value-field {
+          flex: none;
+          width: auto;
+        }
+      }
+
+      &:has(> .cbi-value-field > :is(button, .cbi-button):only-child),
+      &:has(> .cbi-value-field > output > :is(button, .cbi-button):only-child):not(:has(> .cbi-value-field > :not(output):not(input[type="hidden"]))) {
+        @container md3e-settings (width >= 38rem) {
+          align-items: center;
+
+          & > .cbi-value-title {
+            flex: 1 1 auto;
+            max-inline-size: 42rem;
+          }
+
+          & > .cbi-value-field {
+            flex: none;
+            width: auto;
+            max-inline-size: none;
+            margin-inline-start: auto;
+          }
+        }
+      }
+    }
   }
 
   #maincontent .cbi-value.md3e-tonal-data:not(.hidden) {
-    margin-block: 0 var(--md3e-section-gap, 0.875rem) !important;
+    display: block;
+    max-width: 100%;
+    margin-block: 0 var(--md3e-section-gap, 1rem);
   }
 
-  #maincontent .cbi-value.md3e-tonal-data:not(.hidden):last-child,
-  #maincontent .cbi-map > .cbi-value.md3e-tonal-data:not(.hidden) {
-    margin-block-end: 0 !important;
-  }
-}
+  @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+    :is(#maincontent, .md3e-native-editor) :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
+      padding: 0.5rem var(--md3e-card-pad, 1rem) 0.45rem;
+    }
 
-@media (max-width: 640px) {
-  /* Flatten duplicate nested card chrome inside modal editors so narrow modals stay full-width and unclipped. */
-  #modal_overlay > .modal.md3e-native-editor :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
-    padding: 0.15rem 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-  }
-}
+    #maincontent .cbi-value.md3e-tonal-data:not(.hidden) {
+      margin-block: 0 var(--md3e-section-gap, 0.875rem);
+    }
 
-@media (max-width: 480px) {
-  #maincontent :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
-    padding: 0.45rem var(--md3e-card-pad, 0.75rem) 0.4rem !important;
+    #maincontent .cbi-value.md3e-tonal-data:not(.hidden):last-child,
+    #maincontent .cbi-map > .cbi-value.md3e-tonal-data:not(.hidden) {
+      margin-block-end: 0;
+    }
   }
 
-  #maincontent :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) > h3 {
-    margin: 0.15rem 0 0.3rem;
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-    line-height: 1.32;
+  @media (max-width: 640px) {
+    /* Flatten duplicate nested card chrome inside modal editors on narrow phones. */
+    #modal_overlay > .modal.md3e-native-editor :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
+      padding: 0.15rem 0;
+      border-radius: 0;
+      background: transparent;
+    }
   }
 
-  #maincontent :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) > h4 {
-    margin: 0.15rem 0 0.3rem;
-    font-size: 0.9375rem;
+  @media (max-width: 480px) {
+    #maincontent :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data, .cbi-value.md3e-tonal-data, .md3e-code-group.md3e-tonal-data):where(:not([data-tab]), [data-tab-active="true"]) {
+      padding: 0.45rem var(--md3e-card-pad, 0.75rem) 0.4rem;
+
+      & > h3 {
+        margin: 0.15rem 0 0.3rem;
+        font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+        line-height: 1.32;
+      }
+
+      & > h4 {
+        margin: 0.15rem 0 0.3rem;
+        font-size: 0.9375rem;
+      }
+    }
+
+    :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount),
+    :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-section-node > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount) {
+      gap: 0.25rem 0.75rem;
+      padding: 0.42rem 0;
+    }
   }
 
-  :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount),
-  :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-section-node > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount) {
-    gap: 0.25rem 0.75rem !important;
-    padding: 0.42rem 0 !important;
+  @media (max-width: 360px) {
+    :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount),
+    :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-section-node > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount) {
+      padding: 0.35rem 0;
+    }
   }
-}
 
-@media (max-width: 360px) {
-  :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount),
-  :is(#maincontent, .md3e-native-editor) .md3e-tonal-settings:where(:not([data-tab]), [data-tab-active="true"]) > .cbi-section-node > .cbi-value:not(.hidden):is(:has(> .cbi-value-field), .md3e-value-custom-mount) {
-    padding: 0.35rem 0 !important;
+  #maincontent .md3e-tonal-data > .cbi-section {
+    margin: 0;
+    padding: 0;
   }
-}
 
-#maincontent .md3e-tonal-data > .cbi-section {
-  margin: 0;
-  padding: 0 !important;
-}
-
-:is(#maincontent, .md3e-native-editor) :is(.cbi-section-create, .cbi-tblsection-create) {
-  display: flex;
-  flex-direction: row !important;
-  flex-wrap: wrap;
-  align-items: center !important;
-  gap: 0.625rem;
-  margin-block: .35rem 0 !important;
-  padding: .55rem 0 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-:is(#maincontent, .md3e-native-editor) :is(.cbi-section-create, .cbi-tblsection-create) > div:has(> input.cbi-section-create-name) {
-  flex: 1 1 12rem !important;
-  min-inline-size: 9rem;
-  max-inline-size: 20rem;
-  width: auto !important;
-}
-
-:is(#maincontent, .md3e-native-editor) :is(.cbi-section-create, .cbi-tblsection-create) input.cbi-section-create-name {
-  width: 100% !important;
-  min-inline-size: 0;
-}
-
-:is(#maincontent, .md3e-native-editor) :is(.cbi-section-create, .cbi-tblsection-create) > :is(.cbi-button, .cbi-button-add, button, input[type="submit"], input[type="button"]) {
-  flex: 0 0 auto !important;
-  inline-size: max-content !important;
-  width: auto !important;
-  min-inline-size: 4.5rem;
-  max-inline-size: 100%;
-  align-self: center;
-}
-
-@media (max-width: 480px) {
   :is(#maincontent, .md3e-native-editor) :is(.cbi-section-create, .cbi-tblsection-create) {
-    gap: 0.45rem;
-    margin-block: 0.25rem 0 !important;
-    padding: 0.35rem 0 0 !important;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    margin-block: 0.35rem 0;
+    padding: 0.55rem 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    & > div:has(> input.cbi-section-create-name) {
+      flex: 1 1 12rem;
+      min-inline-size: 9rem;
+      max-inline-size: 20rem;
+      width: auto;
+    }
+
+    & input.cbi-section-create-name {
+      width: 100%;
+      min-inline-size: 0;
+    }
+
+    & > :is(.cbi-button, .cbi-button-add, button, input[type="submit"], input[type="button"]) {
+      flex: 0 0 auto;
+      inline-size: max-content;
+      width: auto;
+      min-inline-size: 4.5rem;
+      max-inline-size: 100%;
+      align-self: center;
+    }
+
+    @media (max-width: 480px) {
+      gap: 0.45rem;
+      margin-block: 0.25rem 0;
+      padding: 0.35rem 0 0;
+
+      & > div:has(> input.cbi-section-create-name) {
+        flex: 1 1 min(10rem, 100%);
+        min-inline-size: 7rem;
+      }
+    }
   }
 
-  :is(#maincontent, .md3e-native-editor) :is(.cbi-section-create, .cbi-tblsection-create) > div:has(> input.cbi-section-create-name) {
-    flex: 1 1 min(10rem, 100%) !important;
-    min-inline-size: 7rem;
+  .md3e-data-help {
+    margin-block: 0.25rem 0.45rem;
+    color: var(--md-sys-color-on-surface-variant);
   }
-}
 
-.md3e-data-help {
-  margin-block: .25rem .45rem;
-  color: var(--md-sys-color-on-surface-variant);
-}
-
-.md3e-data-help > summary {
-  color: var(--md-sys-color-primary);
-  cursor: pointer;
+  .md3e-data-help > summary {
+    color: var(--md-sys-color-primary);
+    cursor: pointer;
+  }
 }

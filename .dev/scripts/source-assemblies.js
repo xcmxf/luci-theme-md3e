@@ -1,13 +1,27 @@
+export const CSS_LAYER_ORDER = Object.freeze([
+  "reset",
+  "tokens",
+  "base",
+  "layout",
+  "components",
+  "pages",
+  "overrides",
+  "plugins",
+  "utilities",
+]);
+
 export const sourceAssemblies = [
   {
     label: "CSS entry",
     output: "src/media/main.css",
+    layerOrder: CSS_LAYER_ORDER,
     parts: [
-      "src/media/main/00-tailwind-sources.css",
+      "src/media/main/00-reset.css",
       "src/media/main/01-fonts.css",
       "src/media/main/02-system-tokens.css",
       "src/media/main/02-compat-aliases.css",
       "src/media/main/02-dark-tokens.css",
+      "src/media/main/02-tokens-motion.css",
       "src/media/main/03-theme-transitions.css",
       "src/media/main/10-base.css",
       "src/media/main/20-layout-theme-header.css",
@@ -48,59 +62,55 @@ export const sourceAssemblies = [
       "src/media/main/25-login.css",
       "src/media/main/30-utilities.css",
       "src/media/main/40-plugins.css",
-    ],
-  },
-  {
-    label: "Public MD3E components",
-    output: "public/md3e/components.css",
-    parts: [
-      "src/public-md3e/components/00-tokens-surfaces-buttons.css",
-      "src/public-md3e/components/10-page-actions.css",
-      "src/public-md3e/components/11-split-buttons.css",
-      "src/public-md3e/components/12-action-groups.css",
-      "src/public-md3e/components/13-action-responsive.css",
-      "src/public-md3e/components/14-expressive-apply.css",
-      "src/public-md3e/components/20-forms-dropdowns.css",
-      "src/public-md3e/components/30-content-rows-dynlists.css",
-      "src/public-md3e/components/40-dark-rail.css",
-      "src/public-md3e/components/50-tabs.css",
-      "src/public-md3e/components/60-page-outline.css",
-    ],
-  },
-  {
-    label: "LuCI menu resource",
-    output: "src/resource/menu-md3e-v2.js",
-    parts: [
-      "src/resource/menu-md3e-v2/00-preamble.js",
-      "src/resource/menu-md3e-v2/10-bootstrap-layout.js",
-      "src/resource/menu-md3e-v2/11-metadata-icons.js",
-      "src/resource/menu-md3e-v2/12-nav-builders.js",
-      "src/resource/menu-md3e-v2/13-page-outline-collect.js",
-      "src/resource/menu-md3e-v2/14-page-outline-render.js",
-      "src/resource/menu-md3e-v2/15-page-outline-observe.js",
-      "src/resource/menu-md3e-v2/20-indicators-progress.js",
-      "src/resource/menu-md3e-v2/21-modal-and-toast.js",
-      "src/resource/menu-md3e-v2/21-modal-focus.js",
-      "src/resource/menu-md3e-v2/22-tabs.js",
-      "src/resource/menu-md3e-v2/23-nav-hover.js",
-      "src/resource/menu-md3e-v2/24-tab-content-click.js",
-      "src/resource/menu-md3e-v2/24-tab-content-height.js",
-      "src/resource/menu-md3e-v2/24-tab-content-view.js",
-      "src/resource/menu-md3e-v2/24-tab-content-state.js",
-      "src/resource/menu-md3e-v2/30-description-placement.js",
-      "src/resource/menu-md3e-v2/30-split-button-dropdowns.js",
-      "src/resource/menu-md3e-v2/30-apply-split-button.js",
-      "src/resource/menu-md3e-v2/31-dropdown-positioning.js",
-      "src/resource/menu-md3e-v2/32-custom-select-build.js",
-      "src/resource/menu-md3e-v2/33-custom-select-runtime.js",
-      "src/resource/menu-md3e-v2/40-mobile-menu.js",
-      "src/resource/menu-md3e-v2/41-network-status-cards.js",
-      "src/resource/menu-md3e-v2/41-action-page-groups.js",
-      "src/resource/menu-md3e-v2/41-table-action-markers.js",
-      "src/resource/menu-md3e-v2/41-mobile-action-dirty.js",
-      "src/resource/menu-md3e-v2/42-mobile-rendering.js",
-      "src/resource/menu-md3e-v2/50-root-and-desktop-rendering.js",
-      "src/resource/menu-md3e-v2/99-close.js",
+      /* Former public/md3e/components.css parts — compiled & minified into unified main.css */
+      {
+        path: "src/public-md3e/components/00-tokens-surfaces-buttons.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/10-page-actions.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/11-split-buttons.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/12-action-groups.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/13-action-responsive.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/14-expressive-apply.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/20-forms-dropdowns.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/30-content-rows-dynlists.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/40-dark-rail.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/50-tabs.css",
+        defaultLayer: "overrides",
+      },
+      {
+        path: "src/public-md3e/components/60-page-outline.css",
+        defaultLayer: "overrides",
+      },
     ],
   },
 ];
+
+export function getPartPath(part) {
+  return typeof part === "string" ? part : part.path;
+}

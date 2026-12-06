@@ -3,15 +3,35 @@
  * Licensed under the Apache License, Version 2.0.
  */
 
-import tailwindcss from "@tailwindcss/vite";
 import { copyFile, mkdir, readdir, readFile, writeFile } from "fs/promises";
 import { dirname, join, relative, resolve } from "path";
-import { minify as terserMinify } from "terser";
 import { defineConfig, loadEnv, type Plugin, type ResolvedConfig } from "vite";
+import { runAssemble } from "./scripts/assemble-sources.mjs";
+import {
+  buildLuciJsEntry,
+  discoverLuciJsEntries,
+} from "./scripts/bundle-luci-js.mjs";
+
+type LuciJsEntry = ReturnType<typeof discoverLuciJsEntries>[number];
 
 const CURRENT_DIR = process.cwd();
 const PROJECT_ROOT = resolve(CURRENT_DIR, "..");
 const BUILD_OUTPUT = resolve(PROJECT_ROOT, "htdocs/luci-static");
+
+const PARTIAL_WATCH_DIRS = [
+  resolve(CURRENT_DIR, "src/media/main"),
+  resolve(CURRENT_DIR, "src/public-md3e/components"),
+  resolve(CURRENT_DIR, "src/resource"),
+  resolve(CURRENT_DIR, "src/shared"),
+].map((dir) => `${dir.replace(/\\/g, "/")}/`);
+
+const GENERATED_ASSEMBLED_FILES = new Set(
+  [
+    resolve(CURRENT_DIR, "src/media/main.css"),
+    resolve(CURRENT_DIR, "src/resource/menu-md3e-v2.js"),
+    resolve(CURRENT_DIR, "public/md3e/components.css"),
+  ].map((file) => file.replace(/\\/g, "/")),
+);
 
 async function scanFiles(
   dir: string,
@@ -34,54 +54,28 @@ async function scanFiles(
   return files;
 }
 
-function createLuciJsCompressPlugin(): Plugin {
+function createLuciJsBundlePlugin(): Plugin {
   let outDir: string;
-  let jsFiles: string[] = [];
+  let jsEntries: LuciJsEntry[] = [];
 
   return {
-    name: "luci-js-compress",
+    name: "luci-js-bundle",
     apply: "build",
 
     configResolved(config: ResolvedConfig) {
       outDir = config.build.outDir;
     },
 
-    async buildStart() {
-      const srcDir = resolve(CURRENT_DIR, "src/resource");
-      jsFiles = (await scanFiles(srcDir, [".js"])).filter(
-        (filePath) => dirname(filePath) === srcDir,
-      );
+    buildStart() {
+      jsEntries = discoverLuciJsEntries(CURRENT_DIR);
     },
 
-    async generateBundle() {
-      for (const filePath of jsFiles) {
-        const sourceCode = await readFile(filePath, "utf-8");
-        const compressed = await terserMinify(sourceCode, {
-          parse: { bare_returns: true },
-          compress: {
-            defaults: true,
-            directives: false,
-            passes: 2,
-            unsafe: false,
-          },
-          mangle: {
-            keep_fnames: true,
-          },
-          format: { comments: false, beautify: false },
-        });
-
-        if (typeof compressed.code !== "string") {
-          throw new Error(`JS compress produced no output: ${filePath}`);
-        }
-
-        const relativePath = relative(
-          resolve(CURRENT_DIR, "src/resource"),
-          filePath,
-        ).replace(/\\/g, "/");
-        const outputPath = join(outDir, "resources", "md3e", relativePath);
-
+    async closeBundle() {
+      for (const entry of jsEntries) {
+        const code = await buildLuciJsEntry(entry, { minify: true });
+        const outputPath = join(outDir, "resources", "md3e", entry.outputName);
         await mkdir(dirname(outputPath), { recursive: true });
-        await writeFile(outputPath, compressed.code, "utf-8");
+        await writeFile(outputPath, code, "utf-8");
       }
     },
   };
@@ -103,7 +97,9 @@ function createPublicAssetCopyPlugin(): Plugin {
       const files = await scanFiles(publicDir);
 
       for (const filePath of files) {
-        const relativePath = relative(publicDir, filePath);
+        const relativePath = relative(publicDir, filePath).replace(/\\/g, "/");
+        // components.css is unified and minified into main.css; never copy raw.
+        if (relativePath === "components.css") continue;
         const outputPath = join(outDir, "md3e", relativePath);
         await mkdir(dirname(outputPath), { recursive: true });
         await copyFile(filePath, outputPath);
@@ -112,53 +108,26 @@ function createPublicAssetCopyPlugin(): Plugin {
   };
 }
 
-interface RouteConfig {
-  routes: Record<string, string>;
-  hmrMessage: string;
-}
-
-interface ResourceConfig {
-  css: RouteConfig;
-  js: RouteConfig;
+function isWatchedPartial(normalizedFile: string): boolean {
+  if (GENERATED_ASSEMBLED_FILES.has(normalizedFile)) return false;
+  return PARTIAL_WATCH_DIRS.some((prefix) => normalizedFile.startsWith(prefix));
 }
 
 function createLocalServePlugin(): Plugin {
-  const resourceConfig: ResourceConfig = {
-    css: {
-      routes: {
-        "/luci-static/md3e/main.css": "/src/media/main.css",
-        "/luci-static/md3e/components.css": "/public/md3e/components.css",
-      },
-      hmrMessage: "CSS file changed",
-    },
-    js: {
-      routes: {
-        "/luci-static/resources/md3e/menu-md3e-v2.js":
-          "src/resource/menu-md3e-v2.js",
-        "/luci-static/resources/md3e/md3e-processes.js":
-          "src/resource/md3e-processes.js",
-        "/luci-static/resources/md3e/md3e-overview.js":
-          "src/resource/md3e-overview.js",
-        "/luci-static/resources/md3e/md3e-management.js":
-          "src/resource/md3e-management.js",
-      },
-      hmrMessage: "JS file changed",
-    },
+  const mimeTypes: Record<string, string> = {
+    css: "text/css; charset=utf-8",
+    otf: "font/otf",
+    woff2: "font/woff2",
+    woff: "font/woff",
+    ttf: "font/ttf",
+    svg: "image/svg+xml",
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    webp: "image/webp",
+    ico: "image/x-icon",
+    gif: "image/gif",
   };
-
-  const buildHmrMap = (routes: Record<string, string>, isVitePath: boolean) => {
-    const map: Record<string, string> = {};
-    Object.entries(routes).forEach(([publicPath, sourcePath]) => {
-      const filePath = isVitePath
-        ? resolve(CURRENT_DIR, sourcePath.replace(/^\//, ""))
-        : resolve(CURRENT_DIR, sourcePath);
-      map[filePath.replace(/\\/g, "/")] = publicPath;
-    });
-    return map;
-  };
-
-  const cssHmrMap = buildHmrMap(resourceConfig.css.routes, true);
-  const jsHmrMap = buildHmrMap(resourceConfig.js.routes, false);
 
   return {
     name: "local-serve-plugin",
@@ -166,29 +135,60 @@ function createLocalServePlugin(): Plugin {
     enforce: "pre",
 
     configureServer(server) {
+      for (const dir of [
+        resolve(CURRENT_DIR, "src/media/main"),
+        resolve(CURRENT_DIR, "src/public-md3e/components"),
+        resolve(CURRENT_DIR, "src/resource"),
+        resolve(CURRENT_DIR, "src/shared"),
+      ]) {
+        server.watcher.add(dir);
+      }
+
+      const handlePartialChange = (changedFile: string) => {
+        const normalized = changedFile.replace(/\\/g, "/");
+        if (!isWatchedPartial(normalized)) return;
+
+        try {
+          runAssemble({ quiet: true });
+          console.log(
+            `[HMR] Re-assembled after partial change: ${relative(CURRENT_DIR, changedFile)}`,
+          );
+          server.ws.send({ type: "full-reload", path: "*" });
+        } catch (err) {
+          console.error(
+            `[HMR] Failed to re-assemble after ${changedFile}:`,
+            err,
+          );
+        }
+      };
+
+      server.watcher.on("change", handlePartialChange);
+      server.watcher.on("add", handlePartialChange);
+      server.watcher.on("unlink", handlePartialChange);
+
       server.middlewares.use(async (req, res, next) => {
         if (!req.url) return next();
 
         const [pathname, search] = req.url.split("?");
 
-        // Serve static assets from the public directory without Vite transforms.
+        // components.css is merged into main.css; avoid proxying stale router copy.
+        if (pathname === "/luci-static/md3e/components.css") {
+          res.setHeader("Content-Type", "text/css; charset=utf-8");
+          res.setHeader("Cache-Control", "no-store");
+          res.statusCode = 200;
+          res.end("/* Unified into /luci-static/md3e/main.css */\n");
+          return;
+        }
+
+        if (pathname === "/luci-static/md3e/main.css") {
+          req.url = "/src/media/main.css" + (search ? `?${search}` : "");
+          return next();
+        }
+
+        // Serve static assets from public/md3e without Vite transforms.
         if (pathname.startsWith("/luci-static/md3e/")) {
           const subPath = pathname.replace("/luci-static/md3e/", "");
           const ext = subPath.split(".").pop()?.toLowerCase() || "";
-          const mimeTypes: Record<string, string> = {
-            css: "text/css; charset=utf-8",
-            otf: "font/otf",
-            woff2: "font/woff2",
-            woff: "font/woff",
-            ttf: "font/ttf",
-            svg: "image/svg+xml",
-            png: "image/png",
-            jpg: "image/jpeg",
-            jpeg: "image/jpeg",
-            webp: "image/webp",
-            ico: "image/x-icon",
-            gif: "image/gif",
-          };
 
           if (mimeTypes[ext]) {
             try {
@@ -205,24 +205,23 @@ function createLocalServePlugin(): Plugin {
           }
         }
 
-        const cssTarget = resourceConfig.css.routes[pathname];
-        if (cssTarget && !cssTarget.startsWith("/public/")) {
-          req.url = cssTarget + (search ? `?${search}` : "");
-          return next();
-        }
-
-        const jsPath = resourceConfig.js.routes[pathname];
-        if (jsPath) {
-          try {
-            const file = resolve(CURRENT_DIR, jsPath);
-            const code = await readFile(file, "utf-8");
-            res.setHeader("Content-Type", "text/javascript");
-            res.setHeader("Cache-Control", "no-store");
-            res.statusCode = 200;
-            res.end(code);
-            return;
-          } catch (err) {
-            console.error(`[JS Error] Failed to read ${jsPath}:`, err);
+        // Dynamically serve raw or ESM-bundled LuCI JS resources.
+        if (pathname.startsWith("/luci-static/resources/md3e/")) {
+          const name = pathname.replace("/luci-static/resources/md3e/", "");
+          const entry = discoverLuciJsEntries(CURRENT_DIR).find(
+            (item) => item.outputName === name,
+          );
+          if (entry) {
+            try {
+              const code = await buildLuciJsEntry(entry, { minify: false });
+              res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+              res.setHeader("Cache-Control", "no-store");
+              res.statusCode = 200;
+              res.end(code);
+              return;
+            } catch (err) {
+              console.error(`[JS Error] Failed to serve ${name}:`, err);
+            }
           }
         }
 
@@ -231,22 +230,15 @@ function createLocalServePlugin(): Plugin {
     },
 
     handleHotUpdate({ file, server }) {
-      const normalizedFile = file.replace(/\\/g, "/");
-
-      const resources = [
-        { map: cssHmrMap, config: resourceConfig.css },
-        { map: jsHmrMap, config: resourceConfig.js },
-      ];
-
-      for (const { map, config } of resources) {
-        const publicPath = map[normalizedFile];
-        if (publicPath) {
-          console.log(
-            `[HMR] ${config.hmrMessage}: ${publicPath} (tracked: ${normalizedFile})`,
-          );
-          server.ws.send({ type: "full-reload", path: "*" });
-          return [];
-        }
+      const normalized = file.replace(/\\/g, "/");
+      if (isWatchedPartial(normalized)) {
+        runAssemble({ quiet: true });
+        server.ws.send({ type: "full-reload", path: "*" });
+        return [];
+      }
+      if (GENERATED_ASSEMBLED_FILES.has(normalized)) {
+        server.ws.send({ type: "full-reload", path: "*" });
+        return [];
       }
     },
   };
@@ -296,31 +288,11 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      tailwindcss(),
       createRedirectPlugin(),
       createLocalServePlugin(),
       createPublicAssetCopyPlugin(),
-      createLuciJsCompressPlugin(),
+      createLuciJsBundlePlugin(),
     ],
-
-    css: {
-      postcss: {
-        plugins: [
-          {
-            postcssPlugin: "remove-layers",
-            Once(root) {
-              function removeLayers(node: Pick<typeof root, "walkAtRules">) {
-                node.walkAtRules("layer", (rule) => {
-                  removeLayers(rule);
-                  rule.replaceWith(rule.nodes);
-                });
-              }
-              removeLayers(root);
-            },
-          },
-        ],
-      },
-    },
 
     build: {
       outDir: BUILD_OUTPUT,

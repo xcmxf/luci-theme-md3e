@@ -11,21 +11,13 @@
 }
 
 @keyframes md3e-tab-reveal-fade-start {
-  from {
-    --md3e-tab-fade-start: 0px;
-  }
-  to {
-    --md3e-tab-fade-start: var(--md3e-tab-fade-size, 1.75rem);
-  }
+  from { --md3e-tab-fade-start: 0px; }
+  to { --md3e-tab-fade-start: var(--md3e-tab-fade-size, 1.75rem); }
 }
 
 @keyframes md3e-tab-hide-fade-end {
-  from {
-    --md3e-tab-fade-end: var(--md3e-tab-fade-size, 1.75rem);
-  }
-  to {
-    --md3e-tab-fade-end: 0px;
-  }
+  from { --md3e-tab-fade-end: var(--md3e-tab-fade-size, 1.75rem); }
+  to { --md3e-tab-fade-end: 0px; }
 }
 
 @layer components {
@@ -54,8 +46,8 @@
 
     #maincontent #tabmenu::-webkit-scrollbar-thumb,
     #maincontent .cbi-tabmenu::-webkit-scrollbar-thumb {
-      border-radius: 999px;
-      background: color-mix(in oklab, var(--md-sys-color-outline, #79747e) 34%, transparent);
+      border-radius: var(--md-sys-shape-corner-full);
+      background: color-mix(in oklab, var(--md-sys-color-outline) 34%, transparent);
     }
 
     #maincontent #tabmenu::-webkit-scrollbar-track,
@@ -64,31 +56,26 @@
     }
 
     :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) {
-      @apply relative inline-flex max-w-full items-center;
+      position: relative;
+      display: inline-flex;
+      max-width: 100%;
+      align-items: center;
       flex-wrap: nowrap;
       justify-content: flex-start;
       gap: 0.25rem;
       box-sizing: border-box;
-      padding: 0.32rem 0.34rem;
-      min-height: 48px;
-      --_md3e-tab-track-bg: linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--md-sys-color-surface-container-high, #ece6f0) 78%, transparent),
-        color-mix(in oklab, var(--md-sys-color-surface-container, #f3edf7) 92%, transparent)
-      );
-      --_md3e-tab-active-bg: color-mix(
-        in oklab,
-        var(--md-sys-color-secondary-container) 94%,
-        var(--md-sys-color-surface-container-lowest) 6%
-      );
+      padding: 0.3125rem;
+      min-block-size: 3rem;
+      --_md3e-tab-track-bg: var(--md-sys-color-surface-container-high);
+      --_md3e-tab-active-bg: var(--md-sys-color-secondary-container);
       width: fit-content;
       align-self: flex-start;
       border: 0;
-      border-radius: 1.8rem;
+      border-radius: var(--md-sys-shape-corner-full);
       background: var(--_md3e-tab-track-bg);
       box-shadow: none;
 
-      /* M3 Expressive sliding capsule active indicator */
+      /* M3 Expressive spring sliding capsule active indicator */
       &::before {
         content: "";
         position: absolute;
@@ -96,24 +83,30 @@
         top: var(--tab-active-top, 4px);
         width: var(--tab-active-width, 0);
         height: var(--tab-active-height, calc(100% - 8px));
-        border-radius: 999px;
+        border-radius: var(--md-sys-shape-corner-full);
         background: var(--_md3e-tab-active-bg);
         box-shadow: none;
         pointer-events: none;
         z-index: 1;
         transition:
-          left 240ms var(--md-sys-motion-easing-emphasized),
-          top 240ms var(--md-sys-motion-easing-emphasized),
-          width 240ms var(--md-sys-motion-easing-emphasized),
-          height 240ms var(--md-sys-motion-easing-emphasized);
+          left var(--md-sys-motion-spatial-default),
+          top var(--md-sys-motion-spatial-default),
+          width var(--md-sys-motion-spatial-default),
+          height var(--md-sys-motion-spatial-default);
       }
 
       &.tab-active-jump::before {
-        transition: none !important;
+        transition: none;
       }
 
       & li {
-        @apply relative z-10 m-0 flex min-w-fit shrink-0 list-none;
+        position: relative;
+        z-index: 10;
+        margin: 0;
+        display: flex;
+        min-width: fit-content;
+        flex-shrink: 0;
+        list-style: none;
         padding: 0;
         border: 0;
         background: transparent;
@@ -121,45 +114,43 @@
         & > :is(a, button) {
           display: inline-flex;
           box-sizing: border-box;
-          min-height: 2.34rem;
-          height: 2.34rem;
+          min-block-size: 2.375rem;
+          block-size: 2.375rem;
           align-items: center;
           justify-content: center;
-          padding: 0 0.85rem;
+          padding-inline: 0.9rem;
           border: 0;
-          border-radius: 999px;
-          color: color-mix(in oklab, var(--md-sys-color-on-surface, #1d1b20) 78%, transparent);
+          border-radius: var(--md-sys-shape-corner-full);
+          color: var(--md-sys-color-on-surface-variant);
           background: transparent;
           box-shadow: none;
           font-size: var(--md-sys-typescale-title-small-size, 0.875rem);
-          font-weight: 520;
+          font-weight: 500;
           line-height: 1;
           white-space: nowrap;
           text-decoration: none;
           cursor: pointer;
           transition:
-            color 0.2s ease,
-            background-color 0.2s ease,
-            box-shadow 0.2s ease,
-            transform 0.2s ease;
+            color var(--md-sys-motion-effects-fast),
+            background-color var(--md-sys-motion-effects-fast),
+            border-radius var(--md-sys-motion-spatial-fast);
 
           &:focus-visible {
-            outline: 2px solid color-mix(in oklab, var(--md-sys-color-primary) 54%, transparent);
+            outline: 2px solid var(--md-sys-color-primary);
             outline-offset: 2px;
+          }
+
+          &:active {
+            border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
           }
         }
 
         &:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button),
         & > :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [data-tab-active="true"], .active) {
-          font-weight: 600;
-          color: var(--md-sys-color-on-secondary-fixed, #141b2c) !important;
-          background: transparent !important;
-          box-shadow: none !important;
-        }
-
-        [data-darkmode="true"] &:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button),
-        [data-darkmode="true"] & > :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [data-tab-active="true"], .active) {
-          color: var(--md-sys-color-on-secondary-container, #dbe2f9) !important;
+          font-weight: 650;
+          color: var(--md-sys-color-on-secondary-container);
+          background: transparent;
+          box-shadow: none;
         }
       }
     }
@@ -180,14 +171,14 @@
 
     @media (hover: hover) {
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) > li:not(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button):not([aria-current]:not([aria-current="false"]), [aria-selected="true"], [data-tab-active="true"], .active):hover {
-        color: var(--md-sys-color-on-surface, #1d1b20);
-        background: color-mix(in oklab, currentColor 7%, transparent) !important;
+        color: var(--md-sys-color-on-surface);
+        background: color-mix(in oklab, currentColor 8%, transparent);
       }
 
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) > li:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button):hover,
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) > li > :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [data-tab-active="true"], .active):hover {
-        color: var(--md-sys-color-on-secondary-container, #1d192b) !important;
-        background: color-mix(in oklab, var(--md-sys-color-on-secondary-container) 6%, transparent) !important;
+        color: var(--md-sys-color-on-secondary-container);
+        background: color-mix(in oklab, var(--md-sys-color-on-secondary-container) 8%, transparent);
       }
     }
 
@@ -207,14 +198,15 @@
       }
     }
 
+    /* Fallback highlight before JS measures --tab-active-width */
     :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs):not([style*="--tab-active-width"]) :is(li:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button), li > :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [data-tab-active="true"], .active)) {
-      background: var(--_md3e-tab-active-bg) !important;
-      color: var(--md-sys-color-on-secondary-container, #1d192b) !important;
+      background: var(--_md3e-tab-active-bg);
+      color: var(--md-sys-color-on-secondary-container);
     }
 
     @media (prefers-reduced-motion: reduce) {
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs)::before {
-        transition: none !important;
+        transition: none;
       }
     }
 
@@ -222,13 +214,11 @@
       #maincontent #tabmenu,
       #maincontent .cbi-tabmenu {
         margin: 0 auto var(--md3e-section-gap, 0.75rem);
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
+        overflow-x: auto;
+        overflow-y: hidden;
         scrollbar-width: none;
         text-align: center;
       }
-
-
 
       #maincontent #tabmenu::-webkit-scrollbar,
       #maincontent .cbi-tabmenu::-webkit-scrollbar {
@@ -244,7 +234,7 @@
         flex-wrap: nowrap;
         justify-content: flex-start;
         gap: 0.15rem;
-        min-height: 2.5rem;
+        min-block-size: 2.5rem;
         padding: 0.22rem 0.25rem;
         border-radius: var(--md-sys-shape-corner-full);
         min-width: 0;
@@ -270,20 +260,20 @@
       }
 
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) li > :is(a, button) {
-        min-height: var(--md3e-control-height, 2.5rem);
-        height: auto;
+        min-block-size: var(--md3e-control-height, 2.5rem);
+        block-size: auto;
         padding-inline: 0.75rem;
         font-size: 0.84rem;
       }
 
       :is(#maincontent, .md3e-native-editor) .cbi-tabmenu.md3e-secondary-tabs {
-        margin: 0 0 0.5rem;
+        margin: 0 auto var(--md3e-section-gap, 0.75rem);
         padding: 0.2rem;
-        min-height: 0;
+        min-block-size: 0;
 
         & > li > :is(a, button) {
-          height: auto;
-          min-height: var(--md3e-control-height, 2.375rem);
+          block-size: auto;
+          min-block-size: var(--md3e-control-height, 2.375rem);
           padding-inline: 0.72rem;
           font-size: 0.78rem;
         }
@@ -331,23 +321,23 @@
 
     @media (max-width: 480px) {
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) {
-        min-height: auto;
+        min-block-size: auto;
         padding: 0.2rem;
       }
 
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) li > :is(a, button) {
-        min-height: var(--md3e-control-height, 2.5rem);
-        height: auto;
+        min-block-size: var(--md3e-control-height, 2.5rem);
+        block-size: auto;
         padding-inline: 0.65rem;
         font-size: 0.8125rem;
       }
 
       :is(#maincontent, .md3e-native-editor) .cbi-tabmenu.md3e-secondary-tabs {
-        margin: 0 0 0.4rem;
+        margin: 0 auto var(--md3e-section-gap, 0.625rem);
 
         & > li > :is(a, button) {
-          height: auto;
-          min-height: var(--md3e-control-height, 2.5rem);
+          block-size: auto;
+          min-block-size: var(--md3e-control-height, 2.5rem);
           padding-inline: 0.65rem;
           font-size: 0.75rem;
         }
@@ -356,99 +346,89 @@
 
     @media (max-width: 360px) {
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) {
-        min-height: auto;
+        min-block-size: auto;
         padding: 0.18rem;
       }
 
       :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) li > :is(a, button) {
-        min-height: var(--md3e-control-height, 2.375rem);
-        height: auto;
+        min-block-size: var(--md3e-control-height, 2.375rem);
+        block-size: auto;
         padding-inline: 0.58rem;
         font-size: 0.78rem;
       }
 
       :is(#maincontent, .md3e-native-editor) .cbi-tabmenu.md3e-secondary-tabs > li > :is(a, button) {
-        height: auto;
-        min-height: var(--md3e-control-height, 2.375rem);
+        block-size: auto;
+        min-block-size: var(--md3e-control-height, 2.375rem);
         padding-inline: 0.58rem;
         font-size: 0.74rem;
       }
     }
 
+    /* M3 Expressive Secondary Tab Bar (DHCP dnsmasq & modal editors):
+       clean pill track with transparent inactive items and full pill active capsule.
+       Preserves unified --md3e-section-gap spacing below primary tab bars. */
     :is(#maincontent, .md3e-native-editor) .cbi-tabmenu.md3e-secondary-tabs {
       display: flex;
       width: fit-content;
       max-width: 100%;
-      min-height: 0;
-      margin: 0 auto 0.75rem;
+      min-block-size: 0;
+      margin: 0 auto var(--md3e-section-gap, 1rem);
       padding: 0.25rem;
-      gap: 2px;
+      gap: 0.2rem;
       flex-wrap: nowrap;
       justify-content: flex-start;
       align-items: center;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
-      border: 0 !important;
-      border-radius: var(--md-sys-shape-corner-full) !important;
-      background: var(--md-sys-color-surface-container) !important;
-      box-shadow: none !important;
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: var(--md-sys-color-surface-container-high);
+      box-shadow: none;
 
       &::before {
-        content: none !important;
+        content: none;
       }
 
       & > li {
-        background: transparent !important;
-        border: 0 !important;
-        border-radius: 0 !important;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
       }
 
       & > li > :is(a, button) {
-        height: 2.125rem;
-        min-height: 2.125rem;
+        block-size: 2.125rem;
+        min-block-size: 2.125rem;
         padding-inline: 0.9rem;
-        border: 0 !important;
-        border-radius: 8px;
-        background: var(--md-sys-color-surface-container-high);
+        border: 0;
+        border-radius: var(--md-sys-shape-corner-full);
+        background: transparent;
         color: var(--md-sys-color-on-surface-variant);
         font-size: 0.8125rem;
         font-weight: 500;
         white-space: nowrap;
         transition:
-          border-radius var(--md-sys-motion-spatial-fast-duration, 220ms) var(--md-sys-motion-spatial-fast-easing, cubic-bezier(0.2, 0, 0, 1)),
-          background-color var(--md-sys-motion-effects-fast-duration, 150ms) ease,
-          color var(--md-sys-motion-effects-fast-duration, 150ms) ease;
+          border-radius var(--md-sys-motion-spatial-fast),
+          background-color var(--md-sys-motion-effects-fast),
+          color var(--md-sys-motion-effects-fast);
       }
 
       & > li > :is(a, button):active {
-        border-radius: 4px;
+        border-radius: var(--md-sys-shape-pressed-sm, 0.5rem);
       }
 
       & > li:not(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button):hover {
-        background: color-mix(in oklab, var(--md-sys-color-surface-container-highest) 88%, var(--md-sys-color-on-surface) 12%) !important;
+        background: color-mix(in oklab, var(--md-sys-color-on-surface) 8%, transparent);
+        color: var(--md-sys-color-on-surface);
       }
 
       & > li:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button) {
-        border-radius: 12px;
-        color: var(--md-sys-color-on-secondary-container) !important;
-        background: var(--md-sys-color-secondary-container) !important;
-        box-shadow: none !important;
-        font-weight: 600;
-      }
-
-      & > li:first-child > :is(a, button),
-      & > li:first-child > :is(a, button):active,
-      & > li:first-child:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button) {
-        border-start-start-radius: 1.0625rem;
-        border-end-start-radius: 1.0625rem;
-      }
-
-      & > li:last-child > :is(a, button),
-      & > li:last-child > :is(a, button):active,
-      & > li:last-child:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button) {
-        border-start-end-radius: 1.0625rem;
-        border-end-end-radius: 1.0625rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        color: var(--md-sys-color-on-secondary-container);
+        background: var(--md-sys-color-secondary-container);
+        box-shadow: none;
+        font-weight: 650;
       }
     }
 
@@ -456,75 +436,103 @@
       margin: 0 0 0.75rem;
     }
 
-    /* Hidden LuCI tab panes must not reserve their old section spacing. */
-    #maincontent :is(.cbi-section, .cbi-tabcontainer)[data-tab-active="false"],
-    #maincontent :is(.cbi-section, .cbi-tabcontainer)[style*="visibility: hidden"],
-    #maincontent :is(.cbi-section, .cbi-tabcontainer)[style*="display: none"] {
-      margin-block: 0 !important;
-      padding-block: 0 !important;
-      overflow: hidden !important;
-    }
-
     [data-tab-title] {
-      @apply invisible h-0 overflow-hidden;
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
       opacity: 0;
     }
+
     [data-tab-active="true"] {
-      @apply visible h-auto overflow-visible;
+      visibility: visible;
+      height: auto;
+      overflow: visible;
       opacity: 1;
-      transition: opacity 150ms ease-in-out;
-    }
-    #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed, #map > [data-initialized="true"], [data-tab-group]) > [data-tab]:not([data-tab-active="true"]),
-    #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > .md3e-tab-panel-hidden,
-    #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > [data-tab-title]:not([data-tab-active="true"]) {
-      height: 0 !important;
-      min-height: 0 !important;
-      max-height: 0 !important;
-      margin-block: 0 !important;
-      padding-block: 0 !important;
-      overflow: hidden !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      box-shadow: none !important;
-    }
-    #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > .md3e-tab-panel-active,
-    #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > [data-tab-title][data-tab-active="true"] {
-      max-height: none !important;
-      overflow: visible !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
+      transition: opacity var(--md-sys-motion-effects-fast);
     }
 
-    @keyframes tab-content-in {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Separate spatial translation from zero-overshoot opacity fade */
+    @keyframes tab-content-move-in {
+      from { transform: translateY(6px); }
+      to { transform: translateY(0); }
     }
+
+    @keyframes tab-content-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     .tab-content-enter {
-      animation: tab-content-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation:
+        tab-content-move-in var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing) both,
+        tab-content-fade-in var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) both;
     }
 
-    @keyframes tab-content-out {
-      from {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
+    @keyframes tab-content-fade-out {
+      from { opacity: 1; }
+      to { opacity: 0; }
     }
+
     .tab-content-exit {
-      animation: tab-content-out 150ms cubic-bezier(0.7, 0, 0.84, 0) both;
+      animation: tab-content-fade-out var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) both;
     }
+
     .tab-height-anim {
-      transition: height 350ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: height var(--md-sys-motion-spatial-default);
       overflow: hidden;
     }
+
+    /* Forced-colors (Windows High Contrast): use explicit border-based active indicator */
+    @media (forced-colors: active) {
+      :is(.cbi-tabmenu, #tabmenu > .tabs, #tabmenu .tabs) {
+        border: 1px solid ButtonText;
+
+        &::before {
+          display: none;
+        }
+
+        & > li:is(.cbi-tab, .active, [aria-selected="true"], [data-tab-active="true"]) > :is(a, button),
+        & > li > :is(a, button):is([aria-current]:not([aria-current="false"]), [aria-selected="true"], [data-tab-active="true"], .active) {
+          forced-color-adjust: none;
+          border: 2px solid Highlight;
+          background: Highlight;
+          color: HighlightText;
+        }
+      }
+    }
+  }
+}
+
+/* LuCI inactive tab pane collapse placed in @layer overrides so inactive panels
+   never reserve section spacing, cleanly without !important. */
+@layer overrides {
+  #maincontent :is(.cbi-section, .cbi-tabcontainer)[data-tab-active="false"],
+  #maincontent :is(.cbi-section, .cbi-tabcontainer)[style*="visibility: hidden"],
+  #maincontent :is(.cbi-section, .cbi-tabcontainer)[style*="display: none"] {
+    margin-block: 0;
+    padding-block: 0;
+    overflow: hidden;
+  }
+
+  #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed, #map > [data-initialized="true"], [data-tab-group]) > [data-tab]:not([data-tab-active="true"]),
+  #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > .md3e-tab-panel-hidden,
+  #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > [data-tab-title]:not([data-tab-active="true"]) {
+    height: 0;
+    min-height: 0;
+    max-height: 0;
+    margin-block: 0;
+    padding-block: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > .md3e-tab-panel-active,
+  #maincontent :is(.cbi-map-tabbed, .cbi-section-node-tabbed) > [data-tab-title][data-tab-active="true"] {
+    max-height: none;
+    overflow: visible;
+    visibility: visible;
+    pointer-events: auto;
   }
 }

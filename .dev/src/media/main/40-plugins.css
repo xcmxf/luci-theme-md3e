@@ -1,71 +1,108 @@
 @layer plugins {
   @layer luci-app-openclash {
     .diag-style {
-      @apply max-md:grid max-md:grid-cols-1 max-md:gap-4;
+      @media (max-width: 767px) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+
       & > div {
-        @apply flex flex-col items-center gap-2 max-md:w-full! max-md:gap-1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+
+        @media (max-width: 767px) {
+          width: 100%;
+          gap: 0.25rem;
+        }
       }
     }
 
     [data-page="admin-services-openclash-config"] .sub_div img {
-      @apply h-5 w-5;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
     }
 
-    [data-page="admin-services-openclash-settings"]
-      .cbi-value-field
-      .cbi-input-select {
-      @apply max-md:w-full!;
+    [data-page="admin-services-openclash-settings"] .cbi-value-field .cbi-input-select {
+      @media (max-width: 767px) {
+        width: 100%;
+      }
     }
   }
 
   @layer luci-mod-dashboard {
     .Dashboard > .section-content {
-      .dashboard-bg {
-        @apply bg-panel-bg/95 max-md:bg-panel-bg/98 transition-[background-color,box-shadow,transform] duration-300;
+      & .dashboard-bg {
+        background: var(--md-sys-color-surface-container-low);
+        transition: background-color var(--md-sys-motion-effects-fast);
 
         &.tr {
-          @apply rounded-none;
+          border-radius: 0;
         }
 
         &:not(.tr) {
-          border: none;
-          border-radius: var(--md-sys-shape-corner-extra-large);
-          box-shadow: 0 20px 48px -32px var(--expressive-shadow);
+          border: 0;
+          border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+          box-shadow: none;
 
           &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 28px 64px -38px var(--expressive-shadow);
+            background: var(--md-sys-color-surface-container);
           }
         }
       }
 
-      .title {
-        img[src*=".svg"] {
-          @apply dark:invert;
+      & .title {
+        & img[src*=".svg"] {
+          [data-darkmode="true"] & {
+            filter: invert(1);
+          }
         }
 
-        h3 {
-          @apply text-foreground border-0 pb-4 max-md:mx-0 max-md:pb-2;
+        & h3 {
+          color: var(--md-sys-color-on-surface);
+          border: 0;
+          padding-bottom: 1rem;
+
+          @media (max-width: 767px) {
+            margin-inline: 0;
+            padding-bottom: 0.5rem;
+          }
         }
       }
 
-      .router-status-wifi .wifi-info .devices-info .tr .td {
-        @apply nth-3:relative nth-3:top-0 nth-3:w-full nth-3:px-0 max-md:flex-[1_1_50%];
+      & .router-status-wifi .wifi-info .devices-info .tr .td {
+        &:nth-child(3) {
+          position: relative;
+          top: 0;
+          width: 100%;
+          padding-inline: 0;
+        }
+
+        @media (max-width: 767px) {
+          flex: 1 1 50%;
+        }
       }
     }
   }
 
   @layer luci-app-filemanager {
     #file-manager-container {
-      @apply overflow-auto;
-      #status-bar {
-        @apply bg-page-bg border-0;
+      overflow: auto;
+
+      & #status-bar {
+        background: var(--md-sys-color-surface);
+        border: 0;
       }
     }
   }
+
   @layer luci-app-statistics {
     [data-page="admin-statistics-graphs"] [data-plugin] img {
-      @apply dark:hue-rotate-150 dark:invert;
+      [data-darkmode="true"] & {
+        filter: invert(1) hue-rotate(150deg);
+      }
     }
   }
 }

@@ -2,92 +2,133 @@
   @layer table {
     .table,
     table {
-      @apply mb-4 w-full border-separate border-spacing-0 overflow-visible border-0 bg-transparent;
+      margin-block-end: 1rem;
+      width: 100%;
+      border-collapse: separate;
       border-spacing: 0 0.4rem;
+      overflow: visible;
+      border: 0;
+      background: transparent;
 
       &[width="100%"] {
-        @apply w-full;
+        width: 100%;
       }
 
       &[width="33%"] {
-        @apply w-1/3;
+        width: 33.333333%;
       }
 
       & .cbi-section-table-titles {
-        @apply font-bold;
+        font-weight: 700;
       }
 
       & .cbi-section-table-titles.named,
       & .cbi-section-table-descr.named,
       & .cbi-section-table-row[data-title] {
-        @apply before:border-border before:table-cell before:px-3 before:py-3 before:align-middle before:text-base before:font-semibold before:content-[attr(data-title)] before:max-md:flex before:max-md:flex-[0_0_100%] before:max-md:px-3 before:max-md:py-2.5 before:max-md:text-sm before:md:border-b;
-        &:not([data-title]),
-        &.md3e-table-title-row {
-          @apply before:content-none;
+        &::before {
+          display: table-cell;
+          padding: 0.75rem;
+          vertical-align: middle;
+          font-size: 1rem;
+          font-weight: 600;
+          content: attr(data-title);
+
+          @media (min-width: 768px) {
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+          }
+
+          @media (max-width: 767px) {
+            display: flex;
+            flex: 0 0 100%;
+            padding: 0.625rem 0.75rem;
+            font-size: 0.875rem;
+          }
+        }
+
+        &:not([data-title])::before,
+        &.md3e-table-title-row::before {
+          content: none;
         }
       }
 
-      & .cbi-section-table-titles.named {
-        @apply before:max-md:bg-label-surface;
+      & .cbi-section-table-titles.named::before {
+        @media (max-width: 767px) {
+          background: var(--md-sys-color-surface-container-high);
+        }
       }
 
       & tr,
       & .tr {
-        @apply bg-transparent transition-[background-color] duration-200 ease-out;
+        background: transparent;
+        transition: background-color var(--md-sys-motion-effects-fast);
 
-        &.cbi-rowstyle-1 {
-          @apply bg-transparent;
-        }
-
+        &.cbi-rowstyle-1,
         &.cbi-rowstyle-2 {
-          @apply bg-transparent;
+          background: transparent;
         }
       }
 
       /* Card transformation on mobile ONLY for tables with data-title */
       &.md3e-table-has-data-title {
-        @apply max-md:mx-0 max-md:block max-md:w-full max-md:overflow-visible max-md:shadow-none;
+        @media (max-width: 767px) {
+          margin-inline: 0;
+          display: block;
+          width: 100%;
+          overflow: visible;
+          box-shadow: none;
+        }
 
         & tbody,
         & .tbody {
-          @apply max-md:block;
+          @media (max-width: 767px) {
+            display: block;
+          }
         }
 
         & tr,
         & .tr {
-          @apply max-md:border-border bg-transparent transition-[background-color] duration-200 ease-out max-md:flex max-md:flex-wrap max-md:border-b max-md:px-0 max-md:py-2;
+          background: transparent;
+          transition: background-color var(--md-sys-motion-effects-fast);
+
+          @media (max-width: 767px) {
+            display: flex;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+            padding: 0.5rem 0;
+          }
 
           &:not(.table-titles):not(.cbi-section-table-titles):not(.cbi-section-table-descr) {
-            @apply max-md:border-0 max-md:px-3 max-md:py-3;
             border-radius: 0;
+
+            @media (max-width: 767px) {
+              border: 0;
+              padding: 0.75rem;
+            }
           }
 
           &:last-child {
             border-radius: 0;
-            .td {
-              @apply border-b-0;
+
+            & .td {
+              border-bottom: 0;
             }
           }
 
           &:is(.table-titles, .cbi-section-table-titles, .cbi-section-table-descr):where(:not(.md3e-native-grid > table tr)) {
             @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-              position: absolute !important;
-              width: 1px !important;
-              height: 1px !important;
-              padding: 0 !important;
-              margin: -1px !important;
-              overflow: hidden !important;
-              clip: rect(0, 0, 0, 0) !important;
-              white-space: nowrap !important;
-              border: 0 !important;
+              position: absolute;
+              inline-size: 1px;
+              block-size: 1px;
+              padding: 0;
+              margin: -1px;
+              overflow: hidden;
+              clip-path: inset(50%);
+              white-space: nowrap;
+              border: 0;
             }
           }
 
-          &:first-child:not(
-              .table-titles,
-              .cbi-section-table-titles,
-              .cbi-section-table-descr
-            ),
+          &:first-child:not(.table-titles, .cbi-section-table-titles, .cbi-section-table-descr),
           &.table-titles + .tr,
           &.cbi-section-table-titles + .tr,
           &.cbi-section-table-descr + .tr {
@@ -95,106 +136,156 @@
           }
 
           & > .col-1 {
-            @apply max-md:flex-[1_1_2rem] md:w-20 md:max-w-28;
+            @media (min-width: 768px) { width: 5rem; max-width: 7rem; }
+            @media (max-width: 767px) { flex: 1 1 2rem; }
           }
-
           & > .col-2 {
-            @apply whitespace-normal max-md:flex-[2_2_4rem] md:w-32 md:max-w-40;
+            white-space: normal;
+            @media (min-width: 768px) { width: 8rem; max-width: 10rem; }
+            @media (max-width: 767px) { flex: 2 2 4rem; }
           }
-
           & > .col-3 {
-            @apply max-md:flex-[3_3_6rem] md:w-44 md:max-w-52;
+            @media (min-width: 768px) { width: 11rem; max-width: 13rem; }
+            @media (max-width: 767px) { flex: 3 3 6rem; }
           }
-
           & > .col-4 {
-            @apply max-md:flex-[4_4_8rem] md:w-56 md:max-w-64;
+            @media (min-width: 768px) { width: 14rem; max-width: 16rem; }
+            @media (max-width: 767px) { flex: 4 4 8rem; }
           }
-
           & > .col-5 {
-            @apply max-md:flex-[5_5_10rem] md:w-68 md:max-w-76;
+            @media (min-width: 768px) { width: 17rem; max-width: 19rem; }
+            @media (max-width: 767px) { flex: 5 5 10rem; }
           }
-
           & > .col-6 {
-            @apply max-md:flex-[6_6_12rem] md:w-80 md:max-w-88;
+            @media (min-width: 768px) { width: 20rem; max-width: 22rem; }
+            @media (max-width: 767px) { flex: 6 6 12rem; }
           }
-
           & > .col-7 {
-            @apply max-md:flex-[7_7_14rem] md:w-92 md:max-w-100;
+            @media (min-width: 768px) { width: 23rem; max-width: 25rem; }
+            @media (max-width: 767px) { flex: 7 7 14rem; }
           }
-
           & > .col-8 {
-            @apply max-md:flex-[8_8_16rem] md:w-104 md:max-w-112;
+            @media (min-width: 768px) { width: 26rem; max-width: 28rem; }
+            @media (max-width: 767px) { flex: 8 8 16rem; }
           }
-
           & > .col-9 {
-            @apply max-md:flex-[9_9_18rem] md:w-116 md:max-w-124;
+            @media (min-width: 768px) { width: 29rem; max-width: 31rem; }
+            @media (max-width: 767px) { flex: 9 9 18rem; }
           }
-
           & > .col-10 {
-            @apply max-md:max-w-[calc(100vw-40px)] max-md:flex-[0_0_100%] md:w-128 md:max-w-136;
+            @media (min-width: 768px) { width: 32rem; max-width: 34rem; }
+            @media (max-width: 767px) { max-width: calc(100vw - 2.5rem); flex: 0 0 100%; }
           }
         }
 
         & td,
         & .td {
-          @apply max-md:flex-[1_1_50%] max-md:px-1 max-md:py-1 max-md:text-sm;
-          @apply before:max-md:mb-1 before:max-md:block before:max-md:text-xs before:max-md:font-semibold before:max-md:tracking-wider;
+          @media (max-width: 767px) {
+            flex: 1 1 50%;
+            padding: 0.25rem;
+            font-size: 0.875rem;
+
+            &::before {
+              display: block;
+              margin-bottom: 0.25rem;
+              font-size: 0.75rem;
+              font-weight: 600;
+              letter-spacing: 0.04em;
+            }
+          }
         }
       }
 
       & th,
       & .th {
-        @apply bg-transparent px-4 py-2 text-left text-xs font-semibold uppercase first:pl-0;
+        background: transparent;
+        padding: 0.5rem 1rem;
+        text-align: start;
+        font-size: var(--md-sys-typescale-label-medium-size, 0.75rem);
+        font-weight: 600;
+        text-transform: uppercase;
         border-bottom: 0;
-        color: var(--muted-foreground);
-        letter-spacing: 0.08em;
+        color: var(--md-sys-color-on-surface-variant);
+        letter-spacing: 0.06em;
         font-variant-numeric: tabular-nums;
 
+        &:first-child {
+          padding-inline-start: 0.75rem;
+        }
+
         #cbi-samba4 & {
-          @apply px-0.5 py-1.5;
+          padding: 0.375rem 0.125rem;
         }
 
         &[width="100%"] {
-          @apply w-full;
+          width: 100%;
         }
 
         &[width="33%"] {
-          @apply w-1/3;
+          width: 33.333333%;
         }
 
         &[data-sortable-row="true"] {
-          @apply hover:bg-label-surface cursor-pointer select-none after:ml-0.5 after:text-xs;
-          &[data-sort-direction="asc"] {
-            @apply after:content-['\25B2'];
+          cursor: pointer;
+          user-select: none;
+          transition: background-color var(--md-sys-motion-effects-fast);
+
+          &:hover {
+            background: var(--md-sys-color-surface-container-high);
           }
-          &[data-sort-direction="desc"] {
-            @apply after:content-['\25BC'];
+
+          &::after {
+            margin-inline-start: 0.25rem;
+            font-size: 0.75rem;
+          }
+
+          &[data-sort-direction="asc"]::after {
+            content: "\25B2";
+          }
+
+          &[data-sort-direction="desc"]::after {
+            content: "\25BC";
           }
         }
       }
 
-      &[id*="status_leases"] {
+      &:is(#lease_status_table, #lease6_status_table, [id*="status_leases"]) {
         table-layout: fixed;
 
         & td,
         & .td {
-          @apply max-md:max-w-full;
           word-break: break-all;
+
+          @media (max-width: 767px) {
+            max-width: 100%;
+          }
+        }
+
+        & :is(td, .td):is(:nth-child(2), :nth-child(3)) {
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-variant-numeric: tabular-nums;
         }
       }
 
       & td,
       & .td {
-        @apply table-cell px-4 py-3 align-middle wrap-break-word whitespace-normal;
-        @apply before:hidden before:content-[attr(data-title)];
+        display: table-cell;
+        padding: 0.75rem 1rem;
+        vertical-align: middle;
+        overflow-wrap: break-word;
+        white-space: normal;
         color: var(--md-sys-color-on-surface-variant);
         font-size: var(--md-sys-typescale-body-medium-size);
         line-height: var(--md-sys-typescale-body-medium-line-height);
-        background: color-mix(in oklab, var(--md-sys-color-surface-container-lowest) 97%, transparent);
-        border-top: 0;
-        border-bottom: 0;
+        background: var(--md-sys-color-surface-container);
+        border-block: 0;
         box-shadow: none;
         font-variant-numeric: tabular-nums;
+
+        &::before {
+          display: none;
+          content: attr(data-title);
+        }
 
         .md3e-has-row-actions > &.md3e-row-action-cell {
           width: 1%;
@@ -207,25 +298,25 @@
             width: auto;
             min-width: 0;
             max-width: 100%;
-            min-height: 2.22rem;
+            min-block-size: 2.25rem;
             margin: 0;
-            padding-inline: 0.78rem;
+            padding-inline: 0.875rem;
             white-space: nowrap;
           }
 
           &:first-of-type {
-            padding-left: 0.75rem;
+            padding-inline-start: 0.75rem;
           }
 
           &:last-child {
-            padding-right: 0.75rem;
+            padding-inline-end: 0.75rem;
           }
 
           @media (max-width: 82rem) {
             max-width: 6.7rem;
 
             & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
-              padding-inline: 0.58rem;
+              padding-inline: 0.625rem;
               font-size: 0.78rem;
             }
           }
@@ -234,7 +325,7 @@
             width: auto;
             max-width: 100%;
             padding-inline: 0.2rem;
-            text-align: left;
+            text-align: start;
           }
         }
 
@@ -246,17 +337,17 @@
             flex-wrap: wrap;
             justify-content: flex-end;
             align-items: center;
-            gap: 0.42rem;
+            gap: 0.125rem;
             min-width: 0;
             max-width: min(19rem, 24vw);
-            margin-left: auto;
+            margin-inline-start: auto;
 
             & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
               width: auto;
-              min-width: 0;
+              min-inline-size: 4rem;
               max-width: 100%;
               margin: 0;
-              padding-inline: 0.72rem;
+              padding-inline: 0.875rem;
               white-space: nowrap;
             }
           }
@@ -264,11 +355,11 @@
           @media (max-width: 82rem) {
             & > .md3e-row-action-cluster {
               max-width: min(15rem, 24vw);
-              gap: 0.32rem;
+              gap: 0.125rem;
 
               & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
-                min-height: 2.12rem;
-                padding-inline: 0.55rem;
+                min-block-size: 2.125rem;
+                padding-inline: 0.6875rem;
                 font-size: 0.78rem;
               }
             }
@@ -278,24 +369,24 @@
             & > .md3e-row-action-cluster {
               justify-content: flex-start;
               max-width: 100%;
-              margin-left: 0;
+              margin-inline-start: 0;
 
               & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
-                min-height: var(--md3e-control-height, 2.5rem);
+                min-block-size: var(--md3e-control-height, 2.5rem);
               }
             }
           }
         }
 
         &:first-child {
-          @apply first:pl-4;
-          border-top-left-radius: 0;
-          border-bottom-left-radius: 0;
+          padding-inline-start: 1rem;
+          border-start-start-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+          border-end-start-radius: var(--md-sys-shape-corner-medium, 0.75rem);
         }
 
         &:last-child {
-          border-top-right-radius: 0;
-          border-bottom-right-radius: 0;
+          border-start-end-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+          border-end-end-radius: var(--md-sys-shape-corner-medium, 0.75rem);
         }
 
         & + td,
@@ -303,41 +394,60 @@
           box-shadow: none;
         }
 
-        .tr:hover & {
-          background: color-mix(in oklab, var(--md-sys-color-secondary-container) 28%, var(--md-sys-color-surface-container-lowest));
+        .tr:hover &,
+        tr:hover & {
+          background: var(--md-sys-color-surface-container-high);
         }
 
         #cbi-samba4 & {
-          @apply px-0.5 py-1.5;
+          padding: 0.375rem 0.125rem;
         }
 
         [data-page="admin-system-mounts"] & {
-          @apply max-w-104 max-md:max-w-full;
+          max-width: 26rem;
+
+          @media (max-width: 767px) {
+            max-width: 100%;
+          }
         }
 
         #wifi_assoclist_table & {
-          @apply max-md:flex-[0_0_100%] max-md:px-3 max-md:py-2 before:max-md:mb-1.5;
+          @media (max-width: 767px) {
+            flex: 0 0 100%;
+            padding: 0.5rem 0.75rem;
+
+            &::before {
+              margin-bottom: 0.375rem;
+            }
+          }
         }
 
         & > input[type="text"],
         & > input[type="password"],
         & > select,
         & > .cbi-dropdown:not(.btn):not(.cbi-button) {
-          @apply w-full;
+          width: 100%;
         }
 
         &.cbi-value-field {
-          @apply break-all;
+          word-break: break-word;
+          overflow-wrap: anywhere;
         }
 
         &.cbi-section-actions {
-          @apply max-md:flex-[0_0_100%];
+          @media (max-width: 767px) {
+            flex: 0 0 100%;
+          }
 
           & > div {
-            @apply max-md:w-full;
+            @media (max-width: 767px) {
+              width: 100%;
+            }
 
             & > .cbi-button {
-              @apply max-md:flex-initial;
+              @media (max-width: 767px) {
+                flex: 0 1 auto;
+              }
             }
           }
         }
@@ -346,13 +456,13 @@
           width: 1%;
           max-width: min(28rem, 34vw);
           white-space: normal;
-          text-align: right;
+          text-align: end;
 
           & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
             width: auto;
-            min-width: max-content;
-            margin: 0.18rem 0 0.18rem 0.28rem;
-            padding-inline: 0.85rem;
+            min-inline-size: 4rem;
+            margin: 0.18rem 0 0.18rem 0.25rem;
+            padding-inline: 0.9rem;
             white-space: nowrap;
           }
 
@@ -360,8 +470,8 @@
             max-width: min(21rem, 30vw);
 
             & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
-              min-height: 2.15rem;
-              padding-inline: 0.72rem;
+              min-block-size: 2.15rem;
+              padding-inline: 0.75rem;
               font-size: 0.8rem;
             }
           }
@@ -369,31 +479,39 @@
           @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
             width: 100%;
             max-width: 100%;
-            text-align: left;
+            text-align: start;
 
             & > :is(.cbi-button, .btn, button, a.btn, input.btn) {
               width: auto;
-              min-height: var(--md3e-control-height, 2.375rem);
-              min-width: 0;
-              margin-inline: 0 0.28rem;
+              min-block-size: var(--md3e-control-height, 2.375rem);
+              min-inline-size: 4rem;
+              margin-inline: 0;
             }
           }
         }
 
         & > .cbi-button {
-          @apply max-md:w-auto max-md:max-w-full;
+          @media (max-width: 767px) {
+            width: auto;
+            max-width: 100%;
+          }
         }
 
         &[width="100%"] {
-          @apply w-full max-md:flex-[0_0_100%];
+          width: 100%;
+
+          @media (max-width: 767px) {
+            flex: 0 0 100%;
+          }
         }
 
         &[width="33%"] {
-          @apply w-1/3 max-md:flex-[0_0_33.333%];
+          width: 33.333333%;
+
+          @media (max-width: 767px) {
+            flex: 0 0 33.333333%;
+          }
         }
-
-
-
       }
     }
 
@@ -405,15 +523,26 @@
       overscroll-behavior-inline: contain;
       scrollbar-gutter: stable;
 
-      .cbi-section-table-titles {
-        .cbi-section-table-cell {
-          @apply !w-auto;
-        }
+      & .cbi-section-table-titles .cbi-section-table-cell {
+        width: auto;
       }
     }
 
     [data-name="bridge-vlan"] > div {
-      @apply max-md:overflow-visible!;
+      @media (max-width: 767px) {
+        overflow: visible;
+      }
+    }
+
+    /* LuCI boolean column filter input (placeholder="0/1" maxlength="1" style="width: 30px;"):
+       give compact centered pill geometry so "0/1" is readable instead of a blank 30px oval. */
+    .cbi-section-table-filter input.cbi-section-filter[maxlength="1"] {
+      inline-size: 3.25rem !important;
+      min-inline-size: 3.25rem;
+      padding-inline: 0.375rem;
+      text-align: center;
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Keep interface/port badges inside table headers legible, mixed-case, and single-line. */
@@ -431,9 +560,9 @@
     /* Empty CBI tables (including Bridge VLAN filtering): span placeholder across full width
        even when LuCI omits colspan on single-cell tr.placeholder rows. */
     :is(#maincontent, #modal_overlay) :is(table.cbi-section-table, .table.cbi-section-table):has(> tbody > tr.placeholder:only-child) {
-      display: block !important;
-      width: 100% !important;
-      border-spacing: 0 !important;
+      display: block;
+      width: 100%;
+      border-spacing: 0;
 
       & > thead {
         display: table;
@@ -442,24 +571,24 @@
       }
 
       & > tbody {
-        display: block !important;
-        width: 100% !important;
+        display: block;
+        width: 100%;
       }
 
       & > tbody > tr.placeholder {
-        display: block !important;
-        width: 100% !important;
+        display: block;
+        width: 100%;
         margin-top: 0.45rem;
-        border-radius: var(--md3e-subcard-radius, 0.875rem) !important;
-        background: var(--md-sys-color-surface-container) !important;
+        border-radius: var(--md3e-subcard-radius, 0.875rem);
+        background: var(--md-sys-color-surface-container);
 
         & > td {
-          display: block !important;
-          width: 100% !important;
-          padding: 0.9rem 1rem !important;
+          display: block;
+          width: 100%;
+          padding: 0.9rem 1rem;
           text-align: center;
-          color: var(--md-sys-color-on-surface-variant) !important;
-          background: transparent !important;
+          color: var(--md-sys-color-on-surface-variant);
+          background: transparent;
         }
       }
     }
@@ -506,6 +635,7 @@
         overflow-wrap: anywhere;
       }
 
+      /* Guard against inline width styles on LuCI inputs causing horizontal scroll on mobile */
       :where(
         .cbi-input-text,
         .cbi-input-password,
@@ -524,7 +654,7 @@
         .ifacebadge.large,
         .cbi-dynlist .add-item > input
       ) {
-        min-width: 0 !important;
+        min-width: 0;
         max-width: 100% !important;
       }
 

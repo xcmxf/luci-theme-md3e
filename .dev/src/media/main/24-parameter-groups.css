@@ -4,28 +4,27 @@
       --md3e-parameter-inset: var(--md3e-card-pad);
       --md3e-parameter-divider: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent);
       container: md3e-parameters / inline-size;
-      padding: 0.625rem var(--md3e-parameter-inset) 0.5rem;
-      padding-block-start: 0.625rem !important;
+      padding: 0.75rem var(--md3e-parameter-inset) 0.625rem;
       margin-block: 0 var(--md3e-section-gap);
-      border-radius: var(--md3e-card-radius);
+      border: 0;
+      border-radius: var(--md3e-card-radius, var(--md-sys-shape-corner-extra-large, 1.75rem));
       background: var(--md-sys-color-surface-container-low);
+      box-shadow: none;
 
       @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
         padding: 0.5rem var(--md3e-card-pad) 0.45rem;
-        padding-block-start: 0.5rem !important;
         margin-block-end: var(--md3e-section-gap);
       }
 
       @media (max-width: 480px) {
         padding: 0.45rem var(--md3e-card-pad) 0.4rem;
-        padding-block-start: 0.45rem !important;
       }
 
-      > .cbi-title {
+      & > .cbi-title {
         margin: 0;
         padding: 0;
 
-        > h3 {
+        & > h3 {
           align-items: center;
           gap: 0.75rem;
           inline-size: 100%;
@@ -42,15 +41,15 @@
           }
         }
 
-        [role="button"] {
+        & [role="button"] {
           flex: none;
           inline-size: 2.75rem;
-          min-inline-size: 2.75rem !important;
+          min-inline-size: 2.75rem;
           block-size: 2.75rem;
 
           @media (max-width: 480px) {
             inline-size: 2.25rem;
-            min-inline-size: 2.25rem !important;
+            min-inline-size: 2.25rem;
             block-size: 2.25rem;
           }
 
@@ -61,10 +60,10 @@
         }
       }
 
-      > .cbi-title + div {
+      & > .cbi-title + div {
         margin-block-start: 0;
 
-        > h3 {
+        & > h3 {
           margin-block: 0.4rem 0.2rem;
           color: var(--md-sys-color-on-surface);
           font-size: var(--md-sys-typescale-body-medium-size);
@@ -72,8 +71,6 @@
         }
       }
     }
-
-
 
     .md3e-parameter-list {
       margin: 0;
@@ -98,12 +95,13 @@
         border-block-start: var(--md3e-parameter-divider);
       }
 
-      > dt, > dd {
+      & > dt,
+      & > dd {
         margin: 0;
         overflow-wrap: anywhere;
       }
 
-      > dt {
+      & > dt {
         color: var(--md-sys-color-on-surface-variant);
         font-size: var(--md-sys-typescale-body-medium-size);
 
@@ -113,9 +111,10 @@
         }
       }
 
-      > dd {
+      & > dd {
         color: var(--md-sys-color-on-surface);
         font-weight: 550;
+        font-variant-numeric: tabular-nums;
         white-space: pre-line;
 
         @media (max-width: 480px) {
@@ -124,7 +123,7 @@
         }
       }
 
-      .cbi-progressbar {
+      & .cbi-progressbar {
         gap: 0.625rem;
         min-block-size: 2rem;
 
@@ -173,7 +172,9 @@
         padding-block: 0.4rem;
       }
 
-      & + & { border-block-start: var(--md3e-parameter-divider); }
+      & + & {
+        border-block-start: var(--md3e-parameter-divider);
+      }
     }
 
     .md3e-overview-port-identity {
@@ -193,20 +194,21 @@
       flex: none;
       inline-size: 2.5rem;
       block-size: 2.5rem;
+      border-radius: var(--md-sys-shape-corner-medium);
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
 
       @media (max-width: 480px) {
         inline-size: 2.15rem;
         block-size: 2.15rem;
       }
-      border-radius: var(--md-sys-shape-corner-medium);
-      background: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
 
       &::before {
         content: "";
         inline-size: 1.25rem;
         block-size: 1.25rem;
         background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M3 5h18v10h-4l-2 4H9l-2-4H3zM8 8v3m4-3v3m4-3v3'/%3E%3C/svg%3E") center / contain no-repeat;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M3 5h18v10h-4l-2 4H9l-2-4H3zM8 8v3m4-3v3m4-3v3'/%3E%3C/svg%3E") center / contain no-repeat;
       }
     }
@@ -224,7 +226,7 @@
       color: var(--md-sys-color-on-surface-variant);
       font-size: var(--md-sys-typescale-body-medium-size);
 
-      > span:first-child {
+      & > span:first-child {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
@@ -234,7 +236,7 @@
           flex: none;
           inline-size: 0.45rem;
           block-size: 0.45rem;
-          border-radius: 50%;
+          border-radius: var(--md-sys-shape-corner-full);
           background: currentColor;
         }
       }
@@ -255,7 +257,7 @@
         gap: 0.35rem 0.75rem;
       }
 
-      dt {
+      & dt {
         color: var(--md-sys-color-on-surface-variant);
         font-size: var(--md-sys-typescale-body-medium-size);
 
@@ -265,7 +267,7 @@
         }
       }
 
-      dd {
+      & dd {
         margin: 0;
         font-weight: 550;
 
@@ -276,18 +278,12 @@
       }
     }
 
+    /* Port details <details> inherits the M3E tonal disclosure pill from 22-feedback-sections.css */
     .md3e-overview-port-details {
       grid-column: 1 / -1;
       min-inline-size: 0;
       color: var(--md-sys-color-on-surface-variant);
       font-size: var(--md-sys-typescale-body-medium-size);
-
-      > summary {
-        display: list-item;
-        inline-size: fit-content;
-        padding-block: 0.2rem;
-        cursor: pointer;
-      }
     }
 
     .md3e-port-details-panel {
@@ -297,7 +293,9 @@
       border-block-start: var(--md3e-parameter-divider);
       overflow-wrap: anywhere;
 
-      .nowrap { white-space: normal !important; }
+      & .nowrap {
+        white-space: normal;
+      }
     }
 
     .md3e-port-associations {
@@ -340,22 +338,27 @@
       font-size: var(--md-sys-typescale-body-medium-size);
       font-weight: 650;
 
-      > span { color: var(--md-sys-color-on-surface-variant); }
+      & > span {
+        color: var(--md-sys-color-on-surface-variant);
+      }
     }
 
     .md3e-port-counter-list {
       margin: 0;
 
-      > div {
+      & > div {
         display: grid;
         grid-template-columns: minmax(0, 1fr) fit-content(48%);
         gap: 0.65rem;
         padding-block: 0.18rem;
       }
 
-      dt, dd { margin: 0; }
+      & dt,
+      & dd {
+        margin: 0;
+      }
 
-      dd {
+      & dd {
         color: var(--md-sys-color-on-surface);
         font-variant-numeric: tabular-nums;
         text-align: end;
@@ -370,7 +373,9 @@
     }
 
     @container md3e-parameters (width >= 36rem) {
-      .md3e-port-counters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md3e-port-counters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @container md3e-parameters (width >= 40rem) {
@@ -381,24 +386,26 @@
     }
 
     #maincontent .md3e-parameter-group {
-      .network-status-table:empty { display: none; }
+      & .network-status-table:empty {
+        display: none;
+      }
 
-      .network-status-table {
+      & .network-status-table {
         margin-block: 0.35rem 0.65rem;
         gap: 0.75rem;
         align-items: start;
       }
 
-      .network-status-table > .ifacebox {
+      & .network-status-table > .ifacebox {
         align-self: start;
-        padding: 0.75rem 0.9rem !important;
-        border: 0 !important;
-        border-radius: var(--md3e-subcard-radius, 0.875rem) !important;
-        background: var(--md-sys-color-surface-container) !important;
-        box-shadow: none !important;
+        padding: 0.75rem 0.9rem;
+        border: 0;
+        border-radius: var(--md3e-subcard-radius, 0.875rem);
+        background: var(--md-sys-color-surface-container);
+        box-shadow: none;
       }
 
-      .network-status-table > .ifacebox > .ifacebox-head {
+      & .network-status-table > .ifacebox > .ifacebox-head {
         display: inline-flex;
         justify-self: start;
         align-items: center;
@@ -414,16 +421,16 @@
         line-height: 1.25;
       }
 
-      .network-status-table > .ifacebox > .ifacebox-body {
+      & .network-status-table > .ifacebox > .ifacebox-body {
         padding-block-start: 0.5rem;
         gap: 0.5rem;
       }
 
-      .network-status-table .ifacebox-body > div:empty {
+      & .network-status-table .ifacebox-body > div:empty {
         display: none;
       }
 
-      .network-status-table .ifacebox-body > div:not(:empty) {
+      & .network-status-table .ifacebox-body > div:not(:empty) {
         background: transparent;
         border: 0;
         border-radius: 0;
@@ -432,43 +439,41 @@
         border-block-start: var(--md3e-parameter-divider);
       }
 
-      .network-status-table .ifacebox-body .ifacebadge {
+      & .network-status-table .ifacebox-body .ifacebadge {
         grid-template-columns: 1.35rem minmax(0, 1fr);
         align-items: start;
         gap: 0.55rem;
-        min-height: 0 !important;
-        padding: 0.55rem 0 !important;
+        min-height: 0;
+        padding: 0.55rem 0;
 
-        > img {
+        & > img {
           margin-top: 0.15rem;
-          width: 1.1rem;
-          height: 1.1rem;
+          inline-size: 1.1rem;
+          block-size: 1.1rem;
         }
 
-        > span {
-          gap: 0.15rem !important;
+        & > span {
+          gap: 0.15rem;
           line-height: 1.35;
 
-          > br {
-            display: none !important;
+          & > br {
+            display: none;
           }
         }
       }
 
-      .network-status-table .ifacebox-body .ifacebadge + .ifacebadge {
+      & .network-status-table .ifacebox-body .ifacebadge + .ifacebadge {
         border-top: var(--md3e-parameter-divider);
       }
 
-      .network-status-table:has(> .ifacebox) + .md3e-parameter-list {
+      & .network-status-table:has(> .ifacebox) + .md3e-parameter-list {
         border-block-start: var(--md3e-parameter-divider);
       }
     }
 
-    /* Overview Wireless (#md3e-wireless-parameters): avoid giant lopsided empty space when
-       one radio is disabled/empty and another has multiple SSIDs. Stack radio cards full-width
-       and lay out radio specs & SSIDs in balanced multi-column grids on wide containers. */
+    /* Overview Wireless (#md3e-wireless-parameters): full-width balanced radio cards */
     #maincontent #md3e-wireless-parameters .network-status-table {
-      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     @container md3e-parameters (width >= 40rem) {
@@ -485,96 +490,99 @@
       }
 
       #maincontent #md3e-wireless-parameters .network-status-table .ifacebox-body .ifacebadge {
-        padding: 0.25rem 0 !important;
-        border-top: 0 !important;
+        padding: 0.25rem 0;
+        border-top: 0;
       }
     }
 
     #maincontent :is(.md3e-overview-data-scroll, .md3e-data-scroll) {
-        max-inline-size: 100%;
-        overflow-x: auto;
-        margin-block: 0.25rem 0.65rem;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      margin-block: 0.25rem 0.65rem;
 
-        &:focus-visible {
-          outline: 2px solid var(--md-sys-color-primary);
-          outline-offset: -2px;
+      &:focus-visible {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: -2px;
+      }
+
+      & > table {
+        display: table;
+        inline-size: 100%;
+        min-inline-size: var(--md3e-table-min, 38rem);
+        table-layout: auto;
+        border-collapse: collapse;
+
+        & > thead { display: table-header-group; }
+        & > tbody { display: table-row-group; }
+
+        & tr {
+          display: table-row;
+          background: transparent;
+          border-radius: 0;
         }
 
-        > table {
-          display: table !important;
-          inline-size: 100%;
-          min-inline-size: var(--md3e-table-min, 38rem);
-          table-layout: auto !important;
-          border-collapse: collapse !important;
+        & tr + tr,
+        & thead + tbody tr:first-child {
+          border-block-start: var(--md3e-parameter-divider);
+        }
 
-          > thead { display: table-header-group !important; }
-          > tbody { display: table-row-group !important; }
+        & :is(th, td) {
+          display: table-cell;
+          padding: 0.55rem 0.65rem;
+          word-break: normal;
+          background: transparent;
+          box-shadow: none;
+          border-radius: 0;
 
-          tr {
-            display: table-row !important;
-            background: transparent !important;
-            border-radius: 0 !important;
+          @media (max-width: 480px) {
+            padding: 0.42rem 0.5rem;
           }
+        }
 
-          tr + tr, thead + tbody tr:first-child {
-            border-block-start: var(--md3e-parameter-divider) !important;
-          }
+        & td:is([data-md3e-column="address"], [data-md3e-column="number"]),
+        &#connections td,
+        &#connections th {
+          white-space: nowrap;
+        }
 
-          :is(th, td) {
-            display: table-cell !important;
-            padding: 0.55rem 0.65rem !important;
-            word-break: normal;
-            background: transparent !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
+        & td[data-md3e-column="address"],
+        &:is(#lease_status_table, #lease6_status_table, .leases, .leases6, .md3e-lease-cards, [id*="status_leases"]) td:is(:nth-child(2), :nth-child(3)),
+        & td.md3e-lease-addresses,
+        & td.md3e-lease-short-id {
+          font-family: var(--font-mono, ui-monospace, monospace);
+          font-variant-numeric: tabular-nums;
+        }
 
-            @media (max-width: 480px) {
-              padding: 0.42rem 0.5rem !important;
-            }
-          }
+        & td::before {
+          content: none;
+        }
 
-          td:is([data-md3e-column="address"], [data-md3e-column="number"]),
-          &#connections td,
-          &#connections th {
-            white-space: nowrap !important;
-          }
+        & th {
+          color: var(--md-sys-color-on-surface-variant);
+          text-align: start;
+          text-transform: none;
+          letter-spacing: normal;
+          overflow-wrap: normal;
+        }
 
-          td::before {
-            content: none !important;
-          }
-
-          th {
-            color: var(--md-sys-color-on-surface-variant) !important;
-            text-align: start;
-            text-transform: none;
-            letter-spacing: normal;
-            overflow-wrap: normal;
-          }
-
-          .ifacebadge {
-            margin: 0;
-            border: 0 !important;
-            border-radius: var(--md-sys-shape-corner-full);
-            background: var(--md-sys-color-secondary-container);
-            color: var(--md-sys-color-on-secondary-container);
-            box-shadow: none !important;
-          }
+        & .ifacebadge {
+          margin: 0;
+          border: 0;
+          border-radius: var(--md-sys-shape-corner-full);
+          background: var(--md-sys-color-secondary-container);
+          color: var(--md-sys-color-on-secondary-container);
+          box-shadow: none;
         }
       }
-    
+    }
 
-    /* Native CBI grids (DHCP leases, DNS records): md3e-management opts the
-       wrapper in, so only these keep native word breaking and let the scroll
-       wrapper take the overflow. */
+    /* Native CBI grids (DHCP leases, DNS records) */
     .md3e-native-grid > table td {
       overflow-wrap: normal;
     }
 
-    /* An empty grid holds only LuCI's placeholder cell, so hide the column
-       labels instead of scrolling a blank grid. The shared :has(tr.placeholder)
-       rule already drops the minimum width. */
     #maincontent table.md3e-table-empty :is(thead, tr.table-titles, tr.cbi-section-table-titles) {
-      display: none !important;
+      display: none;
     }
 
     #md3e-leases-parameters .md3e-lease-label {
@@ -586,26 +594,29 @@
     }
 
     #md3e-leases-parameters .md3e-overview-data-scroll > table.md3e-lease-cards td.md3e-lease-short-id {
-      white-space: nowrap !important;
+      white-space: nowrap;
     }
 
+    /* Overview DHCP Leases narrow card layout — canonical nested tonal sub-card reference */
     @container md3e-parameters (width < 46rem) {
       #maincontent .md3e-overview-data-scroll:has(> table.md3e-lease-cards) {
-        overflow-x: visible !important;
-        margin-inline: 0 !important;
+        overflow-x: visible;
+        margin-inline: 0;
       }
 
       #maincontent .md3e-overview-data-scroll > table.md3e-lease-cards {
         position: relative;
-        display: block !important;
-        min-inline-size: 0 !important;
-        width: 100% !important;
+        display: block;
+        min-inline-size: 0;
+        width: 100%;
         padding-block: 0.25rem;
-        border-collapse: separate !important;
+        border-collapse: separate;
 
-        > :is(thead, tbody) { display: block !important; }
+        & > :is(thead, tbody) {
+          display: block;
+        }
 
-        .table-titles {
+        & .table-titles {
           position: absolute;
           inset-block-start: 0;
           inset-inline-start: 0;
@@ -615,49 +626,56 @@
           clip-path: inset(50%);
         }
 
-        tr:not(.table-titles) {
-          display: grid !important;
+        & tr:not(.table-titles) {
+          display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 0.55rem 0.85rem;
           margin: 0 0 0.5rem;
           padding: 0.7rem 0.8rem;
-          border-radius: var(--md3e-subcard-radius) !important;
-          background: var(--md-sys-color-surface-container) !important;
-          border: 0 !important;
+          border-radius: var(--md3e-subcard-radius, 0.875rem);
+          background: var(--md-sys-color-surface-container);
+          border: 0;
         }
 
-        tr:last-child { margin-block-end: 0; }
+        & tr:last-child {
+          margin-block-end: 0;
+        }
 
-        td {
-          display: block !important;
+        & td {
+          display: block;
           min-inline-size: 0;
-          padding: 0 !important;
+          padding: 0;
           overflow-wrap: anywhere;
           text-align: start;
           color: var(--md-sys-color-on-surface);
 
           &.md3e-lease-identity {
             font-weight: 650;
-            color: var(--md-sys-color-on-surface) !important;
+            color: var(--md-sys-color-on-surface);
           }
 
-          &.md3e-lease-addresses { grid-column: 1 / -1; }
-          &.md3e-lease-short-id { white-space: normal !important; }
+          &.md3e-lease-addresses {
+            grid-column: 1 / -1;
+          }
+
+          &.md3e-lease-short-id {
+            white-space: normal;
+          }
 
           &.md3e-lease-actions {
             grid-column: 1 / -1;
-            display: flex !important;
+            display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 0.35rem 0.75rem;
-            border-block-start: var(--md3e-parameter-divider) !important;
-            padding-block-start: 0.55rem !important;
+            border-block-start: var(--md3e-parameter-divider);
+            padding-block-start: 0.55rem;
 
-            > :is(button, a, input) {
+            & > :is(button, a, input) {
               margin: 0;
-              width: auto !important;
-              min-inline-size: 0;
+              width: auto;
+              min-inline-size: 4rem;
               max-inline-size: 100%;
               white-space: normal;
               overflow-wrap: anywhere;
@@ -665,25 +683,25 @@
           }
         }
 
-        .md3e-lease-label {
+        & .md3e-lease-label {
           display: block;
           margin-block-end: 0.1rem;
           color: var(--md-sys-color-on-surface-variant);
           font-size: var(--md-sys-typescale-body-medium-size);
           font-weight: 500;
 
-          &::before { content: attr(data-label); }
+          &::before {
+            content: attr(data-label);
+          }
         }
       }
     }
 
     @container md3e-parameters (width < 20rem) {
-      #maincontent .md3e-overview-data-scroll > table.md3e-lease-cards {
-        tr:not(.table-titles) {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.4rem;
-          padding: 0.55rem 0.65rem;
-        }
+      #maincontent .md3e-overview-data-scroll > table.md3e-lease-cards tr:not(.table-titles) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+        padding: 0.55rem 0.65rem;
       }
     }
   }

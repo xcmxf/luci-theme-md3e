@@ -1,45 +1,68 @@
-@layer components {
-  @layer layout {
-    footer {
-      @apply text-muted-foreground mt-4 mb-6 flex min-h-16 flex-wrap items-center justify-end text-xs;
+@layer layout {
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 4rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--muted-foreground);
+    font-size: var(--md-sys-typescale-body-small-size);
 
-      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-        min-height: 0;
-        margin-top: 0.5rem;
-        margin-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-      }
+    @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+      min-height: 0;
+      margin-top: 0.5rem;
+      margin-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
 
-      & a {
-        @apply text-primary;
-      }
+    & a {
+      color: var(--primary);
+    }
 
-      & > span {
-        @apply hidden;
-      }
+    & > span {
+      display: none;
+    }
 
-      & .breadcrumb {
-        @apply flex items-center gap-1 rounded-full px-3 py-1.5 text-xs shadow-sm backdrop-blur-sm transition-all duration-200 hover:shadow-md;
-        background: color-mix(in srgb, var(--panel-bg) 80%, transparent);
-        box-shadow: none;
+    & .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: color-mix(in oklab, var(--panel-bg) 88%, transparent);
+      box-shadow: none;
+      font-size: var(--md-sys-typescale-body-small-size);
+      transition:
+        background-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast);
 
-        & li {
-          @apply list-none;
+      & li {
+        list-style: none;
 
-          &.active a {
-            @apply text-default-foreground;
-          }
+        &.active a {
+          color: var(--default-foreground);
         }
       }
     }
+  }
 
-    .control-group {
-      @apply mt-1;
-    }
+  .control-group {
+    margin-top: 0.25rem;
+  }
 
-    .control-group,
-    .cbi-page-actions > div,
-    .cbi-section-actions > div {
-      @apply flex flex-row flex-nowrap items-center gap-2 max-md:flex-wrap max-md:gap-1;
+  .control-group,
+  .cbi-page-actions > div,
+  .cbi-section-actions > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    @media (max-width: 768px) {
+      flex-wrap: wrap;
+      gap: 0.25rem;
     }
   }
 }

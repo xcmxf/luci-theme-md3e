@@ -1,331 +1,102 @@
-.md3e-button-set {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.md3e-field {
-  display: grid;
-  gap: 0.6rem;
-}
-
-.md3e-field__label,
-.cbi-value > .cbi-value-title {
-  color: var(--foreground, var(--md-sys-color-on-surface, #1a1b20));
-  letter-spacing: 0;
-}
-
-.md3e-field__hint,
-.cbi-value .cbi-value-description {
-  color: var(--muted-foreground, var(--md-sys-color-on-surface-variant, #5c6270));
-}
-
-:where(
-  .md3e-field__control,
-  input[type="text"],
-  input[type="password"],
-  input[type="search"],
-  input[type="number"],
-  input[type="url"],
-  input[type="email"],
-  textarea,
-  .cbi-input-text,
-  .cbi-input-password,
-  .cbi-input-user,
-  .cbi-input-select,
-  .outline-select-trigger
-) {
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.88rem 1rem;
-  border: 1px solid var(--md3e-comp-field-border);
-  border-radius: var(--md3e-comp-field-radius);
-  background: var(--md3e-comp-field-bg);
-  box-shadow:
-    0 14px 24px -24px var(--expressive-shadow, rgb(0 0 0 / 0.2));
-  color: var(--md-comp-filled-field-input-text-color, var(--md-sys-color-on-surface, #1a1b20));
-  font-family: var(--font-sans);
-  font-size: var(--md-sys-typescale-body-large-size, 0.98rem);
-  line-height: var(--md-sys-typescale-body-large-line-height, 1.45);
-  transition:
-    border-color var(--md3e-comp-duration) ease,
-    background-color var(--md3e-comp-duration) ease,
-    box-shadow var(--md3e-comp-duration) var(--md3e-comp-ease),
-    color var(--md3e-comp-duration) ease;
-}
-
-textarea.md3e-field__control,
-textarea {
-  min-height: 7.75rem;
-  resize: vertical;
-}
-
-:where(
-  .md3e-field__control,
-  input[type="text"],
-  input[type="password"],
-  input[type="search"],
-  input[type="number"],
-  input[type="url"],
-  input[type="email"],
-  textarea,
-  .cbi-input-text,
-  .cbi-input-password,
-  .cbi-input-user,
-  .cbi-input-select,
-  .outline-select-trigger
-)::placeholder {
-  color: color-mix(in oklab, currentColor 52%, transparent);
-}
-
-:where(
-  .md3e-field__control,
-  input[type="text"],
-  input[type="password"],
-  input[type="search"],
-  input[type="number"],
-  input[type="url"],
-  input[type="email"],
-  textarea,
-  .cbi-input-text,
-  .cbi-input-password,
-  .cbi-input-user,
-  .cbi-input-select
-):focus-visible,
-.outline-select:focus-within .outline-select-trigger,
-.cbi-dropdown[open] {
-  border-color: var(--md3e-comp-field-focus);
-  background: color-mix(in oklab, var(--md3e-comp-field-bg) 82%, var(--md-sys-color-surface-container-high, white));
-  box-shadow:
-    0 0 0 4px color-mix(in oklab, var(--md3e-comp-field-focus) 16%, transparent);
-  outline: none;
-}
-
-:where(
-  .md3e-field__control,
-  input[type="text"],
-  input[type="password"],
-  input[type="search"],
-  input[type="number"],
-  input[type="url"],
-  input[type="email"],
-  textarea,
-  .cbi-input-text,
-  .cbi-input-password,
-  .cbi-input-user,
-  .cbi-input-select,
-  .outline-select-trigger
-)[disabled],
-.outline-select.disabled .outline-select-trigger {
-  opacity: 0.6;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select,
-:is(#maincontent, #modal_overlay) .cbi-dropdown {
-  position: relative;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select.open,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] {
-  z-index: 120;
-}
-
-:is(#maincontent, #modal_overlay) .cbi-value.md3e-value-dropdown-open,
-:is(#maincontent, #modal_overlay) .cbi-value-field.md3e-value-field-dropdown-open {
-  position: relative;
-  z-index: 160;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select-panel,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] > ul.dropdown,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] > ul:not(.preview) {
-  z-index: 121;
-  max-height: min(16rem, 45vh);
-  max-height: min(16rem, 45dvh);
-  overscroll-behavior: contain;
-  padding: 0.25rem !important;
-  border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 38%, transparent) !important;
-  border-radius: 0.85rem !important;
-  background: var(--md-sys-color-surface-container-high, #ececf2) !important;
-  box-shadow:
-    0 14px 26px -22px rgb(0 0 0 / 0.2);
-  overflow: auto;
-  color: var(--foreground) !important;
-}
-
-#modal_overlay .outline-select-panel,
-#modal_overlay .cbi-dropdown[open] > ul.dropdown,
-#modal_overlay .cbi-dropdown[open] > ul:not(.preview) {
-  max-height: min(14rem, 38vh);
-  max-height: min(14rem, 38dvh);
-}
-
-:is(#maincontent, #modal_overlay) .outline-select-panel.above,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] > ul.dropdown.above,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] > ul:not(.preview).above {
-  transform-origin: bottom center;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select-panel.align-end,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] > ul.dropdown.align-end,
-:is(#maincontent, #modal_overlay) .cbi-dropdown[open] > ul:not(.preview).align-end {
-  transform-origin: top right;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select-option {
-  min-height: 2.2rem;
-  display: flex;
-  align-items: center;
-  padding: 0.45rem 0.72rem;
-  border-radius: 0.4rem;
-  background: transparent !important;
-  color: var(--md-sys-color-on-surface, #1d1b20);
-  font-size: 0.875rem;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select-option.selected {
-  color: var(--md-sys-color-on-secondary-container, #1d192b);
-  background: color-mix(in oklab, var(--md-sys-color-secondary-container, #e8def8) 46%, transparent) !important;
-}
-
-:is(#maincontent, #modal_overlay) .outline-select-option[aria-disabled="true"] {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-@media (hover: hover) {
-  :is(#maincontent, #modal_overlay) .outline-select-option:not([aria-disabled="true"]):hover {
-    background: color-mix(in oklab, currentColor 7%, transparent) !important;
-  }
-}
-
-.md3e-form-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-}
-
-@media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-  :where(
-    .md3e-field__control,
-    input[type="text"],
-    input[type="password"],
-    input[type="search"],
-    input[type="number"],
-    input[type="url"],
-    input[type="email"],
-    textarea,
-    .cbi-input-text,
-    .cbi-input-password,
-    .cbi-input-user,
-    .cbi-input-select,
-    .outline-select-trigger
-  ) {
-    min-height: var(--md3e-control-height, 2.5rem);
-    padding: 0.5rem var(--md3e-control-pad-inline, 0.875rem);
-    border-radius: var(--md3e-control-radius, 0.875rem);
-    font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
-    line-height: var(--md-sys-typescale-body-medium-line-height, 1.25rem);
-  }
-
-  :where(select, .cbi-input-select, .outline-select-trigger) {
-    padding-inline-end: 2.15rem;
-  }
-
-  textarea.md3e-field__control,
-  textarea {
-    min-height: 5.25rem;
-  }
-
-  .md3e-card {
-    padding: var(--md3e-card-pad, 1rem);
-    border-radius: var(--md3e-card-radius, 1.25rem);
-  }
-
+@layer components {
   .md3e-button-set {
-    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
-  #maincontent .cbi-page-actions > * {
-    width: auto;
+  .md3e-field {
+    display: grid;
+    gap: 0.6rem;
   }
 
-  :is(#maincontent, #modal_overlay) .outline-select-option {
-    min-height: 2.15rem;
-    padding: 0.42rem 0.65rem;
-    font-size: 0.8125rem;
+  .md3e-field__label {
+    color: var(--md-sys-color-on-surface);
+    letter-spacing: 0;
   }
-}
 
-@media (max-width: 480px) {
+  .md3e-field__hint {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
   :where(
     .md3e-field__control,
-    input[type="text"],
-    input[type="password"],
-    input[type="search"],
-    input[type="number"],
-    input[type="url"],
-    input[type="email"],
-    textarea,
     .cbi-input-text,
     .cbi-input-password,
     .cbi-input-user,
-    .cbi-input-select,
-    .outline-select-trigger
+    .cbi-input-select
   ) {
-    padding: 0.42rem var(--md3e-control-pad-inline, 0.75rem);
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--md-comp-filled-field-outline-color, var(--md-sys-color-outline-variant));
+    border-radius: var(--md-sys-shape-corner-large, 16px);
+    background-color: var(--md-comp-filled-field-container-color, var(--md-sys-color-surface-container-high));
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--font-sans);
+    font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+    line-height: var(--md-sys-typescale-body-large-line-height, 1.5rem);
+    transition:
+      border-color var(--md-sys-motion-effects-fast),
+      background-color var(--md-sys-motion-effects-fast),
+      box-shadow var(--md-sys-motion-effects-fast),
+      color var(--md-sys-motion-effects-fast);
   }
 
-  :where(select, .cbi-input-select, .outline-select-trigger) {
-    padding-inline-end: 2rem;
+  /* Compact modal dropdown stacking & viewport clamping (v1.1.0-r5 guardrail) */
+  :is(#maincontent, #modal_overlay) .outline-select,
+  :is(#maincontent, #modal_overlay) .cbi-dropdown {
+    position: relative;
   }
 
-  textarea.md3e-field__control,
-  textarea {
-    min-height: 4.5rem;
+  :is(#maincontent, #modal_overlay) .outline-select.open,
+  :is(#maincontent, #modal_overlay) .cbi-dropdown[open] {
+    z-index: 120;
+  }
+
+  :is(#maincontent, #modal_overlay) .cbi-value.md3e-value-dropdown-open,
+  :is(#maincontent, #modal_overlay) .cbi-value-field.md3e-value-field-dropdown-open {
+    position: relative;
+    z-index: 160;
+  }
+
+  #modal_overlay .outline-select-panel,
+  #modal_overlay .cbi-dropdown[open] > ul.dropdown,
+  #modal_overlay .cbi-dropdown[open] > ul:not(.preview) {
+    z-index: 121;
+    max-height: min(14rem, 38vh);
+    max-height: min(14rem, 38dvh);
   }
 
   .md3e-form-grid {
-    gap: var(--md3e-section-gap, 0.625rem);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   }
 
-  :is(#maincontent, #modal_overlay) .outline-select-option {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    line-height: 1.3;
-  }
-}
+  @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+    .md3e-card {
+      padding: var(--md3e-card-pad, 1rem);
+      border-radius: var(--md3e-card-radius, 1.25rem);
+    }
 
-@media (max-width: 360px) {
-  :where(
-    .md3e-field__control,
-    input[type="text"],
-    input[type="password"],
-    input[type="search"],
-    input[type="number"],
-    input[type="url"],
-    input[type="email"],
-    textarea,
-    .cbi-input-text,
-    .cbi-input-password,
-    .cbi-input-user,
-    .cbi-input-select,
-    .outline-select-trigger
-  ) {
-    padding: 0.36rem var(--md3e-control-pad-inline, 0.625rem);
-    font-size: 0.8125rem;
+    .md3e-button-set {
+      gap: 0.5rem;
+    }
+
+    #maincontent .cbi-page-actions > * {
+      width: auto;
+    }
   }
 
-  :where(select, .cbi-input-select, .outline-select-trigger) {
-    padding-inline-end: 1.85rem;
+  @media (max-width: 480px) {
+    .md3e-form-grid {
+      gap: var(--md3e-section-gap, 0.625rem);
+    }
   }
-}
 
-:is(#maincontent, #modal_overlay) :is(.cbi-map, .cbi-section, .cbi-section-node, .cbi-tabcontainer, .cbi-value):has(.outline-select.open, .cbi-dropdown[open]) {
-  position: relative;
-  z-index: 150 !important;
+  :is(#maincontent, #modal_overlay) :is(.cbi-map, .cbi-section, .cbi-section-node, .cbi-tabcontainer, .cbi-value):has(.outline-select.open, .cbi-dropdown[open]) {
+    position: relative;
+    z-index: 150;
+  }
 }

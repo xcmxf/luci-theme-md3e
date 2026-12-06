@@ -3,7 +3,7 @@
 "require fs";
 "require poll";
 "require ui";
-"require md3e.menu-md3e-v2";
+"require md3e.menu-md3e-v2 as theme";
 "require view.status.processes as processesView";
 
 const sameProcess = (a, b) =>
@@ -11,6 +11,23 @@ const sameProcess = (a, b) =>
   a.USER === b.USER &&
   a.COMMAND === b.COMMAND &&
   a.PPID === b.PPID;
+
+function getHorizontalScrollHint() {
+  const fallback = "Scroll horizontally to see all columns";
+  const localized = _(fallback);
+  if (localized !== fallback) return localized;
+  const lang = (
+    document.documentElement.lang ||
+    L?.env?.lang ||
+    ""
+  ).toLowerCase();
+  if (lang.startsWith("zh")) {
+    return /zh[-_](?:tw|hk|mo|hant)/.test(lang)
+      ? "左右滑動查看完整列"
+      : "左右滑动查看完整列";
+  }
+  return localized;
+}
 
 return baseclass.extend({
   __init__() {
@@ -53,29 +70,35 @@ return baseclass.extend({
     this.table = table;
     const section = table.parentElement;
     if (section && !section.classList.contains("md3e-data-group")) {
-      section.classList.add("md3e-parameter-group", "md3e-data-group", "md3e-processes-group");
+      section.classList.add(
+        "md3e-parameter-group",
+        "md3e-data-group",
+        "md3e-processes-group",
+      );
       const view = section.parentElement || document.getElementById("view");
       if (view) {
         const h2 = view.querySelector(":scope > h2");
-        if (h2) { h2.classList.add("md3e-view-copy"); h2.hidden = true; }
+        if (h2) {
+          h2.classList.add("md3e-view-copy");
+          h2.hidden = true;
+        }
         const descr = view.querySelector(":scope > .cbi-map-descr");
-        if (descr) { descr.classList.add("md3e-view-copy"); descr.hidden = true; }
+        if (descr) {
+          descr.classList.add("md3e-view-copy");
+          descr.hidden = true;
+        }
       }
       const scroll = E("div", {
         class: "md3e-data-scroll md3e-native-grid",
         "data-layout": "wide",
         role: "region",
         tabindex: 0,
-        "aria-label": _("Processes")
+        "aria-label": _("Processes"),
       });
       table.before(scroll);
       scroll.append(table);
       scroll.before(
-        E(
-          "p",
-          { class: "md3e-data-scroll-hint" },
-          _("Scroll horizontally to see all columns")
-        )
+        E("p", { class: "md3e-data-scroll-hint" }, getHorizontalScrollHint()),
       );
     }
     this.rows = new Map();
@@ -273,11 +296,23 @@ return baseclass.extend({
       this.menu.hidePopover();
       trigger?.focus({ preventScroll: true });
     });
-    window.addEventListener("scroll", () => this.positionMenu(), {
+    const schedulePosition = () => {
+      if (!this.menuRow) return;
+      theme.scheduleFrame("_md3eProcessMenuPosFrame", () =>
+        this.positionMenu(),
+      );
+    };
+    window.addEventListener("scroll", schedulePosition, {
       capture: true,
       passive: true,
     });
-    window.addEventListener("resize", () => this.positionMenu());
+    window.addEventListener("resize", schedulePosition, { passive: true });
+    window.visualViewport?.addEventListener("resize", schedulePosition, {
+      passive: true,
+    });
+    window.visualViewport?.addEventListener("scroll", schedulePosition, {
+      passive: true,
+    });
     document.addEventListener("focusin", (event) => {
       if (
         this.menuRow &&
@@ -310,19 +345,25 @@ return baseclass.extend({
     if (!this.menuRow) return;
     const anchor = this.menuRow.trigger.getBoundingClientRect();
     const { offsetWidth: width, offsetHeight: height } = this.menu;
+    const vv = window.visualViewport;
+    const vpLeft = vv?.offsetLeft ?? 0;
+    const vpTop = vv?.offsetTop ?? 0;
+    const vpWidth = vv?.width ?? window.innerWidth;
+    const vpHeight = vv?.height ?? window.innerHeight;
     const gap = 8;
-    const preferredLeft = anchor.right - width >= gap ? anchor.right - width : anchor.left;
+    const preferredLeft =
+      anchor.right - width >= vpLeft + gap ? anchor.right - width : anchor.left;
     const left = Math.max(
-      gap,
-      Math.min(preferredLeft, innerWidth - width - gap),
+      vpLeft + gap,
+      Math.min(preferredLeft, vpLeft + vpWidth - width - gap),
     );
-    const above = anchor.bottom + height + gap * 2 > innerHeight;
+    const above = anchor.bottom + height + gap * 2 > vpTop + vpHeight;
     const top = above
-      ? Math.max(gap, anchor.top - height - gap)
+      ? Math.max(vpTop + gap, anchor.top - height - gap)
       : anchor.bottom + gap;
     Object.assign(this.menu.style, {
-      left: left + "px",
-      top: top + "px",
+      left: `${Math.round(left)}px`,
+      top: `${Math.round(top)}px`,
       right: "auto",
       bottom: "auto",
     });

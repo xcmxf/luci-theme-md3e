@@ -1,41 +1,86 @@
 @layer components {
   @layer input {
-    input {
-      @apply disabled:cursor-not-allowed disabled:opacity-60 disabled:dark:opacity-50;
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      cursor: not-allowed;
+      opacity: 0.38;
     }
 
     input[type="text"],
     input[type="password"],
     input[type="number"],
+    input[type="search"],
+    input[type="url"],
+    input[type="email"],
     .cbi-input-text,
     .cbi-input {
-      @apply relative border px-4 py-3 text-sm font-normal transition-all duration-200 focus:outline-none;
-      color: var(--md-comp-filled-field-input-text-color);
-      border-radius: var(--md-sys-shape-corner-large);
-      border-color: var(--md-comp-filled-field-outline-color);
-      background: var(--md-comp-filled-field-container-color);
-      box-shadow:
-
-        0 10px 18px -18px var(--expressive-shadow);
+      position: relative;
+      box-sizing: border-box;
+      min-height: 2.75rem;
+      padding: 0.625rem 1rem;
+      border: 1px solid var(--md-comp-filled-field-outline-color, var(--md-sys-color-outline-variant));
+      border-radius: var(--md-sys-shape-corner-large, 16px);
+      background: var(--md-comp-filled-field-container-color, var(--md-sys-color-surface-container-high));
+      color: var(--md-comp-filled-field-input-text-color, var(--md-sys-color-on-surface));
       font-family: var(--font-sans);
-      line-height: var(--md-sys-typescale-body-large-line-height);
+      font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+      font-weight: 400;
+      line-height: var(--md-sys-typescale-body-large-line-height, 1.5rem);
+      box-shadow: none;
+      transition:
+        border-color var(--md-sys-motion-effects-fast),
+        background-color var(--md-sys-motion-effects-fast),
+        box-shadow var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast);
 
-      &:focus {
-        border-color: var(--md-comp-filled-field-focus-outline-color);
-        box-shadow: 0 0 0 4px color-mix(in oklab, var(--md-sys-color-primary) 14%, transparent);
+      &::placeholder {
+        color: color-mix(in oklab, var(--md-sys-color-on-surface-variant) 68%, transparent);
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:disabled, :focus) {
+          border-color: var(--md-sys-color-on-surface-variant);
+        }
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-color: var(--md-sys-color-primary);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-sys-color-primary) 18%, transparent);
       }
 
       .table.cbi-section-table & {
-        @apply w-full;
+        width: 100%;
       }
     }
 
+    /* Config file paths & monospace technical inputs */
+    input[type="text"]:is(
+      [value^="/"],
+      [id*="path" i],
+      [id*="file" i],
+      [id*="mac" i],
+      [id*="ipaddr" i],
+      [id*="bssid" i]
+    ) {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
     .cbi-input-text {
-      @apply min-w-20 max-md:min-w-14;
+      min-width: 5rem;
+
+      @media (max-width: 767px) {
+        min-width: 3.5rem;
+      }
     }
 
     #localtime {
-      @apply min-w-70;
+      width: 100%;
+      min-width: 17.5rem;
+      font-variant-numeric: tabular-nums;
 
       @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
         width: 100%;
@@ -43,25 +88,41 @@
       }
     }
 
-    /* Outline buttons for Local Time sync actions */
-    .cbi-value-field.md3e-value-field-localtime .control-group .cbi-button {
-      @apply h-9 text-xs font-normal shadow-sm;
-      color: var(--md-comp-tonal-button-label-text-color);
-      border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 76%, transparent);
-      background: color-mix(in oklab, var(--md-comp-tonal-button-container-color) 82%, transparent);
+    /* M3E Connected Button Group styling for Local Time sync actions */
+    .cbi-value-field.md3e-value-field-localtime .control-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      margin-top: 0.45rem;
+
+      & .cbi-button {
+        height: 2.35rem;
+        min-height: 2.35rem;
+        padding-inline: 0.95rem;
+        font-size: var(--md-sys-typescale-label-medium-size, 0.75rem);
+        font-weight: 600;
+        color: var(--md-sys-color-on-secondary-container);
+        border-color: transparent;
+        background: var(--md-sys-color-secondary-container);
+        box-shadow: none;
+      }
     }
 
     @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
       input[type="text"],
       input[type="password"],
       input[type="number"],
+      input[type="search"],
+      input[type="url"],
+      input[type="email"],
       .cbi-input-text,
       .cbi-input {
         min-height: var(--md3e-control-height, 2.5rem);
         padding: 0.45rem var(--md3e-control-pad-inline, 0.875rem);
         border-radius: var(--md3e-control-radius, 0.875rem);
-        font-size: var(--md-sys-typescale-body-medium-size);
-        line-height: var(--md-sys-typescale-body-medium-line-height);
+        font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+        line-height: var(--md-sys-typescale-body-medium-line-height, 1.25rem);
       }
 
       .cbi-value-field.md3e-value-field-localtime {
@@ -76,17 +137,18 @@
         & .control-group {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.4rem;
+          gap: 2px;
           width: 100%;
+          margin-top: 0;
         }
 
         & .control-group .cbi-button {
           flex: 1 1 7.25rem;
-          width: auto !important;
+          width: auto;
           min-width: 0;
           height: auto;
           min-height: var(--md3e-control-height, 2.375rem);
-          padding: 0.35rem 0.6rem;
+          padding: 0.35rem 0.65rem;
           font-size: 0.78rem;
           line-height: 1.2;
           white-space: normal;
@@ -98,30 +160,6 @@
       }
     }
 
-    @media (max-width: 480px) {
-      .cbi-value > .cbi-value-field > input[type="checkbox"],
-      .cbi-value > .cbi-value-field > .cbi-checkbox > input[type="checkbox"] {
-        inline-size: 3rem;
-        block-size: 2.5rem;
-
-        &::before {
-          block-size: 1.75rem;
-        }
-
-        &::after {
-          inset-inline-start: 0.42rem;
-          inline-size: 0.9rem;
-          block-size: 0.9rem;
-        }
-
-        &:checked::after {
-          inset-inline-start: 1.45rem;
-          inline-size: 1.3rem;
-          block-size: 1.3rem;
-        }
-      }
-    }
-
     @media (max-width: 360px) {
       .cbi-value-field.md3e-value-field-localtime .control-group .cbi-button {
         padding: 0.32rem 0.5rem;
@@ -129,30 +167,89 @@
       }
     }
 
+    /* Native Checkbox & Radio controls */
     input[type="radio"],
     input[type="checkbox"] {
-      @apply focus:before:border-primary focus:before:ring-primary/20 checked:before:border-primary checked:before:bg-primary before:border-border before:bg-page-bg after:bg-input-checked hover:before:border-border relative mr-3 inline-block h-4 w-4 cursor-pointer appearance-none before:absolute before:top-0 before:left-0 before:h-4 before:w-4 before:border before:transition-all before:duration-200 after:absolute after:top-0.5 after:left-0.5 after:h-3 after:w-3 after:opacity-0 after:transition-opacity after:duration-200 checked:after:opacity-100 focus:before:ring-2 focus:before:outline-none disabled:cursor-not-allowed;
+      position: relative;
+      display: inline-block;
+      margin-inline-end: 0.75rem;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      cursor: pointer;
+      appearance: none;
+      vertical-align: middle;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--md-sys-color-outline);
+        background: transparent;
+        transition:
+          border-color var(--md-sys-motion-effects-fast),
+          background-color var(--md-sys-motion-effects-fast),
+          box-shadow var(--md-sys-motion-effects-fast);
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0.1875rem;
+        background: var(--md-sys-color-on-primary);
+        opacity: 0;
+        transform: scale(0.75);
+        transition:
+          opacity var(--md-sys-motion-effects-fast),
+          transform var(--md-sys-motion-spatial-fast);
+      }
+
+      &:checked::before {
+        border-color: var(--md-sys-color-primary);
+        background: var(--md-sys-color-primary);
+      }
+
+      &:checked::after {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        &::before {
+          border-color: var(--md-sys-color-primary);
+          box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-sys-color-primary) 24%, transparent);
+        }
+      }
     }
 
     input[type="radio"] {
-      @apply before:rounded-full after:[mask:url('@assets/icons/radio.svg')_center/cover_no-repeat];
+      &::before {
+        border-radius: var(--md-sys-shape-corner-full, 9999px);
+      }
+
+      &::after {
+        mask: url("@assets/icons/radio.svg") center / cover no-repeat;
+      }
     }
 
     input[type="checkbox"] {
-      @apply before:rounded after:[mask:url('@assets/icons/check.svg')_center/cover_no-repeat];
-    }
+      &::before {
+        border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+      }
 
-    [data-darkmode="true"] input[type="checkbox"]:not(:checked)::before,
-    [data-darkmode="true"] input[type="radio"]:not(:checked)::before {
-      border-color: var(--md-sys-color-outline);
-      background-color: var(--md-sys-color-surface-container-low);
+      &::after {
+        mask: url("@assets/icons/check.svg") center / cover no-repeat;
+      }
     }
 
     .cbi-checkbox {
-      @apply relative inline-flex items-center;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
     }
 
-    /* Native form checkbox styled as a Material switch. */
+    /* Authentic Material 3 Expressive 3-state Switch (52x32 track; 16px off -> 24px on -> 28px pressed) */
     .cbi-value > .cbi-value-field > input[type="checkbox"],
     .cbi-value > .cbi-value-field > .cbi-checkbox > input[type="checkbox"] {
       inline-size: 3.25rem;
@@ -160,7 +257,7 @@
       margin: 0;
       flex: none;
       border: 0;
-      border-radius: var(--md-sys-shape-corner-full);
+      border-radius: var(--md-sys-shape-corner-full, 9999px);
       background: transparent;
 
       &::before {
@@ -170,40 +267,103 @@
         transform: translateY(-50%);
         border: 2px solid var(--md-sys-color-outline);
         border-radius: inherit;
-        background: var(--md-comp-switch-unselected-track-color);
+        background: var(--md-comp-switch-unselected-track-color, var(--md-sys-color-surface-container-highest));
+        transition:
+          background-color var(--md-sys-motion-effects-fast),
+          border-color var(--md-sys-motion-effects-fast),
+          box-shadow var(--md-sys-motion-effects-fast);
       }
 
       &::after {
         inset: 50% auto auto;
-        inset-inline-start: .5rem;
+        inset-inline-start: 0.5rem;
         inline-size: 1rem;
         block-size: 1rem;
         transform: translateY(-50%);
         border-radius: inherit;
-        background: var(--md-comp-switch-unselected-handle-color);
+        background: var(--md-comp-switch-unselected-handle-color, var(--md-sys-color-outline));
         mask: none;
         opacity: 1;
-        transition: inset-inline-start 180ms, inline-size 180ms, block-size 180ms, transform 180ms;
+        transition:
+          inset-inline-start var(--md-sys-motion-spatial-fast),
+          inline-size var(--md-sys-motion-spatial-fast),
+          block-size var(--md-sys-motion-spatial-fast),
+          background-color var(--md-sys-motion-effects-fast);
       }
 
       &:checked::before {
-        border-color: transparent;
-        background: var(--md-comp-switch-selected-track-color);
+        border-color: var(--md-comp-switch-selected-track-color, var(--md-sys-color-primary));
+        background: var(--md-comp-switch-selected-track-color, var(--md-sys-color-primary));
       }
 
       &:checked::after {
         inset-inline-start: 1.5rem;
         inline-size: 1.5rem;
         block-size: 1.5rem;
-        background: var(--md-comp-switch-selected-handle-color);
+        background: var(--md-comp-switch-selected-handle-color, var(--md-sys-color-on-primary));
       }
 
       &:not(:checked, :disabled):hover::before {
         border-color: var(--md-sys-color-on-surface-variant);
       }
 
-      &:active:not(:disabled)::after { transform: translateY(-50%) scale(1.1); }
-      &:disabled { opacity: .38; }
+      /* M3E 28x28px pressed handle expansion */
+      &:not(:checked, :disabled):active::after {
+        inset-inline-start: 0.125rem;
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
+      }
+
+      &:checked:not(:disabled):active::after {
+        inset-inline-start: 1.375rem;
+        inline-size: 1.75rem;
+        block-size: 1.75rem;
+      }
+
+      &:focus-visible::before {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        opacity: 0.38;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cbi-value > .cbi-value-field > input[type="checkbox"],
+      .cbi-value > .cbi-value-field > .cbi-checkbox > input[type="checkbox"] {
+        inline-size: 3.125rem;
+        block-size: 2.5rem;
+
+        &::before {
+          block-size: 1.875rem;
+        }
+
+        &::after {
+          inset-inline-start: 0.4375rem;
+          inline-size: 0.9375rem;
+          block-size: 0.9375rem;
+        }
+
+        &:checked::after {
+          inset-inline-start: 1.4375rem;
+          inline-size: 1.4375rem;
+          block-size: 1.4375rem;
+        }
+
+        &:not(:checked, :disabled):active::after {
+          inset-inline-start: 0.125rem;
+          inline-size: 1.625rem;
+          block-size: 1.625rem;
+        }
+
+        &:checked:not(:disabled):active::after {
+          inset-inline-start: 1.3125rem;
+          inline-size: 1.625rem;
+          block-size: 1.625rem;
+        }
+      }
     }
 
     .md3e-password-wrap {
@@ -214,41 +374,50 @@
       max-width: min(100%, 28rem);
 
       & > input {
-        width: 100% !important;
-        padding-right: 2.75rem !important;
+        width: 100%;
+        padding-inline-end: 2.75rem;
       }
     }
 
     .md3e-password-toggle {
       position: absolute;
-      right: 0.5rem;
+      inset-inline-end: 0.5rem;
       top: 50%;
       transform: translateY(-50%);
       width: 2rem;
       height: 2rem;
+      min-height: 2rem;
+      min-inline-size: 2rem;
       display: inline-grid;
       place-items: center;
       border: 0;
-      border-radius: var(--md-sys-shape-corner-full);
+      border-radius: var(--md-sys-shape-corner-full, 9999px);
       background: transparent;
       color: var(--md-sys-color-on-surface-variant);
       cursor: pointer;
       padding: 0;
-      transition: background-color 150ms ease;
+      transition:
+        background-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast);
 
       @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-        right: 0.25rem;
+        inset-inline-end: 0.25rem;
         width: 2.5rem;
         height: 2.5rem;
+        min-height: 2.5rem;
+        min-inline-size: 2.5rem;
       }
 
       @media (pointer: coarse) {
-        right: 0.125rem;
+        inset-inline-end: 0.125rem;
         width: 2.75rem;
         height: 2.75rem;
+        min-height: 2.75rem;
+        min-inline-size: 2.75rem;
       }
 
-      &:hover, &:focus-visible {
+      &:hover,
+      &:focus-visible {
         background: var(--md-sys-color-surface-container-highest);
         color: var(--md-sys-color-on-surface);
       }
@@ -262,23 +431,75 @@
 
     .control-group > .md3e-password-wrap + button,
     .control-group > .md3e-password-wrap ~ button {
-      display: none !important;
+      display: none;
     }
 
+    /* LuCI inline status color spans inside descriptions */
     .cbi-value-description span:is([style*="red"], [style*="color:red"]) {
       color: var(--md-sys-color-error, #ba1a1a) !important;
       font-weight: 500;
     }
+
     .cbi-value-description span:is([style*="orange"], [style*="color:orange"]) {
-      color: var(--md-sys-color-tertiary, #b26c00) !important;
+      color: var(--md-sys-color-tertiary, #715573) !important;
       font-weight: 500;
     }
+
     .cbi-value-description span:is([style*="green"], [style*="color:green"]) {
-      color: var(--md-sys-color-primary, #006874) !important;
+      color: var(--md-sys-color-primary, #445e91) !important;
       font-weight: 500;
     }
   }
+
   @layer textarea {
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 6.5rem;
+      resize: vertical;
+      overflow-y: auto;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--md-comp-filled-field-outline-color, var(--md-sys-color-outline-variant));
+      border-radius: var(--md-sys-shape-corner-large, 16px);
+      background: var(--md-comp-filled-field-container-color, var(--md-sys-color-surface-container-high));
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--font-sans);
+      font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+      line-height: 1.55;
+      box-shadow: none;
+      transition:
+        border-color var(--md-sys-motion-effects-fast),
+        background-color var(--md-sys-motion-effects-fast),
+        box-shadow var(--md-sys-motion-effects-fast);
+
+      &::placeholder {
+        color: color-mix(in oklab, var(--md-sys-color-on-surface-variant) 68%, transparent);
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:disabled, :focus) {
+          border-color: var(--md-sys-color-on-surface-variant);
+        }
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-color: var(--md-sys-color-primary);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-sys-color-primary) 18%, transparent);
+      }
+
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        min-height: 5.25rem;
+        padding: 0.5rem var(--md3e-control-pad-inline, 0.875rem);
+        border-radius: var(--md3e-control-radius, 0.875rem);
+      }
+
+      @media (max-width: 480px) {
+        min-height: 4.5rem;
+      }
+    }
+
     textarea.md3e-code-editor,
     #view > div > textarea,
     #view [data-tab="rc"] textarea,
@@ -287,126 +508,150 @@
     body[data-page="admin-system-flash"] textarea,
     body[data-page="admin-system-admin-repokeys"] textarea,
     #command-output > textarea {
-      font-family: var(--font-mono, monospace) !important;
-      font-size: 0.8125rem !important;
-      line-height: 1.5 !important;
-      tab-size: 4 !important;
-      white-space: pre !important;
-      overflow-x: auto !important;
-      border-radius: var(--md-sys-shape-corner-medium, 12px) !important;
-      border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 78%, transparent) !important;
-      background: var(--md-sys-color-surface-container-lowest) !important;
-      color: var(--md-sys-color-on-surface) !important;
-      box-shadow: none !important;
-
-      &:focus {
-        border-color: var(--md-sys-color-primary) !important;
-        box-shadow: none !important;
-      }
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      tab-size: 4;
+      white-space: pre;
+      overflow-x: auto;
+      border-radius: var(--md-sys-shape-corner-medium, 12px);
+      background: var(--md-sys-color-surface-container);
 
       @media (max-width: 640px) {
-        white-space: pre-wrap !important;
-        overflow-wrap: anywhere !important;
-        overflow-x: hidden !important;
-      }
-    }
-
-    textarea {
-      @apply text-foreground placeholder-muted-foreground/50 min-h-24 w-full resize-y overflow-y-auto border px-4 py-3 text-sm leading-relaxed transition-all duration-200 focus:outline-none;
-      border-radius: var(--md-sys-shape-corner-medium, 12px);
-      border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 78%, transparent);
-      background: var(--md-sys-color-surface-container-lowest);
-      box-shadow: none;
-      font-family: var(--font-sans);
-
-      &:focus {
-        border-color: var(--md-sys-color-primary);
-        box-shadow: none;
-      }
-      &[disabled] {
-        @apply cursor-not-allowed opacity-60 dark:opacity-50;
-      }
-
-      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-        min-height: 5.25rem;
-        padding: 0.5rem var(--md3e-control-pad-inline, 0.875rem);
-        border-radius: var(--md-sys-shape-corner-medium, 12px);
-      }
-
-      @media (max-width: 480px) {
-        min-height: 4.5rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overflow-x: hidden;
       }
     }
   }
+
   @layer select {
     select {
-      @apply text-foreground appearance-none h-11 border px-4 pr-10 text-sm font-medium transition-colors duration-200 focus:outline-none;
-      border-radius: var(--shape-field);
-      border-color: color-mix(in oklab, var(--border) 78%, transparent);
-      background-color: color-mix(in oklab, var(--panel-raised) 94%, transparent);
-      @apply bg-[url('@assets/icons/arrow-down.svg')] bg-size-[16px] bg-position-[right_0.75rem_center] bg-no-repeat dark:bg-[url('@assets/icons/arrow-down-dark.svg')];
+      appearance: none;
+      box-sizing: border-box;
+      height: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 2.5rem 0.5rem 1rem;
+      border: 1px solid var(--md-comp-filled-field-outline-color, var(--md-sys-color-outline-variant));
+      border-radius: var(--md-sys-shape-corner-large, 16px);
+      background-color: var(--md-comp-filled-field-container-color, var(--md-sys-color-surface-container-high));
+      background-image: url("@assets/icons/arrow-down.svg");
+      background-size: 16px;
+      background-position: right 0.75rem center;
+      background-repeat: no-repeat;
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--font-sans);
+      font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+      font-weight: 500;
+      transition:
+        border-color var(--md-sys-motion-effects-fast),
+        background-color var(--md-sys-motion-effects-fast),
+        box-shadow var(--md-sys-motion-effects-fast);
 
-      &:focus {
-        border-color: color-mix(in oklab, var(--accent) 48%, var(--border));
-        box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 22%, transparent);
+      [data-darkmode="true"] & {
+        background-image: url("@assets/icons/arrow-down-dark.svg");
       }
 
-      &[disabled] {
-        @apply cursor-not-allowed opacity-60 dark:opacity-50;
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        border-color: var(--md-sys-color-primary);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-sys-color-primary) 18%, transparent);
       }
     }
 
     /* Custom select replacement (JS-driven) */
     .outline-select {
-      @apply relative inline-flex cursor-pointer outline-none;
+      position: relative;
+      display: inline-flex;
+      cursor: pointer;
+      outline: none;
 
       &.disabled {
-        @apply pointer-events-none opacity-60 dark:opacity-50;
+        pointer-events: none;
+        opacity: 0.38;
       }
     }
 
     .outline-select-trigger {
-      @apply text-foreground flex h-11 items-center gap-2 border px-4 pr-8 text-sm font-medium transition-colors duration-200;
-      border-radius: var(--shape-field);
-      border-color: color-mix(in oklab, var(--border) 78%, transparent);
-      background-color: color-mix(in oklab, var(--panel-raised) 94%, transparent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      height: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0.5rem 2.25rem 0.5rem 1rem;
+      border: 1px solid var(--md-comp-filled-field-outline-color, var(--md-sys-color-outline-variant));
+      border-radius: var(--md-sys-shape-corner-large, 16px);
+      background-color: var(--md-comp-filled-field-container-color, var(--md-sys-color-surface-container-high));
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--font-sans);
+      font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+      font-weight: 500;
+      text-align: start;
       outline: 2px solid transparent;
       outline-offset: 0;
+      transition:
+        border-color var(--md-sys-motion-effects-fast),
+        background-color var(--md-sys-motion-effects-fast),
+        box-shadow var(--md-sys-motion-effects-fast);
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--md-sys-color-on-surface-variant);
+        }
+      }
     }
 
-    .outline-select.open .outline-select-trigger {
-      outline-color: color-mix(in oklab, var(--accent) 22%, transparent);
+    .outline-select.open .outline-select-trigger,
+    .outline-select:focus-within .outline-select-trigger {
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--md-sys-color-primary) 18%, transparent);
     }
 
     .outline-select-value {
-      @apply truncate;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .outline-select-chevron {
-      @apply text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 transition-transform duration-200;
+      position: absolute;
+      inset-inline-end: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--md-sys-color-on-surface-variant);
+      pointer-events: none;
+      transition: transform var(--md-sys-motion-spatial-fast);
 
       &::after {
         content: "";
-        @apply block h-4 w-4;
+        display: block;
+        width: 1rem;
+        height: 1rem;
         background: currentColor;
         mask: url("@assets/icons/arrow-down.svg") center / cover no-repeat;
       }
     }
 
     .outline-select.open .outline-select-chevron {
-      @apply rotate-180;
+      transform: translateY(-50%) rotate(180deg);
     }
 
     .outline-select-panel {
-      @apply hidden w-max;
+      display: none;
+      width: max-content;
 
       &.above {
-        @apply top-auto bottom-full mt-0 mb-1;
+        top: auto;
+        bottom: 100%;
+        margin-top: 0;
+        margin-bottom: 0.25rem;
       }
 
-      &.align-end {
-        left: auto !important;
-        right: 0 !important;
+      &.align-end:not(.md3e-dropdown-fixed) {
+        left: auto;
+        right: 0;
         transform-origin: top right;
       }
 
@@ -437,6 +682,43 @@
       .outline-select-trigger {
         padding: 0.36rem 1.85rem 0.36rem var(--md3e-control-pad-inline, 0.625rem);
         font-size: 0.8125rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      textarea,
+      select,
+      .outline-select-trigger {
+        border: 1px solid CanvasText;
+
+        &:focus,
+        &:focus-visible {
+          outline: 2px solid Highlight;
+        }
+      }
+
+      .cbi-value > .cbi-value-field > input[type="checkbox"],
+      .cbi-value > .cbi-value-field > .cbi-checkbox > input[type="checkbox"] {
+        &::before {
+          border: 2px solid CanvasText;
+          background: Canvas;
+        }
+
+        &::after {
+          background: CanvasText;
+        }
+
+        &:checked::before {
+          border-color: Highlight;
+          background: Highlight;
+        }
+
+        &:checked::after {
+          background: HighlightText;
+        }
       }
     }
   }

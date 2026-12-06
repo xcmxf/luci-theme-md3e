@@ -1,18 +1,23 @@
 @layer components {
   @layer progress {
     .cbi-progressbar {
-      @apply relative flex items-center justify-start gap-3 cursor-help;
-      min-height: 2.5rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      min-block-size: 2.5rem;
       padding: 0;
       background: transparent;
+      cursor: help;
       overflow: visible;
 
-      /* Text label next to the circle */
+      /* Text label next to the M3E circular progress indicator */
       &:not(.md3e-linear-progress)::before {
         content: attr(title);
         order: 2;
         flex: 1 1 auto;
-        min-width: 0;
+        min-inline-size: 0;
         color: var(--md-sys-color-on-surface-variant);
         font-size: 0.85rem;
         font-weight: 500;
@@ -24,43 +29,94 @@
         overflow-wrap: anywhere;
       }
 
+      /* Authentic M3 Expressive circular progress ring: crisp 4px round stroke,
+         secondary-container track, primary indicator arc, zero muddy drop-shadow. */
       & .md3e-progress-ring {
         order: 1;
-        width: 36px;
-        height: 36px;
+        inline-size: 2.25rem;
+        block-size: 2.25rem;
         flex: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        color: var(--md-sys-color-secondary);
-        filter: drop-shadow(0 10px 18px color-mix(in oklab, var(--md-sys-color-secondary) 12%, transparent));
+        color: var(--md-sys-color-primary);
+        filter: none;
 
         svg {
-          width: 100%;
-          height: 100%;
+          inline-size: 100%;
+          block-size: 100%;
           display: block;
           overflow: visible;
+        }
+
+        & .md3e-ring-track,
+        & svg > circle:first-child {
+          fill: none;
+          stroke: var(--md-sys-color-secondary-container);
+          stroke-width: 4;
+        }
+
+        & .md3e-ring-arc,
+        & svg > circle:last-child {
+          fill: none;
+          stroke: var(--md-sys-color-primary);
+          stroke-width: 4;
+          stroke-linecap: round;
+          transition:
+            stroke-dashoffset var(--md-sys-motion-spatial-default),
+            stroke var(--md-sys-motion-effects-fast);
+        }
+      }
+
+      /* M3 Expressive 8px linear progress bar with 4px trailing stop indicator dot */
+      &.md3e-linear-progress {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-block-size: 0.5rem;
+        block-size: 0.5rem;
+        inline-size: 100%;
+        border-radius: var(--md-sys-shape-corner-full);
+        background: var(--md-sys-color-secondary-container);
+        overflow: hidden;
+
+        &:not(:has(> .md3e-progress-stop))::after {
+          content: "";
+          position: absolute;
+          inset-inline-end: 0.125rem;
+          top: 50%;
+          inline-size: 0.25rem;
+          block-size: 0.25rem;
+          border-radius: var(--md-sys-shape-corner-full);
+          background: var(--md-sys-color-primary);
+          transform: translateY(-50%);
+          pointer-events: none;
+        }
+
+        & > div {
+          block-size: 100%;
+          border-radius: var(--md-sys-shape-corner-full);
+          background: var(--md-sys-color-primary);
+          transition: width var(--md-sys-motion-spatial-default);
         }
       }
 
       [data-page="admin-system-package-manager"] & {
-        @apply max-sm:before:text-[10px];
-      }
-
-      /* Ring layouts use their own fill. Keep the native fill on linear bars. */
-      &:not(.md3e-linear-progress) > div {
-        display: none !important;
-      }
-
-      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-        & .md3e-progress-ring {
-          filter: drop-shadow(0 3px 6px color-mix(in oklab, var(--md-sys-color-secondary) 10%, transparent));
+        @media (max-width: 639px) {
+          &:not(.md3e-linear-progress)::before {
+            font-size: 0.6875rem;
+          }
         }
+      }
+
+      /* Ring layouts render their own SVG arc; hide LuCI's inner linear fill bar. */
+      &:not(.md3e-linear-progress) > div {
+        display: none;
       }
 
       @media (max-width: 640px) {
         gap: 0.55rem;
-        min-height: 2rem;
+        min-block-size: 2rem;
         flex-wrap: nowrap;
 
         &:not(.md3e-linear-progress)::before {
@@ -68,22 +124,45 @@
         }
 
         & .md3e-progress-ring {
-          width: 30px;
-          height: 30px;
+          inline-size: 1.875rem;
+          block-size: 1.875rem;
         }
       }
 
       @media (max-width: 360px) {
         gap: 0.45rem;
-        min-height: 1.85rem;
+        min-block-size: 1.85rem;
 
         &:not(.md3e-linear-progress)::before {
           font-size: 0.75rem;
         }
 
         & .md3e-progress-ring {
-          width: 26px;
-          height: 26px;
+          inline-size: 1.625rem;
+          block-size: 1.625rem;
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      .cbi-progressbar .md3e-progress-ring {
+        & .md3e-ring-track,
+        & svg > circle:first-child {
+          stroke: GrayText;
+        }
+
+        & .md3e-ring-arc,
+        & svg > circle:last-child {
+          stroke: Highlight;
+        }
+      }
+
+      .cbi-progressbar.md3e-linear-progress {
+        border: 1px solid ButtonText;
+
+        & > div,
+        &::after {
+          background: Highlight;
         }
       }
     }

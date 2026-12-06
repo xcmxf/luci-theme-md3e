@@ -18,4 +18,4 @@ A [Material 3 Expressive](https://m3.material.io/)-inspired theme for OpenWrt Lu
 
 - [Development Guide](.dev/docs/DEVELOPMENT.md)
 - Licensed under [Apache 2.0](LICENSE); derived from [OpenWrt LuCI](https://github.com/openwrt/luci) (`luci-theme-bootstrap`).
-- Bundled fonts [Inter](ucode/template/themes/LICENSES/Inter-OFL-1.1.txt) and [Geist Mono](ucode/template/themes/LICENSES/Geist-OFL-1.1.txt) are licensed under SIL OFL 1.1.
+- Bundled font [Geist Mono](ucode/template/themes/LICENSES/Geist-OFL-1.1.txt) is licensed under SIL OFL 1.1.

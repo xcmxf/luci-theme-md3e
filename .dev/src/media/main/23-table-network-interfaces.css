@@ -1,635 +1,643 @@
-@layer components {
-  @layer table {
-    .table,
-    table {
-      & td,
-      & .td {
-        [data-page="admin-network-network"] & {
-          &[data-name="_ifacebox"],
-          &[data-name="_ifacestat"],
-          &.md3e-interface-cell,
-          &.md3e-interface-status-cell {
-            @apply max-md:basis-[100%] max-md:flex-none;
-          }
-
-          &[data-name="_ifacebox"],
-          &.md3e-interface-cell {
-            @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-              order: 1;
-              width: 100% !important;
-              max-width: 100% !important;
-            }
-          }
-
-          &[data-name="_ifacestat"],
-          &.md3e-interface-status-cell {
-            @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-              order: 2;
-              width: 100% !important;
-              max-width: 100% !important;
-            }
-          }
-
-          &.cbi-section-actions,
-          &.md3e-row-actions,
-          &.md3e-interface-actions-cell {
-            @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-              order: 3;
-              width: 100% !important;
-              max-width: 100% !important;
-            }
-          }
-
-          &[data-name="_ifacebox"],
-          &.md3e-interface-cell {
-            @apply max-md:grow max-md:px-0.5;
-
-            & > .ifacebox {
-              display: grid;
-              grid-template-columns: 2.55rem minmax(0, 1fr) auto;
-              grid-template-areas:
-                "icon title ports"
-                "icon supporting ports";
-              align-items: center;
-              column-gap: 0.72rem;
-              row-gap: 0.18rem;
-              width: 100%;
-              max-width: 100% !important;
-              min-height: 4.15rem;
-              padding: 0.72rem 0.84rem;
-              overflow: visible;
-              border-radius: 1.25rem;
-              background: color-mix(in oklab, var(--md-sys-color-surface-container) 82%, transparent);
-              box-shadow: none;
-
-              @media (max-width: 520px) {
-                grid-template-columns: 2.35rem minmax(0, 1fr) auto;
-                column-gap: 0.62rem;
-                padding: 0.68rem 0.72rem;
-              }
-            }
-
-            & .ifacebox-head {
-              grid-area: title;
-              display: flex;
-              min-width: 0;
-              min-height: 0;
-              align-items: center;
-              padding: 0;
-              border-radius: 0;
-              background: transparent !important;
-              color: var(--md-sys-color-on-surface);
-              font-size: var(--md-sys-typescale-title-small-size);
-              font-weight: 700;
-              line-height: 1.18;
-              text-align: left;
-              white-space: nowrap;
-              overflow-wrap: anywhere;
-              box-shadow: none !important;
-
-              & > strong {
-                min-width: 0;
-                max-width: 100%;
-                overflow: hidden;
-                text-overflow: ellipsis;
-              }
-            }
-
-            & .ifacebox-body {
-              display: contents;
-            }
-
-            & .ifacebox-body > .cbi-tooltip-container {
-              grid-area: icon;
-              position: relative;
-              display: inline-flex;
-              width: 2.45rem;
-              height: 2.45rem;
-              align-items: center;
-              justify-content: center;
-              align-self: center;
-              padding: 0.28rem;
-              border-radius: 999px;
-              background: color-mix(in oklab, var(--md-sys-color-primary-container) 72%, var(--md-sys-color-surface-container-high));
-              box-shadow: none;
-              text-decoration: none;
-              white-space: normal;
-
-              @media (max-width: 520px) {
-                width: 2.25rem;
-                height: 2.25rem;
-              }
-            }
-
-            & .ifacebox-body > .cbi-tooltip-container > img.middle {
-              width: 1.2rem;
-              height: 1.2rem;
-              max-width: none;
-              margin: 0;
-              object-fit: contain;
-            }
-
-            & .ifacebox-body > span:not(.cbi-tooltip-container) {
-              grid-area: ports;
-              min-width: 0;
-              max-width: min(7rem, 25vw);
-              display: inline-flex;
-              flex-wrap: wrap;
-              align-items: center;
-              align-self: center;
-              justify-self: end;
-              gap: 0.22rem;
-              color: var(--md-sys-color-on-surface-variant);
-              font-size: 0;
-              line-height: 0;
-
-              & > .cbi-tooltip-container {
-                display: inline-flex;
-                width: 1.24rem;
-                height: 1.24rem;
-                align-items: center;
-                justify-content: center;
-                padding: 0.09rem;
-                border-radius: 999px;
-                background: color-mix(in oklab, var(--md-sys-color-secondary-container) 46%, transparent);
-                box-shadow: none;
-                text-decoration: none;
-              }
-
-              & > .cbi-tooltip-container > img.middle {
-                width: 0.96rem;
-                height: 0.96rem;
-                max-width: none;
-                margin: 0;
-                object-fit: contain;
-              }
-            }
-
-            & .ifacebox-body > br {
-              display: none;
-            }
-
-            & .ifacebox-body > small {
-              grid-area: supporting;
-              min-width: 0;
-              color: var(--md-sys-color-on-surface-variant);
-              font-size: 0.84rem;
-              font-weight: 520;
-              line-height: 1.16;
-              overflow-wrap: anywhere;
-            }
-
-            & .ifacebox-body .cbi-tooltip.ifacebadge.large {
-              position: absolute;
-              top: auto;
-              right: auto;
-              bottom: calc(100% + 0.45rem);
-              left: 0;
-              display: grid !important;
-              grid-template-columns: 1.35rem minmax(0, 1fr);
-              align-items: start;
-              gap: 0.45rem;
-              width: max-content;
-              min-width: 13rem !important;
-              max-width: min(18rem, calc(100vw - 2rem)) !important;
-              padding: 0.62rem 0.68rem;
-              border-radius: var(--md-sys-shape-corner-medium);
-              text-align: left;
-              white-space: normal;
-              pointer-events: none;
-            }
-
-            & .ifacebox-body .cbi-tooltip.ifacebadge.large > img {
-              width: 1rem;
-              height: 1rem;
-              margin: 0;
-              justify-self: center;
-            }
-
-            & .ifacebox-body .cbi-tooltip.ifacebadge.large > span {
-              display: grid;
-              min-width: 0;
-              gap: 0.12rem;
-            }
-
-            & .ifacebox-body .cbi-tooltip.ifacebadge.large > span > .nowrap {
-              display: block !important;
-              margin: 0 !important;
-              white-space: normal !important;
-              overflow-wrap: anywhere;
-            }
-
-            /* Right-side port badges open inward so tooltips never widen the table. */
-            & .ifacebox-body > span:not(.cbi-tooltip-container) .cbi-tooltip.ifacebadge.large {
-              left: auto;
-              right: 0;
-            }
-          }
-
-          &[data-name="_ifacestat"],
-          &.md3e-interface-status-cell {
-            @apply max-md:px-0.5;
-
-            & > div {
-              display: grid;
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-              column-gap: 0.9rem;
-              row-gap: 0.2rem;
-              max-width: 100%;
-              min-width: 0;
-              padding: 0.74rem 0.86rem;
-              border-radius: 1.25rem;
-              background: color-mix(in oklab, var(--md-sys-color-surface-container-low) 82%, transparent);
-              box-shadow: none;
-              color: var(--md-sys-color-on-surface-variant);
-              font-size: 0.82rem;
-              line-height: 1.24;
-              text-align: left;
-              overflow-wrap: anywhere;
-              font-variant-numeric: tabular-nums;
-
-              @media (max-width: 560px) {
-                grid-template-columns: minmax(0, 1fr);
-              }
-            }
-
-            & > div > br {
-              display: none;
-            }
-
-            & > div > .nowrap {
-              display: block !important;
-              min-width: 0;
-              margin: 0 !important;
-              white-space: normal !important;
-              overflow-wrap: anywhere;
-            }
-
-            & > div > .nowrap :is(strong, b) {
-              color: var(--md-sys-color-on-surface);
-              font-weight: 650;
-            }
-          }
-
-          &.md3e-interface-actions-cell {
-            @apply max-md:px-0.5;
-
-            @media (min-width: __MD3E_DESKTOP_LAYOUT_MIN_WIDTH__px) {
-              & > .md3e-row-action-cluster {
-                flex-wrap: nowrap;
-                min-inline-size: max-content;
-              }
-            }
-
-            @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-              display: flex !important;
-              flex-wrap: wrap;
-              align-items: center;
-              gap: 0.42rem;
-              padding-top: 0.06rem;
-            }
-
-            & > :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger), a.btn, input.btn),
-            & > div > :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger), a.btn, input.btn) {
-              min-height: 2.5rem;
-              margin: 0;
-              padding-inline: 0.88rem;
-              border-radius: 999px;
-              white-space: nowrap;
-            }
-          }
-        }
+@layer pages {
+  [data-page="admin-network-network"] :is(.table, table) :is(td, .td) {
+    &[data-name="_ifacebox"],
+    &[data-name="_ifacestat"],
+    &.md3e-interface-cell,
+    &.md3e-interface-status-cell {
+      @media (max-width: 767px) {
+        flex: none;
+        flex-basis: 100%;
       }
     }
 
-    @media (min-width: __MD3E_DESKTOP_LAYOUT_MIN_WIDTH__px) {
-      #cbi-network-interface > .cbi-section-table {
-        table-layout: auto !important;
-      }
-
-      #maincontent #cbi-network-interface .md3e-interface-row > :is(td.md3e-interface-actions-cell, td.cbi-section-actions) {
-        width: 1% !important;
-        min-width: max-content !important;
-        white-space: nowrap !important;
-
-        & > div,
-        & > .md3e-row-action-cluster {
-          display: inline-flex !important;
-          flex-wrap: nowrap !important;
-          align-items: center;
-          justify-content: flex-end;
-          gap: 0.45rem;
-          width: max-content !important;
-          min-inline-size: max-content !important;
-          max-width: none !important;
-          margin-left: auto;
-        }
-
-        & :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger)) {
-          flex: none !important;
-          width: auto !important;
-          white-space: nowrap !important;
-        }
-      }
-
-      #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row .ifacebox {
-        border: 0 !important;
-        border-radius: var(--md-sys-shape-corner-large, 1rem) !important;
-        background: color-mix(in oklab, var(--md-sys-color-surface-container) 72%, transparent) !important;
-      }
-    }
-
-    #cbi-network-bridge-vlan > table.cbi-section-table {
-      table-layout: auto !important;
-
-      & :is(th, td) {
-        padding-inline: 0.5rem !important;
-        vertical-align: middle;
-      }
-    }
-
-    .cbi-section-table {
-      [data-page="admin-network-network"] & .md3e-interface-row {
-        @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-          display: grid !important;
-          grid-template-columns: minmax(0, 1fr) !important;
-          gap: 0.6rem;
-          width: 100%;
-          padding: 0.78rem;
-          border-radius: 1.45rem;
-          background: color-mix(in oklab, var(--md-sys-color-surface-container-lowest) 86%, var(--md-sys-color-secondary-container) 7%);
-          box-shadow: none;
-        }
-      }
-    }
-    #maincontent #cbi-network-interface.md3e-tonal-data {
-      .md3e-interface-row,
-      .md3e-interface-row :is(.ifacebox, [data-name="_ifacestat"] > div) {
-        background: transparent !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-      }
-
-      .md3e-interface-row + .md3e-interface-row {
-        border-block-start: var(--_settings-divider) !important;
-      }
-    }
-
-    #cbi-network-interface .md3e-interface-row .md3e-iface-summary {
-      display: flex;
-      flex-basis: 100%;
-      flex-wrap: wrap;
-      gap: 0.2rem 0.4rem;
-      align-items: baseline;
-      min-width: 0;
-      color: var(--md-sys-color-on-surface-variant);
-      font-size: 0.82rem;
-      font-weight: 500;
-      white-space: normal;
-    }
-
-    #cbi-network-interface .md3e-interface-row .ifacebox-head:has(.md3e-iface-summary) {
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.25rem 0.4rem;
-      white-space: normal;
-    }
-
-    .md3e-iface-badge {
-      padding: 0.12rem 0.4rem;
-      border-radius: var(--md-sys-shape-corner-full);
-      background: var(--md-sys-color-surface-container-highest);
-      color: var(--md-sys-color-on-surface);
-
-      &.is-up {
-        background: var(--md-sys-color-secondary-container);
-        color: var(--md-sys-color-on-secondary-container);
-      }
-    }
-
-    .md3e-iface-addresses {
-      font-variant-numeric: tabular-nums;
-      overflow-wrap: anywhere;
-    }
-
-    #cbi-network-interface [data-name="_ifacestat"] .md3e-iface-duplicate-address {
-      display: none !important;
-    }
-
-    #modal_overlay > .md3e-interface-editor {
-      [data-name="_ifacestat_modal"] {
-        background: var(--md-sys-color-surface-container-low);
-      }
-
-      [data-name="_ifacestat_modal"] .ifacebadge {
+    &[data-name="_ifacebox"],
+    &.md3e-interface-cell {
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        order: 1;
+        width: 100%;
         max-width: 100%;
+      }
+
+      @media (max-width: 767px) {
+        flex-grow: 1;
+        padding-inline: 0.125rem;
+      }
+
+      & > .ifacebox {
+        display: grid;
+        grid-template-columns: 2.55rem minmax(0, 1fr) auto;
+        grid-template-areas:
+          "icon title ports"
+          "icon supporting ports";
+        align-items: center;
+        column-gap: 0.72rem;
+        row-gap: 0.18rem;
+        width: 100%;
+        max-width: 100%;
+        min-height: 4.15rem;
+        padding: 0.72rem 0.84rem;
+        overflow: visible;
+        border: 0;
+        border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+        background: var(--md-sys-color-surface-container);
+        box-shadow: none;
+
+        @media (max-width: 520px) {
+          grid-template-columns: 2.35rem minmax(0, 1fr) auto;
+          column-gap: 0.62rem;
+          padding: 0.68rem 0.72rem;
+        }
+      }
+
+      /* LuCI writes inline background-color for firewall zones on .ifacebox-head;
+         keep interface title clean on the tonal row surface. */
+      & .ifacebox-head {
+        grid-area: title;
+        display: flex;
+        min-width: 0;
+        min-height: 0;
+        align-items: center;
+        padding: 0;
+        border-radius: 0;
+        background: transparent !important;
+        color: var(--md-sys-color-on-surface);
+        font-size: var(--md-sys-typescale-title-small-size);
+        font-weight: 700;
+        line-height: 1.18;
+        text-align: start;
+        white-space: nowrap;
+        overflow-wrap: anywhere;
+        box-shadow: none;
+
+        & > strong {
+          min-width: 0;
+          max-width: 100%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      & .ifacebox-body {
+        display: contents;
+      }
+
+      & .ifacebox-body > .cbi-tooltip-container {
+        grid-area: icon;
+        position: relative;
+        display: inline-flex;
+        inline-size: 2.45rem;
+        block-size: 2.45rem;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        padding: 0.28rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        background: var(--md-sys-color-primary-container);
+        color: var(--md-sys-color-on-primary-container);
+        box-shadow: none;
+        text-decoration: none;
+        white-space: normal;
+
+        @media (max-width: 520px) {
+          inline-size: 2.25rem;
+          block-size: 2.25rem;
+        }
+      }
+
+      & .ifacebox-body > .cbi-tooltip-container > img.middle {
+        inline-size: 1.2rem;
+        block-size: 1.2rem;
+        max-width: none;
+        margin: 0;
+        object-fit: contain;
+      }
+
+      & .ifacebox-body > span:not(.cbi-tooltip-container) {
+        grid-area: ports;
+        min-width: 0;
+        max-width: min(7rem, 25vw);
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        align-self: center;
+        justify-self: end;
+        gap: 0.22rem;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0;
+        line-height: 0;
+
+        & > .cbi-tooltip-container {
+          display: inline-flex;
+          inline-size: 1.24rem;
+          block-size: 1.24rem;
+          align-items: center;
+          justify-content: center;
+          padding: 0.09rem;
+          border-radius: var(--md-sys-shape-corner-full);
+          background: var(--md-sys-color-secondary-container);
+          color: var(--md-sys-color-on-secondary-container);
+          box-shadow: none;
+          text-decoration: none;
+        }
+
+        & > .cbi-tooltip-container > img.middle {
+          inline-size: 0.96rem;
+          block-size: 0.96rem;
+          max-width: none;
+          margin: 0;
+          object-fit: contain;
+        }
+      }
+
+      & .ifacebox-body > br {
+        display: none;
+      }
+
+      & .ifacebox-body > small {
+        grid-area: supporting;
+        min-width: 0;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.84rem;
+        font-weight: 500;
+        line-height: 1.16;
+        overflow-wrap: anywhere;
+      }
+
+      & .ifacebox-body .cbi-tooltip.ifacebadge.large {
+        position: absolute;
+        top: auto;
+        right: auto;
+        bottom: calc(100% + 0.45rem);
+        left: 0;
+        display: grid;
+        grid-template-columns: 1.35rem minmax(0, 1fr);
+        align-items: start;
+        gap: 0.45rem;
+        width: max-content;
+        min-width: 13rem;
+        max-width: min(18rem, calc(100vw - 2rem));
+        padding: 0.62rem 0.68rem;
+        border-radius: var(--md-sys-shape-corner-medium);
+        text-align: start;
+        white-space: normal;
+        pointer-events: none;
+      }
+
+      & .ifacebox-body .cbi-tooltip.ifacebadge.large > img {
+        inline-size: 1rem;
+        block-size: 1rem;
+        margin: 0;
+        justify-self: center;
+      }
+
+      & .ifacebox-body .cbi-tooltip.ifacebadge.large > span {
+        display: grid;
+        min-width: 0;
+        gap: 0.12rem;
+      }
+
+      & .ifacebox-body .cbi-tooltip.ifacebadge.large > span > .nowrap {
+        display: block;
+        margin: 0;
         white-space: normal;
         overflow-wrap: anywhere;
       }
 
-      @media (max-width: 640px) {
-        [data-name="_ifacestat_modal"] {
-          background: transparent;
-        }
-
-        [data-name="_ifacestat_modal"] .ifacebadge {
-          width: 100%;
-          padding: 0.45rem 0.6rem;
-          border-radius: var(--md3e-subcard-radius, 0.75rem);
-          font-size: 0.78rem;
-          line-height: 1.35;
-        }
+      /* Right-side port badges open inward so tooltips never widen the table. */
+      & .ifacebox-body > span:not(.cbi-tooltip-container) .cbi-tooltip.ifacebadge.large {
+        left: auto;
+        right: 0;
       }
     }
 
-
-    @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-      [data-page="admin-network-network"] #cbi-network-interface > .cbi-section-table,
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow: visible !important;
-        scrollbar-gutter: auto !important;
-        border-spacing: 0 !important;
+    &[data-name="_ifacestat"],
+    &.md3e-interface-status-cell {
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        order: 2;
+        width: 100%;
+        max-width: 100%;
       }
 
-      [data-page="admin-network-network"] #cbi-network-interface > .cbi-section-table > :is(thead, tbody, .tbody, tfoot),
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title > :is(thead, tbody, .tbody, tfoot) {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
+      @media (max-width: 767px) {
+        padding-inline: 0.125rem;
       }
 
-      /* Prevent hidden absolute hover tooltips from causing silent scrollWidth overflow. */
-      [data-page="admin-network-network"] #cbi-network-interface .ifacebox-body .cbi-tooltip.ifacebadge.large {
-        display: none !important;
-      }
-
-      [data-page="admin-network-network"] #cbi-network-interface .ifacebox-body .cbi-tooltip-container:is(:hover, :focus-within) > .cbi-tooltip.ifacebadge.large {
-        display: grid !important;
-      }
-
-      /* Flatten nested mobile padding inside the tonal section container. */
-      #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row {
-        gap: 0.45rem !important;
-        padding: 0.55rem 0 !important;
-        border-radius: 0 !important;
-      }
-
-      #maincontent #cbi-network-interface .md3e-interface-row > :is(td, .td) {
-        display: block !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        padding: 0 !important;
-        box-sizing: border-box !important;
-      }
-
-      #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row .ifacebox {
-        border: 0 !important;
-        border-radius: 0 !important;
-        background: transparent !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 0 !important;
-        padding: 0.1rem 0 !important;
-        grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-        column-gap: 0.55rem;
-        row-gap: 0.1rem;
-        box-sizing: border-box !important;
-      }
-
-      #maincontent #cbi-network-interface .md3e-interface-row .ifacebox-body > .cbi-tooltip-container {
-        width: 2.15rem;
-        height: 2.15rem;
-      }
-
-      #maincontent #cbi-network-interface .md3e-interface-row .md3e-iface-summary {
-        gap: 0.15rem 0.35rem;
-        font-size: 0.8rem;
-        line-height: 1.25;
-      }
-
-      #maincontent #cbi-network-interface .md3e-interface-row .md3e-iface-addresses {
+      & > div {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.65rem;
+        row-gap: 0.2rem;
+        max-width: 100%;
+        min-width: 0;
+        padding: 0.74rem 0.86rem;
+        border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+        background: var(--md-sys-color-surface-container);
+        box-shadow: none;
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.82rem;
+        line-height: 1.28;
+        text-align: start;
         overflow-wrap: break-word;
+        font-variant-numeric: tabular-nums;
+
+        @media (max-width: 560px) {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
-      #maincontent #cbi-network-interface .md3e-interface-row .ifacebox-body > small {
+      & > div > br {
+        display: none;
+      }
+
+      & > div > .nowrap {
+        display: block;
+        min-width: 0;
+        margin: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: keep-all;
+      }
+
+      & > div > .nowrap :is(strong, b) {
+        color: var(--md-sys-color-on-surface);
+        font-weight: 650;
+      }
+    }
+
+    &.cbi-section-actions,
+    &.md3e-row-actions,
+    &.md3e-interface-actions-cell {
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+    &.md3e-interface-actions-cell {
+      @media (max-width: 767px) {
+        padding-inline: 0.125rem;
+      }
+
+      @media (min-width: __MD3E_DESKTOP_LAYOUT_MIN_WIDTH__px) {
+        & > .md3e-row-action-cluster {
+          flex-wrap: nowrap;
+          min-inline-size: max-content;
+        }
+      }
+
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.42rem;
+        padding-top: 0.06rem;
+      }
+
+      & > :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger), a.btn, input.btn),
+      & > div > :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger), a.btn, input.btn) {
+        min-block-size: 2.5rem;
+        min-inline-size: 4rem;
+        margin: 0;
+        padding-inline: 0.9rem;
+        border-radius: var(--md-sys-shape-corner-full);
+        white-space: nowrap;
+      }
+    }
+  }
+
+  @media (min-width: __MD3E_DESKTOP_LAYOUT_MIN_WIDTH__px) {
+    #cbi-network-interface > .cbi-section-table {
+      table-layout: auto;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row > :is(td.md3e-interface-actions-cell, td.cbi-section-actions) {
+      width: 1%;
+      min-width: max-content;
+      white-space: nowrap;
+
+      & > div,
+      & > .md3e-row-action-cluster {
+        display: inline-flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.125rem;
+        width: max-content;
+        min-inline-size: max-content;
+        max-width: none;
+        margin-inline-start: auto;
+      }
+
+      & :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger)) {
+        flex: none;
+        width: auto;
+        white-space: nowrap;
+      }
+    }
+
+    #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row .ifacebox {
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-large, 1rem);
+      background: var(--md-sys-color-surface-container);
+    }
+  }
+
+  #cbi-network-bridge-vlan > table.cbi-section-table {
+    table-layout: auto;
+
+    & :is(th, td) {
+      padding-inline: 0.5rem;
+      vertical-align: middle;
+    }
+  }
+
+  [data-page="admin-network-network"] .cbi-section-table .md3e-interface-row {
+    @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+      width: 100%;
+      padding: 0.78rem;
+      border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
+      background: var(--md-sys-color-surface-container);
+      box-shadow: none;
+    }
+  }
+
+  #maincontent #cbi-network-interface.md3e-tonal-data {
+    & .md3e-interface-row,
+    & .md3e-interface-row :is(.ifacebox, [data-name="_ifacestat"] > div) {
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    & .md3e-interface-row + .md3e-interface-row {
+      border-block-start: var(--_settings-divider, 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 72%, transparent));
+    }
+  }
+
+  #cbi-network-interface .md3e-interface-row .md3e-iface-summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    flex-basis: 100%;
+    gap: 0.2rem 0.45rem;
+    align-items: baseline;
+    justify-items: start;
+    min-width: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: normal;
+  }
+
+  #cbi-network-interface .md3e-interface-row .ifacebox-head:has(.md3e-iface-summary) {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.4rem;
+    white-space: normal;
+  }
+
+  .md3e-iface-badge {
+    padding: 0.12rem 0.45rem;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+
+    &.is-up {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+  }
+
+  .md3e-iface-addresses {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  #cbi-network-interface [data-name="_ifacestat"] .md3e-iface-duplicate-address {
+    display: none;
+  }
+
+  #modal_overlay > .md3e-interface-editor {
+    & [data-name="_ifacestat_modal"] {
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--md-sys-shape-corner-large, 1rem);
+    }
+
+    & [data-name="_ifacestat_modal"] .ifacebadge {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 640px) {
+      & [data-name="_ifacestat_modal"] {
+        background: transparent;
+      }
+
+      & [data-name="_ifacestat_modal"] .ifacebadge {
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border-radius: var(--md3e-subcard-radius, 0.75rem);
         font-size: 0.78rem;
-        line-height: 1.2;
+        line-height: 1.35;
+      }
+    }
+  }
+
+  @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+    [data-page="admin-network-network"] #cbi-network-interface > .cbi-section-table,
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: visible;
+      scrollbar-gutter: auto;
+      border-spacing: 0;
+    }
+
+    [data-page="admin-network-network"] #cbi-network-interface > .cbi-section-table > :is(thead, tbody, .tbody, tfoot),
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title > :is(thead, tbody, .tbody, tfoot) {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Prevent hidden absolute hover tooltips from causing silent scrollWidth overflow. */
+    [data-page="admin-network-network"] #cbi-network-interface .ifacebox-body .cbi-tooltip.ifacebadge.large {
+      display: none;
+    }
+
+    [data-page="admin-network-network"] #cbi-network-interface .ifacebox-body .cbi-tooltip-container:is(:hover, :focus-within) > .cbi-tooltip.ifacebadge.large {
+      display: grid;
+    }
+
+    /* Flatten nested mobile padding inside the tonal section container. */
+    #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row {
+      gap: 0.45rem;
+      padding: 0.55rem 0;
+      border-radius: 0;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row > :is(td, .td) {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row .ifacebox {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      width: 100%;
+      max-width: 100%;
+      min-height: 0;
+      padding: 0.1rem 0;
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      column-gap: 0.55rem;
+      row-gap: 0.1rem;
+      box-sizing: border-box;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .ifacebox-body > .cbi-tooltip-container {
+      inline-size: 2.15rem;
+      block-size: 2.15rem;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .md3e-iface-summary {
+      gap: 0.15rem 0.35rem;
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .md3e-iface-addresses {
+      overflow-wrap: break-word;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .ifacebox-body > small {
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row [data-name="_ifacestat"] > div {
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--md3e-subcard-radius, 0.75rem);
+      background: var(--md-sys-color-surface-container);
+      font-size: 0.78rem;
+      line-height: 1.28;
+      row-gap: 0.1rem;
+      column-gap: 0.6rem;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .md3e-interface-actions-cell {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.4rem;
+      padding: 0.15rem 0 0;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .md3e-interface-actions-cell > :is(div, .md3e-row-action-cluster) {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.375rem;
+      width: auto;
+      min-inline-size: 0;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    #maincontent #cbi-network-interface .md3e-interface-row .md3e-interface-actions-cell :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger), a.btn, input.btn) {
+      flex: 0 0 auto;
+      width: auto;
+      min-block-size: var(--md3e-control-height, 2.375rem);
+      block-size: auto;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8125rem;
+    }
+
+    @media (max-width: 480px) {
+      #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row {
+        gap: 0.35rem;
+        padding: 0.45rem 0;
       }
 
       #maincontent #cbi-network-interface .md3e-interface-row [data-name="_ifacestat"] > div {
-        padding: 0.45rem 0.6rem !important;
-        border-radius: var(--md3e-subcard-radius, 0.75rem) !important;
-        background: color-mix(in oklab, var(--md-sys-color-surface-container) 62%, transparent) !important;
-        font-size: 0.78rem;
-        line-height: 1.28;
-        row-gap: 0.1rem;
-        column-gap: 0.6rem;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0.4rem 0.55rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row .ifacebox {
+        grid-template-columns: 2rem minmax(0, 1fr) auto;
+        column-gap: 0.45rem;
       }
 
-      #maincontent #cbi-network-interface .md3e-interface-row .md3e-interface-actions-cell {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center;
-        justify-content: flex-start !important;
-        gap: 0.4rem;
-        padding: 0.15rem 0 0 !important;
+      #maincontent #cbi-network-interface .md3e-interface-row .ifacebox-body > .cbi-tooltip-container {
+        inline-size: 1.95rem;
+        block-size: 1.95rem;
       }
+    }
 
-      #maincontent #cbi-network-interface .md3e-interface-row .md3e-interface-actions-cell > div {
-        display: flex !important;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.4rem;
-        width: auto !important;
-        max-width: 100%;
-        margin: 0 !important;
-      }
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .cbi-section-table-titles {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
 
-      #maincontent #cbi-network-interface .md3e-interface-row .md3e-interface-actions-cell :is(.cbi-button, .btn, button:not(.md3e-row-menu-trigger), a.btn, input.btn) {
-        flex: 0 0 auto !important;
-        width: auto !important;
-        min-height: var(--md3e-control-height, 2.375rem) !important;
-        height: auto !important;
-        padding: 0.35rem 0.85rem !important;
-        font-size: 0.8125rem !important;
-      }
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.75rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
 
-      @media (max-width: 480px) {
-        #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row {
-          gap: 0.35rem !important;
-          padding: 0.45rem 0 !important;
-        }
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row:last-child {
+      border-bottom: 0;
+    }
 
-        #maincontent #cbi-network-interface .md3e-interface-row [data-name="_ifacestat"] > div {
-          grid-template-columns: minmax(0, 1fr);
-          padding: 0.4rem 0.55rem !important;
-        }
-      }
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row > :is(td, .td) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 0.25rem;
+      border: 0;
+      background: transparent;
+      box-sizing: border-box;
+    }
 
-      @media (max-width: 360px) {
-        #maincontent #cbi-network-interface.md3e-tonal-data .md3e-interface-row .ifacebox {
-          grid-template-columns: 2rem minmax(0, 1fr) auto;
-          column-gap: 0.45rem;
-        }
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row > :is(td, .td)[data-title]:not([data-title=""])::before {
+      content: attr(data-title);
+      display: block;
+      flex: 0 0 auto;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
 
-        #maincontent #cbi-network-interface .md3e-interface-row .ifacebox-body > .cbi-tooltip-container {
-          width: 1.95rem;
-          height: 1.95rem;
-        }
-      }
-
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .cbi-section-table-titles {
-        position: absolute !important;
-        width: 1px !important;
-        height: 1px !important;
-        overflow: hidden !important;
-        clip: rect(0, 0, 0, 0) !important;
-        white-space: nowrap !important;
-      }
-
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 0.4rem 0.75rem !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        padding: 0.75rem 0.5rem !important;
-        border-bottom: 1px solid var(--md-sys-color-outline-variant) !important;
-      }
-
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row:last-child {
-        border-bottom: 0 !important;
-      }
-
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row > :is(td, .td) {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 0.75rem !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        padding: 0.25rem 0.25rem !important;
-        border: 0 !important;
-        box-sizing: border-box !important;
-      }
-
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row > :is(td, .td)[data-title]:not([data-title=""])::before {
-        content: attr(data-title);
-        flex: 0 0 auto;
-        font-size: 0.8125rem;
-        font-weight: 600;
-        color: var(--md-sys-color-on-surface-variant);
-      }
-
-      [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row > :is(td, .td).cbi-section-actions {
-        justify-content: flex-start !important;
-        padding-top: 0.5rem !important;
-      }
+    [data-page="admin-network-network"] .cbi-section-table.md3e-table-has-data-title .md3e-table-data-title-row > :is(td, .td).cbi-section-actions {
+      justify-content: flex-start;
+      padding-top: 0.5rem;
     }
   }
 }

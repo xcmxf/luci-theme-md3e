@@ -3,23 +3,57 @@
     button,
     .btn,
     .cbi-button {
-      @apply inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 border px-4 text-sm font-medium antialiased transition-all duration-200;
-      border-radius: var(--md-sys-shape-corner-full);
-      &[disabled] {
-        @apply cursor-not-allowed opacity-60 dark:opacity-50;
+      display: inline-flex;
+      height: 2.75rem;
+      min-height: 2.75rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      border-radius: var(--md-sys-shape-corner-full, 9999px);
+      padding-inline: 1rem;
+      font-family: var(--font-sans);
+      font-size: var(--md-sys-typescale-label-large-size, 0.875rem);
+      font-weight: var(--md-sys-typescale-label-large-weight, 500);
+      line-height: 1.25;
+      letter-spacing: var(--md-sys-typescale-label-large-tracking, 0.01em);
+      -webkit-font-smoothing: antialiased;
+      text-decoration: none;
+      transition:
+        border-radius var(--md-sys-motion-spatial-fast),
+        background-color var(--md-sys-motion-effects-fast),
+        border-color var(--md-sys-motion-effects-fast),
+        color var(--md-sys-motion-effects-fast),
+        box-shadow var(--md-sys-motion-effects-fast);
+
+      &[disabled],
+      &.disabled {
+        cursor: not-allowed;
+        opacity: 0.38;
+        box-shadow: none;
       }
+
+      &:focus-visible {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: 2px;
+      }
+
       .td & {
-        @apply inline-flex w-auto flex-none whitespace-nowrap;
+        display: inline-flex;
+        width: auto;
+        flex: none;
+        white-space: nowrap;
       }
 
       @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
         height: auto;
-        min-height: var(--md3e-control-height);
-        padding-block: 0.35rem;
-        padding-inline: var(--md3e-control-pad-inline);
+        min-height: var(--md3e-control-height, 2.5rem);
+        padding-block: 0.375rem;
+        padding-inline: var(--md3e-control-pad-inline, 0.875rem);
 
         .td & {
-          min-height: var(--md3e-control-height);
+          min-height: var(--md3e-control-height, 2.5rem);
         }
       }
 
@@ -33,6 +67,50 @@
       }
     }
 
+    /* Prevent 2-char CJK text buttons from collapsing into circles; exclude icon-only buttons. */
+    :is(.btn, .cbi-button):not(
+      .md3e-row-menu-trigger,
+      .md3e-password-toggle,
+      .md3e-apply-toggle,
+      .cbi-section-collapse-toggle,
+      .sidebar-tool,
+      .theme-toggle,
+      .md3e-mode-link,
+      .md3e-mobile-topbar-action,
+      .md3e-icon-btn,
+      .drag-handle
+    ) {
+      min-inline-size: 4rem;
+      padding-inline: 1.125rem;
+
+      @media (max-width: 480px) {
+        min-inline-size: 3.75rem;
+        padding-inline: 0.9rem;
+      }
+    }
+
+    /* Universal M3 Expressive button press shape morph (pill -> squarer rounded-rect on spatial-fast). */
+    :is(.btn, .cbi-button, .md3e-button):not(
+      [disabled],
+      .disabled,
+      .md3e-row-menu-trigger,
+      .md3e-password-toggle,
+      .md3e-apply-toggle,
+      .cbi-section-collapse-toggle,
+      .sidebar-tool,
+      .theme-toggle,
+      .md3e-mode-link,
+      .md3e-mobile-topbar-action,
+      .drag-handle
+    ):active {
+      border-radius: var(--md-sys-shape-pressed-md, 12px);
+    }
+
+    :is(.td .cbi-button, .cbi-button-add):not([disabled], .disabled):active {
+      border-radius: var(--md-sys-shape-pressed-sm, 8px);
+    }
+
+    /* Outlined / default M3E buttons */
     .btn,
     .cbi-button,
     .cbi-button-default,
@@ -41,74 +119,209 @@
     .cbi-button-link,
     .cbi-button-up,
     .cbi-button-down {
-      color: var(--md-comp-outlined-button-label-text-color);
-      border-color: color-mix(in oklab, var(--md-comp-outlined-button-outline-color) 86%, transparent);
-      background: var(--md-comp-outlined-button-container-color);
-      box-shadow: 0 14px 28px -24px var(--expressive-shadow);
+      --_btn-bg: var(--md-sys-color-surface-container-low);
+      --_btn-fg: var(--md-sys-color-on-surface);
+      color: var(--_btn-fg);
+      border-color: color-mix(in oklab, var(--md-sys-color-outline) 62%, transparent);
+      background-color: var(--_btn-bg);
+      box-shadow: none;
 
-      &:hover {
-        background: var(--md-sys-color-surface-container-high);
-        border-color: color-mix(in oklab, var(--md-sys-color-primary) 18%, var(--md-sys-color-outline));
-        transform: translateY(-1px);
+      @media (hover: hover) {
+        &:hover:not([disabled], .disabled) {
+          background-color: color-mix(in oklab, var(--_btn-fg) 8%, var(--_btn-bg));
+          border-color: var(--md-sys-color-outline);
+        }
+      }
+
+      &:active:not([disabled], .disabled) {
+        background-color: color-mix(in oklab, var(--_btn-fg) 10%, var(--_btn-bg));
       }
     }
 
     .drag-handle {
-      @apply border-muted bg-muted text-muted-foreground hover:bg-muted/90;
+      min-inline-size: 2.25rem;
+      padding-inline: 0.5rem;
+      border-color: var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface-variant);
+
+      @media (hover: hover) {
+        &:hover:not([disabled]) {
+          background-color: var(--md-sys-color-surface-container-high);
+        }
+      }
     }
 
+    /* Filled Primary M3E buttons */
     .btn.primary,
     .cbi-button-apply,
     .cbi-button-reload {
-      color: var(--md-comp-filled-button-label-text-color);
-      border-color: color-mix(in oklab, var(--md-comp-filled-button-container-color) 84%, transparent);
-      background: var(--md-comp-filled-button-container-color);
-      box-shadow: 0 18px 30px -24px color-mix(in oklab, var(--md-comp-filled-button-container-color) 28%, transparent);
+      --_btn-bg: var(--md-sys-color-primary);
+      --_btn-fg: var(--md-sys-color-on-primary);
+      color: var(--_btn-fg);
+      border-color: transparent;
+      background-color: var(--_btn-bg);
+      font-weight: 600;
+
+      @media (hover: hover) {
+        &:hover:not([disabled], .disabled) {
+          background-color: color-mix(in oklab, var(--_btn-fg) 8%, var(--_btn-bg));
+          border-color: transparent;
+        }
+      }
+
+      &:active:not([disabled], .disabled) {
+        background-color: color-mix(in oklab, var(--_btn-fg) 10%, var(--_btn-bg));
+      }
     }
 
+    /* Filled Tonal M3E buttons */
     .cbi-button-action,
     .cbi-button-edit,
-    .td .cbi-button-apply,
-    .td .cbi-button-action {
-      color: var(--md-comp-tonal-button-label-text-color);
-      border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 82%, transparent);
-      background: color-mix(in oklab, var(--md-comp-tonal-button-container-color) 92%, transparent);
-    }
-
-    .cbi-button-add {
-      @apply h-10;
-      color: var(--md-comp-tonal-button-label-text-color);
-
-      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-        height: auto;
-        min-height: var(--md3e-control-height);
-      }
-      border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 82%, transparent);
-      background: color-mix(in oklab, var(--md-comp-tonal-button-container-color) 88%, transparent);
-    }
-
+    .cbi-button-add,
     .cbi-button-neutral,
     .cbi-button-positive,
     .cbi-button-fieldadd,
-    .cbi-button-save {
-      color: var(--md-comp-tonal-button-label-text-color);
-      border-color: color-mix(in oklab, var(--md-sys-color-outline-variant) 78%, transparent);
-      background: color-mix(in oklab, var(--md-comp-tonal-button-container-color) 82%, transparent);
+    .cbi-button-save,
+    .td .cbi-button-apply,
+    .td .cbi-button-action {
+      --_btn-bg: var(--md-sys-color-secondary-container);
+      --_btn-fg: var(--md-sys-color-on-secondary-container);
+      color: var(--_btn-fg);
+      border-color: transparent;
+      background-color: var(--_btn-bg);
+      font-weight: 600;
+
+      @media (hover: hover) {
+        &:hover:not([disabled], .disabled) {
+          background-color: color-mix(in oklab, var(--_btn-fg) 8%, var(--_btn-bg));
+          border-color: transparent;
+        }
+      }
+
+      &:active:not([disabled], .disabled) {
+        background-color: color-mix(in oklab, var(--_btn-fg) 10%, var(--_btn-bg));
+      }
     }
 
+    .cbi-button-add {
+      height: 2.75rem;
+      min-height: 2.75rem;
+
+      @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
+        height: auto;
+        min-height: var(--md3e-control-height, 2.5rem);
+      }
+    }
+
+    /* Danger / Destructive Tonal M3E buttons */
     .cbi-button-negative,
     .cbi-section-remove .cbi-button,
     .cbi-button-reset,
     .cbi-button-remove {
-      color: var(--md-sys-color-on-error-container);
-      border-color: color-mix(in oklab, var(--md-sys-color-error) 18%, var(--md-sys-color-outline-variant));
-      background: color-mix(in oklab, var(--md-sys-color-error-container) 88%, transparent);
+      --_btn-bg: var(--md-sys-color-error-container);
+      --_btn-fg: var(--md-sys-color-on-error-container);
+      color: var(--_btn-fg);
+      border-color: transparent;
+      background-color: var(--_btn-bg);
+      font-weight: 600;
+
+      @media (hover: hover) {
+        &:hover:not([disabled], .disabled) {
+          background-color: color-mix(in oklab, var(--_btn-fg) 8%, var(--_btn-bg));
+          border-color: transparent;
+        }
+      }
+
+      &:active:not([disabled], .disabled) {
+        background-color: color-mix(in oklab, var(--_btn-fg) 10%, var(--_btn-bg));
+      }
     }
 
     .cbi-button-apply.important {
-      @apply text-warning-foreground;
-      border-color: color-mix(in oklab, var(--warning) 36%, var(--border));
-      background: color-mix(in oklab, var(--warning) 84%, transparent);
+      --_btn-bg: var(--md-sys-color-tertiary-container);
+      --_btn-fg: var(--md-sys-color-on-tertiary-container);
+      color: var(--_btn-fg);
+      border-color: transparent;
+      background-color: var(--_btn-bg);
+    }
+
+    /* M3 Expressive Connected Button Groups (Local Time sync, inline table/wireless actions) */
+    .control-group:has(> :is(button, .btn, .cbi-button) + :is(button, .btn, .cbi-button)),
+    .cbi-section-actions > div:has(> :is(button, .btn, .cbi-button) + :is(button, .btn, .cbi-button)),
+    .md3e-connected-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+
+      & > :is(button, .btn, .cbi-button) {
+        margin: 0;
+        border-radius: var(--md-sys-shape-connected-inner, 8px);
+
+        &:first-child {
+          border-radius:
+            var(--md-sys-shape-corner-full, 9999px)
+            var(--md-sys-shape-connected-inner, 8px)
+            var(--md-sys-shape-connected-inner, 8px)
+            var(--md-sys-shape-corner-full, 9999px);
+        }
+
+        &:last-child {
+          border-radius:
+            var(--md-sys-shape-connected-inner, 8px)
+            var(--md-sys-shape-corner-full, 9999px)
+            var(--md-sys-shape-corner-full, 9999px)
+            var(--md-sys-shape-connected-inner, 8px);
+        }
+
+        &:only-child {
+          border-radius: var(--md-sys-shape-corner-full, 9999px);
+        }
+
+        &:not([disabled], .disabled):active {
+          border-radius: var(--md-sys-shape-connected-inner-pressed, 4px);
+
+          &:first-child {
+            border-radius:
+              var(--md-sys-shape-corner-full, 9999px)
+              var(--md-sys-shape-connected-inner-pressed, 4px)
+              var(--md-sys-shape-connected-inner-pressed, 4px)
+              var(--md-sys-shape-corner-full, 9999px);
+          }
+
+          &:last-child {
+            border-radius:
+              var(--md-sys-shape-connected-inner-pressed, 4px)
+              var(--md-sys-shape-corner-full, 9999px)
+              var(--md-sys-shape-corner-full, 9999px)
+              var(--md-sys-shape-connected-inner-pressed, 4px);
+          }
+        }
+
+        &:is([aria-pressed="true"], .active) {
+          border-radius: var(--md-sys-shape-corner-medium, 12px);
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      button,
+      .btn,
+      .cbi-button {
+        border: 1px solid ButtonText;
+        forced-color-adjust: auto;
+
+        &:focus-visible {
+          outline: 2px solid Highlight;
+          outline-offset: 2px;
+        }
+      }
+
+      .btn.primary,
+      .cbi-button-apply {
+        border: 2px solid Highlight;
+      }
     }
   }
 }

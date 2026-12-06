@@ -1,16 +1,60 @@
 @layer components {
   @layer message {
+    @keyframes md3e-spin {
+      to {
+        transform: translateY(-50%) rotate(360deg);
+      }
+    }
+
+    @keyframes sileo-toast-in {
+      from {
+        transform: translate3d(0, -14px, 0) scale(0.96);
+      }
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes md3e-toast-fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes sileo-toast-out {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(18px, 0, 0) scale(0.96);
+      }
+    }
+
+    @keyframes md3e-toast-fade-out {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
     .alert-message {
-      @apply relative mt-0 mb-8 overflow-hidden border;
-      border-radius: 1.25rem;
+      position: relative;
+      margin-block: 0 2rem;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: var(--md-sys-shape-corner-large-increased, 1.25rem);
       padding: 1.25rem 1.5rem 1.25rem 3.5rem;
       background: var(--md-sys-color-surface-container-high);
-      border-color: transparent;
       color: var(--md-sys-color-on-surface-variant);
-      box-shadow: 0 12px 24px -16px var(--expressive-shadow);
+      box-shadow: var(--md-sys-elevation-level1, 0 1px 3px 1px rgb(0 0 0 / 0.12));
 
       @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
-        margin-bottom: var(--md3e-section-gap, 0.875rem);
+        margin-block-end: var(--md3e-section-gap, 0.875rem);
         border-radius: var(--md3e-subcard-radius, 0.875rem);
         padding: 0.75rem 0.9rem 0.75rem 2.65rem;
       }
@@ -21,17 +65,6 @@
       }
 
       #maincontent > & {
-        --sileo-spring: linear(
-          0, 0.002 0.6%, 0.007 1.2%, 0.015 1.8%, 0.026 2.4%,
-          0.041 3.1%, 0.06 3.8%, 0.108 5.3%, 0.157 6.6%, 0.214 8%,
-          0.467 13.7%, 0.577 16.3%, 0.631 17.7%, 0.682 19.1%,
-          0.73 20.5%, 0.771 21.8%, 0.808 23.1%, 0.844 24.5%,
-          0.874 25.8%, 0.903 27.2%, 0.928 28.6%, 0.952 30.1%,
-          0.972 31.6%, 0.988 33.1%, 1.01 35.7%, 1.025 38.5%,
-          1.034 41.6%, 1.038 45%, 1.035 50.1%, 1.012 64.2%,
-          1.003 73%, 0.999 83.7%, 1
-        );
-
         position: fixed;
         top: calc(5rem + var(--toast-index, 0) * 4.5rem);
         right: 1.5rem;
@@ -40,25 +73,21 @@
         width: auto;
         max-width: 420px;
         margin: 0;
-        padding-left: 44px;
-        padding-right: 1rem;
-        box-shadow:
-          0 8px 20px rgba(0, 0, 0, 0.22),
-          0 0 0 1px oklch(1 0 0 / 0.06);
-        animation: sileo-toast-in 400ms var(--sileo-spring) both;
-        transition: top 300ms ease;
+        padding-inline: 2.75rem 1rem;
+        box-shadow: var(--md-sys-elevation-level3, 0 6px 16px rgb(0 0 0 / 0.2));
+        animation:
+          sileo-toast-in var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing) both,
+          md3e-toast-fade-in var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) both;
+        transition: top var(--md-sys-motion-spatial-fast);
 
-        /* Center the ::before icon within padding-left area */
         &::before {
           left: 0.875rem;
         }
 
-        /* Toasts with close button need extra right padding */
         &.md3e-toast-has-close {
-          padding-right: 2.5rem;
+          padding-inline-end: 2.5rem;
         }
 
-        /* X close button — dismiss wrapper is classless div (not .right) */
         & > .md3e-toast-close-wrap {
           position: absolute;
           top: 0.5rem;
@@ -67,19 +96,23 @@
 
           & > .btn {
             position: relative;
-            width: 24px;
-            height: 24px;
+            inline-size: 1.5rem;
+            block-size: 1.5rem;
+            min-inline-size: 0;
+            min-block-size: 0;
             padding: 0;
             border: 0;
-            border-radius: 9999px;
+            border-radius: var(--md-sys-shape-corner-full);
             background: transparent;
             color: inherit;
             font-size: 0;
             line-height: 0;
             overflow: hidden;
-            opacity: 0.5;
+            opacity: 0.65;
             cursor: pointer;
-            transition: opacity 150ms, background 150ms;
+            transition:
+              opacity var(--md-sys-motion-effects-fast),
+              background-color var(--md-sys-motion-effects-fast);
 
             &::after {
               content: "";
@@ -87,24 +120,28 @@
               top: 50%;
               left: 50%;
               transform: translate(-50%, -50%);
-              width: 14px;
-              height: 14px;
+              inline-size: 0.875rem;
+              block-size: 0.875rem;
               background: currentColor;
+              -webkit-mask-image: var(--md3e-icon-close-mask);
               mask-image: var(--md3e-icon-close-mask);
+              -webkit-mask-size: contain;
               mask-size: contain;
+              -webkit-mask-repeat: no-repeat;
               mask-repeat: no-repeat;
             }
 
             &:hover {
               opacity: 1;
-              background: oklch(0 0 0 / 0.1);
+              background: color-mix(in oklab, currentColor 10%, transparent);
             }
           }
         }
 
-        /* Exit animation */
         &.toast-exit {
-          animation: sileo-toast-out 300ms var(--sileo-spring) forwards;
+          animation:
+            sileo-toast-out var(--md-sys-motion-spatial-fast-duration) var(--md-sys-motion-spatial-fast-easing) forwards,
+            md3e-toast-fade-out var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) forwards;
         }
 
         @media (max-width: 1179px) {
@@ -116,70 +153,98 @@
           left: var(--md3e-page-gutter, 0.75rem);
           max-width: none;
           top: calc(var(--md3e-mobile-topbar-height, 3.5rem) + env(safe-area-inset-top, 0px) + 0.5rem + var(--toast-index, 0) * 3.5rem);
-          box-shadow: 0 8px 20px -16px var(--expressive-shadow);
+          box-shadow: var(--md-sys-elevation-level2, 0 4px 12px rgb(0 0 0 / 0.16));
         }
       }
 
       &::before {
         content: "";
-        @apply absolute left-5 top-1/2 block h-5 w-5 -translate-y-1/2 bg-current;
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        display: block;
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        transform: translateY(-50%);
+        background-color: currentColor;
+        -webkit-mask-size: contain;
         mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
         mask-repeat: no-repeat;
+        -webkit-mask-position: center;
         mask-position: center;
-        /* Default: info circle icon */
+        -webkit-mask-image: var(--md3e-icon-info-mask);
         mask-image: var(--md3e-icon-info-mask);
 
         @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
           left: 0.8rem;
-          width: 1.125rem;
-          height: 1.125rem;
+          inline-size: 1.125rem;
+          block-size: 1.125rem;
         }
 
         @media (max-width: 480px) {
           left: 0.65rem;
-          width: 1rem;
-          height: 1rem;
+          inline-size: 1rem;
+          block-size: 1rem;
         }
       }
 
-      &.spinning {
-        padding-left: 44px !important;
+      &.spinning,
+      .modal &.spinning,
+      #maincontent > &.spinning {
+        padding-inline-start: 2.75rem;
 
         &::before {
-          @apply animate-spin;
+          display: block;
+          animation: md3e-spin 1s linear infinite;
+          -webkit-mask-image: url("@assets/icons/spinning.svg");
           mask-image: url("@assets/icons/spinning.svg");
         }
       }
 
       &.modal {
-        @apply static top-auto;
-        padding-left: 20px;
+        position: static;
+        top: auto;
+        padding-inline-start: 1.25rem;
 
         &:not(.spinning)::before {
-          @apply hidden;
+          display: none;
         }
       }
 
       .modal & {
-        @apply mb-0;
-        padding-left: 20px;
+        margin-block-end: 0;
+        padding-inline-start: 1.25rem;
 
         &:not(.spinning)::before {
-          @apply hidden;
+          display: none;
         }
       }
 
       .login-shell & {
-        @apply mb-0 rounded-full px-4 py-2.5 text-center text-sm max-md:px-3;
+        margin-block-end: 0;
+        border-radius: var(--md-sys-shape-corner-full);
+        padding: 0.625rem 1rem;
+        text-align: center;
+        font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+
+        @media (max-width: 767px) {
+          padding-inline: 0.75rem;
+        }
+
         &::before {
-          @apply hidden;
+          display: none;
         }
       }
 
       &.success {
         background: color-mix(in oklab, var(--success) 14%, var(--md-sys-color-surface-container-low));
         color: var(--success-foreground);
-        &::before { mask-image: var(--md3e-icon-success-mask); }
+
+        &::before {
+          -webkit-mask-image: var(--md3e-icon-success-mask);
+          mask-image: var(--md3e-icon-success-mask);
+        }
       }
 
       &.info {
@@ -195,19 +260,19 @@
         border-color: color-mix(in oklab, var(--md-sys-color-tertiary) 15%, transparent);
 
         &::before {
-          /* Triangle warning icon */
+          -webkit-mask-image: var(--md3e-icon-warning-mask);
           mask-image: var(--md3e-icon-warning-mask);
         }
       }
 
       &.error,
       &.danger {
-        background: color-mix(in oklab, var(--md-sys-color-error-container) 22%, var(--md-sys-color-surface-container-low));
+        background: color-mix(in oklab, var(--md-sys-color-error-container) 24%, var(--md-sys-color-surface-container-low));
         color: var(--md-sys-color-error);
-        border-color: color-mix(in oklab, var(--md-sys-color-error) 15%, transparent);
+        border-color: color-mix(in oklab, var(--md-sys-color-error) 18%, transparent);
 
         &::before {
-          /* X-circle icon */
+          -webkit-mask-image: var(--md3e-icon-error-mask);
           mask-image: var(--md3e-icon-error-mask);
         }
       }
@@ -218,23 +283,55 @@
       ul,
       li,
       p {
-        @apply border-0 bg-transparent text-inherit;
+        border: 0;
+        background: transparent;
+        color: inherit;
       }
 
       & h4 {
-        @apply mb-1.5 text-base font-bold tracking-tight text-foreground max-md:mb-1 max-md:text-sm;
-        line-height: 1.2;
+        margin-block-end: 0.375rem;
+        color: var(--md-sys-color-on-surface);
+        font-size: var(--md-sys-typescale-title-medium-size, 1rem);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+
+        @media (max-width: 767px) {
+          margin-block-end: 0.25rem;
+          font-size: 0.875rem;
+        }
       }
 
       & p {
-        @apply text-sm leading-relaxed max-md:text-sm;
-        color: color-mix(in oklab, var(--foreground) 76%, transparent);
+        font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+        line-height: 1.6;
+        color: color-mix(in oklab, var(--md-sys-color-on-surface) 80%, transparent);
       }
 
       & .right {
-        @apply mt-3 max-md:mt-2;
+        margin-block-start: 0.75rem;
+
+        @media (max-width: 767px) {
+          margin-block-start: 0.5rem;
+        }
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .alert-message.spinning::before {
+        animation: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .alert-message {
+        border: 1px solid CanvasText;
+
+        &::before {
+          forced-color-adjust: none;
+          background-color: CanvasText;
+        }
+      }
+    }
   }
 }

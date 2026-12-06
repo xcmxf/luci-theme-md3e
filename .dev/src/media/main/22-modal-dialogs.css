@@ -1,16 +1,66 @@
 @layer components {
   @layer modal {
     #modal_overlay {
-      @apply pointer-events-none fixed top-0 bottom-0 hidden overflow-auto bg-transparent;
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      display: none;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: transparent;
 
       .modal-overlay-active & {
-        @apply bg-overlay-base/70 pointer-events-auto inset-0 right-0 left-0 z-100 grid grid-cols-1 place-items-center p-6 max-md:p-3;
+        pointer-events: auto;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        padding: 1.5rem;
+        background: color-mix(in oklab, var(--md-sys-color-scrim, #000000) 42%, transparent);
+        animation: modal-overlay-enter var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+
+        @media (max-width: 767px) {
+          padding: 0.75rem;
+        }
+      }
+
+      .modal-overlay-exit & {
+        animation: modal-overlay-exit var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) forwards;
       }
 
       & > .modal {
-        @apply border-border/50 bg-page-bg flex w-4xl max-w-full max-h-[90vh] flex-col gap-4 overflow-y-auto rounded-xl border p-6 wrap-break-word whitespace-normal max-md:max-h-[95vh] max-md:gap-3 max-md:p-4;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: min(56rem, 100%);
+        max-width: 100%;
+        max-height: 90vh;
         max-height: 90dvh;
-        box-shadow: 0 18px 42px -32px var(--expressive-shadow);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 0;
+        border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+        padding: 1.5rem;
+        background: var(--md-sys-color-surface-container-high);
+        color: var(--md-sys-color-on-surface);
+        box-shadow: var(--md-sys-elevation-level3, 0 8px 28px rgb(0 0 0 / 0.24));
+        overflow-wrap: break-word;
+        white-space: normal;
+        /* Keep modal entrance opacity-only: NO transform on .modal so fixed-positioned
+           dropdown panels (.md3e-dropdown-fixed) are never trapped inside a containing block. */
+        animation: modal-enter var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing);
+
+        @media (max-width: 767px) {
+          max-height: 95dvh;
+          gap: 0.75rem;
+          padding: 1rem;
+        }
+
+        &.modal-exit {
+          animation: modal-exit var(--md-sys-motion-effects-fast-duration) var(--md-sys-motion-effects-fast-easing) forwards;
+        }
 
         &.cbi-modal:has(> .cbi-map + .button-row) {
           overflow: hidden;
@@ -18,23 +68,35 @@
           & > .cbi-map {
             min-height: 0;
             overflow: auto;
+            overscroll-behavior: contain;
             padding: 0.375rem;
           }
         }
 
         & h4 {
-          @apply mb-0 text-center;
+          margin: 0;
+          text-align: start;
+          color: var(--md-sys-color-on-surface);
+          font-size: var(--md-sys-typescale-headline-small-size, 1.5rem);
+          font-weight: 600;
+          line-height: var(--md-sys-typescale-headline-small-line-height, 1.3);
+
           & em {
-            @apply text-primary font-semibold;
+            color: var(--md-sys-color-primary);
+            font-style: normal;
+            font-weight: 600;
           }
         }
 
         & h5 {
-          @apply text-foreground my-3;
+          margin-block: 0.75rem;
+          color: var(--md-sys-color-on-surface);
         }
 
         & p {
-          @apply text-default-foreground text-base leading-relaxed;
+          color: var(--md-sys-color-on-surface-variant);
+          font-size: var(--md-sys-typescale-body-large-size, 0.9375rem);
+          line-height: 1.6;
         }
 
         & :is(.cbi-map-descr, .cbi-section-descr),
@@ -46,46 +108,121 @@
         }
 
         & > ul {
-          @apply border-border/60 bg-page-bg/60 overflow-auto rounded-md border p-3;
+          overflow: auto;
+          border: 0;
+          border-radius: var(--md-sys-shape-corner-large, 1rem);
+          padding: 0.75rem 1rem;
+          background: var(--md-sys-color-surface-container);
         }
 
         & label.btn {
-          @apply border-border/60 bg-page-bg/60 text-foreground hover:border-border border;
+          border: 1px solid var(--md-sys-color-outline-variant);
+          background: var(--md-sys-color-surface-container);
+          color: var(--md-sys-color-on-surface);
+
+          &:hover {
+            border-color: var(--md-sys-color-outline);
+          }
         }
 
         & pre {
-          @apply overflow-auto;
+          overflow: auto;
+          font-family: var(--font-mono);
 
           &.errors {
-            @apply border-error/60 bg-error/20 text-error-foreground;
+            border: 1px solid color-mix(in oklab, var(--md-sys-color-error) 45%, transparent);
+            background: var(--md-sys-color-error-container);
+            color: var(--md-sys-color-on-error-container);
           }
         }
 
         pre + pre {
-          @apply mt-3;
+          margin-top: 0.75rem;
+        }
+
+        /* Wireless & network modal status header: clean borderless tonal sub-card
+           instead of legacy 1px bordered box. */
+        & .cbi-value-field .ifacebadge {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.75rem;
+          inline-size: 100%;
+          padding: 0.75rem 1rem;
+          border: 0;
+          border-radius: var(--md-sys-shape-corner-large, 1rem);
+          background: var(--md-sys-color-surface-container);
+          color: var(--md-sys-color-on-surface);
+          white-space: normal;
+          box-shadow: none;
         }
 
         & .button-row,
         & div.left,
         & div.right {
-          @apply border-border/80 flex shrink-0 gap-3 border-t p-4 max-md:gap-1.5 max-md:p-2.5;
+          display: flex;
+          flex-shrink: 0;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.625rem;
+          border-top: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 65%, transparent);
+          padding: 1rem 0 0;
+
+          @media (max-width: 767px) {
+            gap: 0.45rem;
+            padding: 0.625rem 0 0;
+          }
         }
 
         & div.left {
-          @apply justify-start;
+          justify-content: flex-start;
         }
 
         & .button-row,
         & div.right {
-          @apply justify-end;
+          justify-content: flex-end;
+        }
+
+        /* M3 Expressive Modal CTA Hierarchy: Filled Primary for Save/Apply,
+           Outlined for Dismiss/Cancel, crisp pill widths for 2-char CJK labels. */
+        & :is(.button-row, div.right) :is(button, .btn, .cbi-button) {
+          min-inline-size: 4.5rem;
+        }
+
+        & :is(.button-row, div.right) :is(.cbi-button-save, .cbi-button-positive, .cbi-button-apply, .btn.important) {
+          border-color: transparent;
+          background: var(--md-sys-color-primary);
+          color: var(--md-sys-color-on-primary);
+
+          &:hover:not(:disabled) {
+            background: color-mix(in oklab, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary));
+          }
+
+          &:active:not(:disabled) {
+            background: color-mix(in oklab, var(--md-sys-color-on-primary) 12%, var(--md-sys-color-primary));
+          }
+        }
+
+        & :is(.button-row, div.right) :is(.btn, .cbi-button):not(.cbi-button-save):not(.cbi-button-positive):not(.cbi-button-apply):not(.cbi-button-negative):not(.cbi-button-remove):not(.cbi-button-danger):not(.important) {
+          border: 1px solid var(--md-sys-color-outline);
+          background: transparent;
+          color: var(--md-sys-color-primary);
+
+          &:hover:not(:disabled) {
+            background: color-mix(in oklab, var(--md-sys-color-primary) 8%, transparent);
+          }
+
+          &:active:not(:disabled) {
+            background: color-mix(in oklab, var(--md-sys-color-primary) 12%, transparent);
+          }
         }
 
         &.uci-dialog {
           background: var(--md-sys-color-surface-container-high);
           color: var(--md-sys-color-on-surface);
-          border-radius: var(--md-sys-shape-corner-extra-large);
-          padding: 24px;
-          gap: 12px;
+          border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
+          padding: 1.5rem;
+          gap: 0.75rem;
 
           & > h4 {
             margin: 0;
@@ -96,7 +233,6 @@
             overflow-wrap: anywhere;
           }
 
-          /* Native <br> separators are redundant once blocks carry their own rhythm. */
           & > .cbi-section > br,
           & .uci-change-list > br {
             display: none;
@@ -105,7 +241,7 @@
           & > .cbi-section {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 0.5rem;
             min-width: 0;
           }
 
@@ -117,7 +253,7 @@
           }
 
           & :is(ins, del, var) {
-            font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-family: var(--font-mono);
             font-style: normal;
             text-decoration: none;
           }
@@ -140,11 +276,11 @@
           & .uci-change-legend {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 14px;
+            gap: 0.375rem 0.875rem;
             margin: 0;
-            padding: 10px 12px;
+            padding: 0.625rem 0.75rem;
             overflow: visible;
-            border: 1px solid var(--md-sys-color-outline-variant);
+            border: 0;
             border-radius: var(--md-sys-shape-corner-medium);
             background: var(--md-sys-color-surface-container);
           }
@@ -152,7 +288,7 @@
           & .uci-change-legend-label {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 0.375rem;
             min-width: 0;
             color: var(--md-sys-color-on-surface-variant);
             font-size: var(--md-sys-typescale-label-small-size);
@@ -172,7 +308,7 @@
           & .uci-change-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 0.375rem;
             min-width: 0;
             margin: 0;
             padding: 0;
@@ -190,15 +326,14 @@
             overflow-wrap: anywhere;
 
             &:not(:first-child) {
-              margin-block-start: 6px;
+              margin-block-start: 0.375rem;
             }
           }
 
-          /* One compact tonal block per change; nested markup stays inline. */
           & .uci-change-list > :is(ins, del, var) {
             display: block;
             margin: 0;
-            padding: 8px 10px;
+            padding: 0.5rem 0.625rem;
             border-radius: var(--md-sys-shape-corner-small);
             font-size: var(--md-sys-typescale-body-small-size);
             line-height: 1.45;
@@ -231,16 +366,15 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: flex-end;
-            gap: 8px;
+            gap: 0.5rem;
             margin: 0;
-            padding: 12px 0 0;
+            padding: 0.75rem 0 0;
             border-top: 1px solid var(--md-sys-color-outline-variant);
           }
 
-          /* Native button and ComboButton colours/states stay untouched. */
           & > .cbi-section > .button-row :is(button, .btn, .cbi-button) {
-            min-height: 44px;
-            min-width: 44px;
+            min-block-size: 2.75rem;
+            min-inline-size: 4.5rem;
             white-space: normal;
           }
         }
@@ -248,29 +382,28 @@
     }
 
     body[data-page^="admin-network-"] #modal_overlay > .cbi-modal:has(> .cbi-map):not(.md3e-native-editor) {
-      border-radius: var(--md-sys-shape-corner-extra-large);
+      border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
 
-      > h4 {
+      & > h4 {
         text-align: start;
         font-size: var(--md-sys-typescale-headline-small-size);
         font-weight: 650;
         overflow-wrap: anywhere;
       }
 
-      > .button-row {
+      & > .button-row {
         flex-wrap: wrap;
-        padding: 0.65rem 0 0;
+        padding: 0.75rem 0 0;
       }
     }
 
     /* Native CBI config editors (Interfaces, Static Routes, Firewall rules):
-       tonal dialog surface, restrained heading and a persistent footer. The
-       form area reuses the page-level tonal settings rows. */
+       tonal dialog surface, restrained heading and persistent footer. */
     #modal_overlay > .modal.md3e-native-editor {
       background: var(--md-sys-color-surface-container-high);
       color: var(--md-sys-color-on-surface);
       border-color: transparent;
-      border-radius: var(--md-sys-shape-corner-extra-large);
+      border-radius: var(--md-sys-shape-corner-extra-large, 1.75rem);
       padding: 1.25rem 1.25rem 0;
       gap: 0.75rem;
 
@@ -287,7 +420,7 @@
 
       & > .cbi-map {
         min-height: 0;
-        padding: 0 !important;
+        padding: 0;
       }
 
       & > .cbi-map > .cbi-section {
@@ -298,9 +431,7 @@
         box-shadow: none;
       }
 
-      /* Drop the page-level nested panel outline; tonal settings panels keep
-         their own surface through the shared component rules. */
-      :is(.cbi-section-node-tabbed, .cbi-section-node) {
+      & :is(.cbi-section-node-tabbed, .cbi-section-node) {
         padding: 0;
         border: 0;
         border-radius: 0;
@@ -316,26 +447,24 @@
         background: transparent;
       }
 
-      /* Native selects and CBI dropdowns share one field width and may shrink
-         below their content so narrow dialogs never overflow. */
-      .cbi-value-field > :is(select, .cbi-dropdown:not(.btn, .cbi-button)) {
+      & .cbi-value-field > :is(select, .cbi-dropdown:not(.btn, .cbi-button)) {
         max-width: 100%;
         min-width: 0;
       }
 
       /* Guard against 1-char label crushing if a checkbox description stays inside .cbi-value-field. */
-      .cbi-value:has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])):has(> .cbi-value-field > .cbi-value-description) {
-        flex-direction: column !important;
-        align-items: stretch !important;
+      & .cbi-value:has(> .cbi-value-field > :is(.cbi-checkbox, input[type="checkbox"])):has(> .cbi-value-field > .cbi-value-description) {
+        flex-direction: column;
+        align-items: stretch;
 
         & > .cbi-value-title {
-          width: 100% !important;
-          flex: none !important;
+          width: 100%;
+          flex: none;
         }
 
         & > .cbi-value-field {
-          width: 100% !important;
-          flex: 1 1 auto !important;
+          width: 100%;
+          flex: 1 1 auto;
         }
       }
     }
@@ -394,17 +523,17 @@
         background: var(--md-sys-color-surface-container-high);
 
         & > .cbi-map {
-          padding: 0 0 0.5rem !important;
+          padding: 0 0 0.5rem;
         }
 
-        :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data) {
-          padding: 0.15rem 0 !important;
-          border-radius: 0 !important;
-          background: transparent !important;
-          box-shadow: none !important;
+        & :is(.md3e-tonal-settings, .cbi-section.md3e-tonal-data, .cbi-section-node.md3e-tonal-data) {
+          padding: 0.15rem 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
         }
 
-        .cbi-tabmenu.md3e-secondary-tabs {
+        & .cbi-tabmenu.md3e-secondary-tabs {
           width: 100%;
           max-width: 100%;
           margin: 0 0 0.45rem;
@@ -412,13 +541,13 @@
       }
 
       #modal_overlay > .modal .button-row :is(button, .btn, .cbi-button) {
-        min-height: 2.5rem;
-        height: auto;
+        min-block-size: 2.5rem;
+        block-size: auto;
         padding: 0.45rem 0.95rem;
         font-size: 0.84rem;
 
         @media (pointer: coarse) {
-          min-height: 2.75rem;
+          min-block-size: 2.75rem;
         }
       }
     }
@@ -452,30 +581,13 @@
       }
 
       #modal_overlay > .modal .button-row :is(button, .btn, .cbi-button) {
-        min-height: 2.5rem;
+        min-block-size: 2.5rem;
         padding: 0.4rem 0.85rem;
         font-size: 0.82rem;
 
         @media (pointer: coarse) {
-          min-height: 2.75rem;
+          min-block-size: 2.75rem;
         }
-      }
-    }
-
-    /* Modal entrance/exit animations */
-    .modal-overlay-active & {
-      animation: modal-overlay-enter 200ms ease-out;
-    }
-
-    .modal-overlay-exit & {
-      animation: modal-overlay-exit 150ms ease-in forwards;
-    }
-
-    & > .modal {
-      animation: modal-enter 200ms ease-out;
-
-      &.modal-exit {
-        animation: modal-exit 150ms ease-in forwards;
       }
     }
 
@@ -495,8 +607,14 @@
     }
 
     @keyframes modal-exit {
-      from { opacity: 1; transform: scale(1) translateY(0); }
-      to { opacity: 0; transform: scale(0.96) translateY(8px); }
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @media (forced-colors: active) {
+      #modal_overlay > .modal {
+        border: 2px solid CanvasText;
+      }
     }
   }
 }

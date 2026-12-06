@@ -14,6 +14,9 @@
 	<a class="mobile-header-brand" href="{{ brand_url }}" aria-label="{{ _('Home') }}" title="{{ brand_label }}">
 		<img class="mobile-header-brand-logo" src="{{ brand_src }}" alt="" width="24" height="24">
 	</a>
+	{% if (!in_dialog): %}
+	<span id="md3e-mobile-page-title" class="md3e-mobile-page-title">{{ entityencode(page_title ?? '', true) }}</span>
+	{% endif %}
 	{% if (in_dialog): %}
 	<button type="button" class="md3e-mobile-topbar-action md3e-mobile-topbar-trailing" data-md3e-open="search" data-md3e-view="menu" aria-label="{{ _('Search pages') }}">
 		<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 20-5.5-5.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>

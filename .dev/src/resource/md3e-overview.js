@@ -1,5 +1,6 @@
 "use strict";
 "require baseclass";
+"require md3e.menu-md3e-v2 as theme";
 
 function styleOverviewGroup(heading, title, key, openPorts) {
   const section = heading?.closest(".cbi-section");
@@ -168,11 +169,11 @@ function renderPortCounters(source, readings) {
     label: item.firstChild.textContent.trim().replace(/:$/, ""),
     value: Array.from(item.childNodes).slice(1),
   }));
-  const renderList = (items) =>
+  const renderList = (listItems) =>
     E(
       "dl",
       { class: "md3e-port-counter-list" },
-      items.map(({ label, value }) =>
+      listItems.map(({ label, value }) =>
         E("div", {}, [E("dt", label), E("dd", value)]),
       ),
     );
@@ -180,8 +181,8 @@ function renderPortCounters(source, readings) {
     const group = keys
       .flatMap((key) => counters.filter((item) => item.label === key))
       .filter(
-        ({ label, value }) =>
-          label !== keys[0] ||
+        ({ label: itemLabel, value }) =>
+          itemLabel !== keys[0] ||
           value
             .map((node) => node.textContent)
             .join("")
@@ -457,14 +458,16 @@ function styleOverviewParameters(view) {
     }
   };
 
-  const observer = new MutationObserver(update);
-  observer.observe(view, {
+  const scheduleUpdate = () =>
+    theme.scheduleFrame("_md3eOverviewUpdateFrame", update);
+
+  update();
+  theme.observeDomMutations(view, "overview-parameters", scheduleUpdate, {
     subtree: true,
     childList: true,
     attributes: true,
     attributeFilter: ["data-style"],
   });
-  update();
 }
 
 return baseclass.extend({

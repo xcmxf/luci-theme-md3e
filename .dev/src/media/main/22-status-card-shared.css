@@ -1,6 +1,5 @@
 @layer components {
   @layer card {
-
     #maincontent .network-status-table,
     #maincontent .md3e-network-card-grid {
       display: grid;
@@ -18,14 +17,14 @@
       }
     }
 
-    /* Port status cards use inline dimensions and a zonebadge strip. */
+    /* Port status cards receive inline grid dimensions from LuCI's 30_ports.js. */
     .md3e-port-card-grid {
       display: grid !important;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 12rem)) !important;
       align-items: stretch;
       justify-content: start;
       gap: var(--space-xs);
-      margin-bottom: 0 !important;
+      margin-bottom: 0;
 
       @media (max-width: 640px) {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -38,31 +37,25 @@
       }
     }
 
+    /* Borderless M3E tonal nested status card (identical surface structure in Light & Dark) */
     .ifacebox {
       position: relative;
       display: inline-flex;
-      min-width: 0 !important;
-      max-width: none !important;
-      margin: 0 !important;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
       isolation: isolate;
       overflow: hidden;
-      border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 52%, transparent);
-      border-radius: var(--md-sys-shape-corner-extra-large);
-      background: var(--md-sys-color-surface-container-low);
-      box-shadow:
-        0 10px 24px -26px var(--expressive-shadow);
+      border: 0;
+      border-radius: var(--md-sys-shape-corner-extra-large, 1.5rem);
+      background: var(--md-sys-color-surface-container);
+      box-shadow: none;
       color: var(--md-sys-color-on-surface);
-      transition:
-        border-color 160ms var(--md-sys-motion-easing-standard),
-        background-color 160ms var(--md-sys-motion-easing-standard),
-        box-shadow 160ms var(--md-sys-motion-easing-standard);
+      transition: background-color var(--md-sys-motion-effects-fast);
     }
 
     .ifacebox:hover {
-      border-color: color-mix(in oklab, var(--md-sys-color-primary) 18%, var(--md-sys-color-outline-variant));
-      background: var(--md-sys-color-surface-container);
-      box-shadow:
-        0 14px 30px -28px var(--expressive-shadow);
+      background: var(--md-sys-color-surface-container-high);
     }
 
     .ifacebox .ifacebox-head {
@@ -80,6 +73,12 @@
     @media (max-width: __MD3E_MOBILE_LAYOUT_MAX_WIDTH__px) {
       .ifacebox {
         border-radius: var(--md3e-card-radius, 1.25rem);
+      }
+    }
+
+    @media (forced-colors: active) {
+      .ifacebox {
+        border: 1px solid CanvasText;
       }
     }
   }
